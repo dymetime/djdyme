@@ -265,20 +265,20 @@
         <div class="flex items-center gap-3.5 min-w-0">
           <div id="puf-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFB300]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFB300] transition relative group" onclick="playFeaturedPuf()">
             <img id="puf-featured-art" src="" alt="Latest Pull Up Fridays Cover" class="w-full h-full object-cover hidden" />
-            <span id="puf-featured-num" class="font-display font-black text-xl sm:text-2xl text-[#FFB300]">PUF</span>
+            <span id="puf-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFB300]">60</span>
           </div>
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded bg-[#FFB300] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider">FEATURED AIRING</span>
-              <span id="puf-featured-tag" class="text-[9px] font-mono text-slate-400">LATEST EPISODE</span>
+              <span id="puf-featured-tag" class="text-[9px] font-mono text-slate-400">PULL UP FRIDAYS EP. 60</span>
             </div>
-            <h3 id="puf-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Syncing Latest Episode...</h3>
-            <p id="puf-featured-desc" class="text-xs text-slate-300 truncate">Fetching newest SPiNZ FM broadcast...</p>
+            <h3 id="puf-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Jersey Club . Trap . RnB</h3>
+            <p id="puf-featured-desc" class="text-xs text-slate-300 truncate">Pull Up Fridays 60 | Jersey Club . Trap . RnB</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-          <button id="puf-featured-btn" data-slug="" onclick="playFeaturedPuf()" class="h-9 flex-1 sm:flex-initial px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
+          <button id="puf-featured-btn" data-slug="spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb" onclick="playFeaturedPuf()" class="h-9 flex-1 sm:flex-initial px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
             <i data-lucide="play" class="btn-play-icon w-3.5 h-3.5 fill-current"></i> <span class="btn-play-text">Play Mix</span>
           </button>
           <button id="puf-featured-dl-btn" onclick="triggerDownloadGate(document.getElementById('puf-featured-title').innerText)" class="h-9 px-3 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-[#FFB300] transition flex items-center justify-center shrink-0" title="Download Master File">
@@ -326,10 +326,10 @@
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded bg-[#FFD54F] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider">LATEST SESSION</span>
-              <span id="radio-featured-tag" class="text-[9px] font-mono text-slate-400">SESSION 029</span>
+              <span id="radio-featured-tag" class="text-[9px] font-mono text-slate-400">DYMETIME RADIO 029</span>
             </div>
             <h3 id="radio-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Throwback Atlanta Hits</h3>
-            <p id="radio-featured-desc" class="text-xs text-slate-300 truncate">Southern Hip Hop, Crunk classics & Dirty South master blend.</p>
+            <p id="radio-featured-desc" class="text-xs text-slate-300 truncate">Dymetime Radio 29 | Throwback Atlanta Hits</p>
           </div>
         </div>
         <div class="w-full sm:w-auto self-end sm:self-center">
@@ -441,40 +441,9 @@
         </a>
       </div>
 
-      <!-- Mobile Vimeo Carousel (Shown when Showcase JSON items load) -->
-      <div id="vimeo-mobile-wrapper" class="hidden block sm:hidden w-full">
-        <div class="border border-white/10 rounded-xl overflow-hidden depth-card w-full">
-          <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden" onclick="playActiveMobileVimeo()">
-            <img id="mobile-vimeo-thumb" src="" alt="DJ Dyme Vimeo Remix" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-              <div class="w-11 h-11 rounded-full bg-[#FFB300] text-black flex items-center justify-center shadow-lg"><i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i></div>
-            </div>
-            <span id="mobile-vimeo-duration" class="absolute bottom-2 right-2 bg-black text-white font-mono text-[9px] px-1.5 py-0.5 rounded">REMIX</span>
-          </div>
-          <div class="p-3 flex items-center justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <h4 id="mobile-vimeo-title" class="font-display font-bold text-xs text-white truncate">Loading Remix...</h4>
-              <p id="mobile-vimeo-desc" class="text-[10px] font-mono text-slate-400 truncate mt-0.5">DJ DYME Exclusive Cut</p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="prevMobileVimeo()" class="p-1.5 rounded bg-white/5 border border-white/10 text-white" aria-label="Previous remix">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-              </button>
-              <button onclick="nextMobileVimeo()" class="p-1.5 rounded bg-white/5 border border-white/10 text-white" aria-label="Next remix">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Desktop Vimeo Grid (Populated automatically from Vimeo Showcase 12515792) -->
-      <div id="vimeo-desktop-grid" class="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 gap-3 w-full"></div>
-
-      <!-- Native Vimeo Showcase Fallback (Active if browser privacy shield blocks RSS/JSON feed) -->
-      <div id="vimeo-embed-fallback" class="rounded-xl overflow-hidden border border-white/10 bg-black/70 w-full">
+      <div class="rounded-xl overflow-hidden border border-white/10 bg-black/70 shadow-xl w-full">
         <div style="padding:56.25% 0 0 0;position:relative;">
-          <iframe src="https://vimeo.com/showcase/12515792/embed" allowfullscreen frameborder="0" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          <iframe src="https://vimeo.com/showcase/12515792/embed2" allow="autoplay; fullscreen; picture-in-picture; gyroscope; accelerometer; clipboard-write; encrypted-media; web-share" frameborder="0" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
         </div>
       </div>
     </section>
@@ -640,8 +609,8 @@
           </div>
         </div>
         <div class="truncate">
-          <h4 id="player-title" class="font-display font-bold text-xs text-white truncate">Select a Mix to Play</h4>
-          <p id="player-subtitle" class="font-mono text-[10px] text-[#FFB300] truncate">SPiNZ FM & Dymetime Radio</p>
+          <h4 id="player-title" class="font-display font-bold text-xs text-white truncate">Pull Up Fridays - Ep. 60</h4>
+          <p id="player-subtitle" class="font-mono text-[10px] text-[#FFB300] truncate">Jersey Club . Trap . RnB</p>
         </div>
       </div>
 
@@ -662,7 +631,7 @@
           <div onclick="seekDeck(event)" class="relative w-full h-1 bg-white/10 rounded-full overflow-hidden cursor-pointer">
             <div id="progress-bar" class="h-full bg-[#FFB300] w-0 pointer-events-none"></div>
           </div>
-          <span id="total-time">00:00</span>
+          <span id="total-time">55:00</span>
         </div>
       </div>
 
@@ -676,7 +645,7 @@
 
   <!-- Mixcloud Engine (No initial autoplay; offscreen to keep mobile audio bridge alive) -->
   <iframe id="mixcloud-frame" 
-          src="https://player-widget.mixcloud.com/widget/iframe/?mini=1&light=0&feed=%2Fdjdyme%2F" 
+          src="https://player-widget.mixcloud.com/widget/iframe/?mini=1&light=0&feed=%2Fdjdyme%2Fspinz-fm-pull-up-fridays-60-jersey-club-trap-rnb%2F" 
           style="position: absolute; width: 1px; height: 1px; opacity: 0.01; left: -9999px; pointer-events: none;" 
           allow="autoplay *; encrypted-media *">
   </iframe>
@@ -766,7 +735,7 @@
     </div>
   </div>
 
-  <!-- UNIVERSAL VIDEO MODAL (Supports both YouTube and Vimeo) -->
+  <!-- VIDEO MODAL (YouTube Video Mixes) -->
   <div id="video-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeVideoModal()">
     <div class="relative max-w-2xl w-full bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl">
       <button onclick="closeVideoModal()" class="absolute top-3 right-3 z-10 p-1.5 bg-black/80 text-white rounded-full hover:text-[#FFD54F] border border-white/10">
@@ -783,6 +752,9 @@
     lucide.createIcons();
 
     const fallbackCatalog = [
+      { slug: 'spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb', name: 'Spinz Fm | Pull Up Fridays 60 | Jersey Club . Trap . RnB' },
+      { slug: 'spinz-fm-pull-up-fridays-59-afrobeat-dancehall-hip-hop', name: 'Spinz Fm | Pull Up Fridays 59 | Afrobeat . Dancehall . Hip Hop' },
+      { slug: 'spinz-fm-pull-up-fridays-58-kompa-afrobeat-dancehall', name: 'Spinz Fm | Pull Up Fridays 58 | Kompa . Afrobeat . Dancehall' },
       { slug: 'spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', name: 'Spinz Fm | Pull Up Fridays 57 | Kompa . Afrobeat . Dancehall' },
       { slug: 'spinz-fm-pull-up-fridays-56-afrobeat-urban-piano', name: 'Spinz Fm | Pull Up Fridays 56 | Afrobeats 360' },
       { slug: 'spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx', name: 'Spinz Fm | Pull Up Fridays 55 | Old School Reggae & Dancehall' },
@@ -1089,7 +1061,7 @@
 
     function playActiveMobileVideo() {
       if (!videoMixes.length) return;
-      openVideoModal('youtube', videoMixes[currentMobileIndex].id);
+      openVideoModal(videoMixes[currentMobileIndex].id);
     }
 
     function syncYouTubeVideos() {
@@ -1124,7 +1096,7 @@
       if (!container) return;
       container.innerHTML = videoMixes.map(v => `
         <div class="rounded-xl border border-white/10 overflow-hidden depth-card group hover:border-[#FFB300]/50 transition">
-          <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('youtube', '${v.id}')">
+          <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('${v.id}')">
             <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg"
                  alt="${v.title.replace(/"/g, '&quot;')}"
                  loading="lazy"
@@ -1144,105 +1116,6 @@
         </div>
       `).join('');
       lucide.createIcons();
-    }
-
-    // VIMEO SHOWCASE (12515792) AUTOMATIC SYNC FOR REMIXES & MASHUPS
-    let vimeoRemixes = [];
-    let currentMobileVimeoIndex = 0;
-
-    function renderMobileVimeo() {
-      if (!vimeoRemixes.length) return;
-      const v = vimeoRemixes[currentMobileVimeoIndex];
-      const thumbEl = document.getElementById('mobile-vimeo-thumb');
-      const titleEl = document.getElementById('mobile-vimeo-title');
-      const descEl = document.getElementById('mobile-vimeo-desc');
-      const durEl = document.getElementById('mobile-vimeo-duration');
-      if (thumbEl) thumbEl.src = v.thumb;
-      if (titleEl) titleEl.innerText = v.title;
-      if (descEl) descEl.innerText = v.desc;
-      if (durEl) durEl.innerText = v.duration;
-    }
-
-    function prevMobileVimeo() {
-      if (!vimeoRemixes.length) return;
-      currentMobileVimeoIndex = (currentMobileVimeoIndex - 1 + vimeoRemixes.length) % vimeoRemixes.length;
-      renderMobileVimeo();
-    }
-
-    function nextMobileVimeo() {
-      if (!vimeoRemixes.length) return;
-      currentMobileVimeoIndex = (currentMobileVimeoIndex + 1) % vimeoRemixes.length;
-      renderMobileVimeo();
-    }
-
-    function playActiveMobileVimeo() {
-      if (!vimeoRemixes.length) return;
-      openVideoModal('vimeo', vimeoRemixes[currentMobileVimeoIndex].id);
-    }
-
-    function renderDesktopVimeo() {
-      const container = document.getElementById('vimeo-desktop-grid');
-      const mobileWrap = document.getElementById('vimeo-mobile-wrapper');
-      const fallbackWrap = document.getElementById('vimeo-embed-fallback');
-      if (!container || !vimeoRemixes.length) return;
-
-      container.innerHTML = vimeoRemixes.map(v => `
-        <div class="rounded-xl border border-white/10 overflow-hidden depth-card group hover:border-[#FFB300]/50 transition">
-          <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('vimeo', '${v.id}')">
-            <img src="${v.thumb}"
-                 alt="${v.title.replace(/"/g, '&quot;')}"
-                 loading="lazy"
-                 decoding="async"
-                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-            <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-              <div class="w-10 h-10 rounded-full bg-[#FFB300] text-black flex items-center justify-center shadow-lg">
-                <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
-              </div>
-            </div>
-            <span class="absolute bottom-1.5 right-1.5 bg-black text-white font-mono text-[9px] px-1.5 py-0.5 rounded">${v.duration}</span>
-          </div>
-          <div class="p-2.5">
-            <h4 class="font-display font-bold text-xs text-white truncate">${v.title}</h4>
-            <p class="text-[10px] font-mono text-slate-400 truncate mt-0.5">${v.desc}</p>
-          </div>
-        </div>
-      `).join('');
-
-      if (fallbackWrap) fallbackWrap.classList.add('hidden');
-      if (mobileWrap) mobileWrap.classList.remove('hidden');
-      renderMobileVimeo();
-      lucide.createIcons();
-    }
-
-    function syncVimeoShowcase() {
-      const showcaseId = '12515792';
-      const rssUrl = `https://vimeo.com/showcase/${showcaseId}/feed/rss`;
-      fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`)
-        .then(res => res.json())
-        .then(data => {
-          if (data && data.items && data.items.length > 0) {
-            const parsed = data.items.slice(0, 9).map(it => {
-              const linkMatch = (it.link || it.guid || '').match(/(\d{6,})/);
-              const vid = linkMatch ? linkMatch[1] : '';
-              const thumb = it.thumbnail || (it.enclosure && it.enclosure.link) || (vid ? `https://vumbnail.com/${vid}.jpg` : '');
-              return {
-                id: vid,
-                title: it.title || 'DJ DYME Remix',
-                desc: 'DJ DYME Exclusive Remix / Mashup',
-                thumb: thumb,
-                duration: 'REMIX'
-              };
-            }).filter(item => item.id);
-
-            if (parsed.length > 0) {
-              vimeoRemixes = parsed;
-              renderDesktopVimeo();
-            }
-          }
-        })
-        .catch(() => {
-          // Retain native Vimeo Showcase embed fallback cleanly
-        });
     }
 
     // Mixcloud Widget Engine & Lock Screen Bridge
@@ -1476,7 +1349,6 @@
 
       const feedKey = `/djdyme/${slug}/`;
       if (mcWidget) {
-        // Single clean load with autoplay=true avoids double-play stutter at 00:00
         mcWidget.load(feedKey, true)
           .then(() => {
             isTransitioning = false;
@@ -1534,17 +1406,13 @@
       lucide.createIcons();
     }
 
-    function openVideoModal(platform, videoId) {
+    function openVideoModal(videoId) {
       if (isPlaying && mcWidget) {
         mcWidget.pause();
       }
       const m = document.getElementById('video-modal');
       const frame = document.getElementById('video-frame');
-      if (platform === 'vimeo') {
-        frame.src = `https://player.vimeo.com/video/${videoId}?autoplay=1&title=0&byline=0&portrait=0`;
-      } else {
-        frame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
-      }
+      frame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
@@ -1656,11 +1524,9 @@
         else radioShows.push({ cast, meta });
       });
 
-      // Ensure newest episodes always lead each section
       pufShows.sort((a, b) => (b.meta.epInt || 0) - (a.meta.epInt || 0));
       radioShows.sort((a, b) => (b.meta.epInt || 0) - (a.meta.epInt || 0));
 
-      // Sync Latest Drop (Hero + Default Player Display + Preload)
       const latest = cloudcasts[0];
       const latestMeta = parseShowMetadata(latest.name);
       const latestArt = latest.pictures?.large || latest.pictures?.['320wx320h'] || latest.pictures?.medium || '';
@@ -1734,7 +1600,7 @@
           artEl.classList.remove('hidden');
           if (numEl) numEl.classList.add('hidden');
         } else if (numEl) {
-          numEl.innerText = featPuf.meta.epNumber || 'NEW';
+          numEl.innerText = featPuf.meta.epNumber || '60';
           numEl.classList.remove('hidden');
           if (artEl) artEl.classList.add('hidden');
         }
@@ -1856,12 +1722,22 @@
     function syncMixcloudLiveData() {
       populateMixcloudCatalog(fallbackCatalog);
 
-      const script = document.createElement('script');
-      script.src = `https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&callback=handleMixcloudLiveFeed&_=${Date.now()}`;
-      script.onerror = () => {
-        console.warn('Mixcloud live feed retained fallback catalog.');
-      };
-      document.body.appendChild(script);
+      // Dual loader: direct CORS fetch + JSONP fallback so live Mixcloud uploads always sync
+      fetch(`https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&_=${Date.now()}`)
+        .then(res => res.json())
+        .then(payload => {
+          if (payload && payload.data && payload.data.length > 0) {
+            populateMixcloudCatalog(payload.data);
+          }
+        })
+        .catch(() => {
+          const script = document.createElement('script');
+          script.src = `https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&callback=handleMixcloudLiveFeed&_=${Date.now()}`;
+          script.onerror = () => {
+            console.warn('Mixcloud live feed retained updated fallback catalog.');
+          };
+          document.body.appendChild(script);
+        });
     }
 
     let statsState = {
@@ -1900,7 +1776,6 @@
       renderDesktopVideos();
       renderMobileVideo();
       syncYouTubeVideos();
-      syncVimeoShowcase();
       syncMixcloudLiveData();
 
       setInterval(() => {
