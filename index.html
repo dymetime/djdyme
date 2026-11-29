@@ -176,7 +176,7 @@
         <span class="text-slate-600">|</span>
         <a href="#dymetime-radio" class="hover:text-[#FFD54F] transition">DYMETIME RADIO</a>
         <span class="text-slate-600">|</span>
-        <a href="#video-mixes" class="hover:text-[#FFD54F] transition">VIDEOS</a>
+        <a href="#video-mixes" class="hover:text-[#FFD54F] transition">VIDEO MIXES</a>
         <span class="text-slate-600">|</span>
         <a href="#mix-vault" class="hover:text-[#FFD54F] transition">THE VAULT</a>
         <span class="text-slate-600">|</span>
@@ -187,7 +187,7 @@
         <button onclick="openBookingModal('Booking Inquiry')" class="px-3 py-1.5 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition">
           Bookings
         </button>
-        <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 text-slate-300 hover:text-white">
+        <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 text-slate-300 hover:text-white" aria-label="Toggle menu">
           <i data-lucide="menu" id="menu-icon" class="w-5 h-5"></i>
         </button>
       </div>
@@ -197,10 +197,9 @@
     <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.08] bg-[#050811]/98 px-5 py-3 space-y-2 text-xs font-mono tracking-wider text-slate-200">
       <a href="#pull-up-fridays" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">PULL UP FRIDAYS</a>
       <a href="#dymetime-radio" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">DYMETIME RADIO</a>
-      <a href="#video-mixes" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">VIDEOS</a>
+      <a href="#video-mixes" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">VIDEO MIXES</a>
       <a href="#mix-vault" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">THE VAULT</a>
       <a href="#about-me" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">ABOUT</a>
-      <a href="#spotify-playlist" onclick="toggleMobileMenu()" class="block py-1 text-[#1DB954]">SPOTIFY PLAYLIST</a>
       <a href="#stage-dispatch" onclick="toggleMobileMenu()" class="block py-1 text-[#FFD54F]">TOUR & VIP ACCESS</a>
     </div>
   </header>
@@ -217,7 +216,7 @@
     <!-- COMMAND BAR -->
     <div class="mt-3 grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-between pb-2.5 border-b border-white/[0.08] w-full">
       <div class="contents sm:flex sm:items-center sm:gap-2">
-        <button id="hero-latest-btn" onclick="playMixcloud('spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', 'Pull Up Fridays - Ep. 57', 'Kompa, Afrobeat & Dancehall', '', 'puf')" class="h-9 px-2 sm:px-3.5 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[10px] sm:text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.25)] min-w-0">
+        <button id="hero-latest-btn" onclick="playLatestDrop()" class="h-9 px-2 sm:px-3.5 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[10px] sm:text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.25)] min-w-0">
           <i data-lucide="play" class="w-3.5 h-3.5 fill-current shrink-0"></i>
           <span class="truncate">Stream Latest Drop</span>
         </button>
@@ -229,11 +228,6 @@
       </div>
 
       <div class="hidden sm:flex items-center gap-3 text-[10px] font-mono text-slate-400">
-        <a href="#spotify-playlist" class="hover:text-white transition flex items-center gap-1">
-          <svg class="w-3 h-3 fill-current text-[#1DB954]" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.498 17.307c-.218.358-.684.474-1.042.256-2.859-1.747-6.457-2.142-10.697-1.173-.41.094-.817-.162-.911-.572-.094-.41.162-.817.572-.911 4.636-1.06 8.608-.614 11.822 1.358.358.218.474.684.256 1.042zm1.468-3.26c-.275.448-.862.59-1.31.314-3.273-2.012-8.261-2.596-12.13-1.42-.505.153-1.042-.136-1.195-.641-.153-.505.136-1.042.641-1.195 4.417-1.34 9.914-.687 13.68 1.632.448.276.59.862.314 1.31zm.126-3.393C15.174 8.32 8.742 8.107 5.093 9.215c-.602.183-1.24-.162-1.423-.764-.183-.602.162-1.24.764-1.423 4.205-1.277 11.31-1.026 15.82 1.652.542.321.72 1.022.399 1.564-.321.542-1.022.72-1.561.41z"/></svg>
-          Spotify Feed
-        </a>
-        <span>•</span>
         <button onclick="openVipModal()" class="hover:text-[#FFB300] transition">VIP Access</button>
       </div>
     </div>
@@ -266,25 +260,25 @@
       <!-- Featured Mix Anchor -->
       <div id="puf-featured-card" class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#0e1628] to-[#090f1d] border-2 border-[#FFB300]/50 shadow-[0_4px_24px_rgba(255,179,0,0.15)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div id="puf-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFB300]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFB300] transition relative group" onclick="playMixcloud('spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', 'Pull Up Fridays - Ep. 57', 'Kompa, Afrobeat & Dancehall', '', 'puf')">
-            <img id="puf-featured-art" src="" alt="Episode 57 Cover" class="w-full h-full object-cover hidden" />
-            <span id="puf-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFB300]">57</span>
+          <div id="puf-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFB300]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFB300] transition relative group" onclick="playFeaturedPuf()">
+            <img id="puf-featured-art" src="" alt="Latest Pull Up Fridays Cover" class="w-full h-full object-cover hidden" />
+            <span id="puf-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFB300]">60</span>
           </div>
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded bg-[#FFB300] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider">FEATURED AIRING</span>
-              <span id="puf-featured-tag" class="text-[9px] font-mono text-slate-400">EPISODE 57</span>
+              <span id="puf-featured-tag" class="text-[9px] font-mono text-slate-400">PULL UP FRIDAYS EP. 60</span>
             </div>
-            <h3 id="puf-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Kompa, Afrobeat & Dancehall</h3>
-            <p id="puf-featured-desc" class="text-xs text-slate-300 truncate">Featuring Guest DJ Travis (254). Continuous broadcast cut.</p>
+            <h3 id="puf-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Jersey Club . Trap . RnB</h3>
+            <p id="puf-featured-desc" class="text-xs text-slate-300 truncate">Pull Up Fridays 60 | Jersey Club . Trap . RnB</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-          <button id="puf-featured-btn" data-slug="spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254" onclick="playMixcloud('spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', 'Pull Up Fridays - Ep. 57', 'Kompa, Afrobeat & Dancehall', '', 'puf')" class="h-9 flex-1 sm:flex-initial px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
+          <button id="puf-featured-btn" data-slug="spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb" onclick="playFeaturedPuf()" class="h-9 flex-1 sm:flex-initial px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
             <i data-lucide="play" class="btn-play-icon w-3.5 h-3.5 fill-current"></i> <span class="btn-play-text">Play Mix</span>
           </button>
-          <button id="puf-featured-dl-btn" onclick="triggerDownloadGate('Pull Up Fridays - Ep. 57')" class="h-9 px-3 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-[#FFB300] transition flex items-center justify-center shrink-0" title="Download Master File">
+          <button id="puf-featured-dl-btn" onclick="triggerDownloadGate(document.getElementById('puf-featured-title').innerText)" class="h-9 px-3 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-[#FFB300] transition flex items-center justify-center shrink-0" title="Download Master File">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -322,21 +316,21 @@
       <!-- Featured Radio Anchor -->
       <div id="radio-featured-card" class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#0e1628] to-[#090f1d] border-2 border-[#FFD54F]/50 shadow-[0_4px_24px_rgba(255,213,79,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div id="radio-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFD54F]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFD54F] transition relative group" onclick="playMixcloud('dymetime-radio-29-throwback-atlanta-hits', 'Dymetime Radio - 029', 'Throwback Atlanta Hits', '', 'radio')">
-            <img id="radio-featured-art" src="" alt="Session 029 Cover" class="w-full h-full object-cover hidden" />
+          <div id="radio-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFD54F]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFD54F] transition relative group" onclick="playFeaturedRadio()">
+            <img id="radio-featured-art" src="" alt="Latest Dymetime Radio Cover" class="w-full h-full object-cover hidden" />
             <span id="radio-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFD54F]">029</span>
           </div>
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded bg-[#FFD54F] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider">LATEST SESSION</span>
-              <span id="radio-featured-tag" class="text-[9px] font-mono text-slate-400">SESSION 029</span>
+              <span id="radio-featured-tag" class="text-[9px] font-mono text-slate-400">DYMETIME RADIO 029</span>
             </div>
             <h3 id="radio-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Throwback Atlanta Hits</h3>
-            <p id="radio-featured-desc" class="text-xs text-slate-300 truncate">Southern Hip Hop, Crunk classics & Dirty South master blend.</p>
+            <p id="radio-featured-desc" class="text-xs text-slate-300 truncate">Dymetime Radio 29 | Throwback Atlanta Hits</p>
           </div>
         </div>
         <div class="w-full sm:w-auto self-end sm:self-center">
-          <button id="radio-featured-btn" data-slug="dymetime-radio-29-throwback-atlanta-hits" onclick="playMixcloud('dymetime-radio-29-throwback-atlanta-hits', 'Dymetime Radio - 029', 'Throwback Atlanta Hits', '', 'radio')" class="h-9 w-full sm:w-auto px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
+          <button id="radio-featured-btn" data-slug="dymetime-radio-29-throwback-atlanta-hits" onclick="playFeaturedRadio()" class="h-9 w-full sm:w-auto px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
             <i data-lucide="play" class="btn-play-icon w-3.5 h-3.5 fill-current"></i> <span class="btn-play-text">Play Session</span>
           </button>
         </div>
@@ -391,11 +385,11 @@
       </div>
     </section>
 
-    <!-- 04 // VIDEO MIXES -->
+    <!-- 04 // VIDEO MIXES (YOUTUBE AUTO-SYNC) -->
     <section id="video-mixes" class="space-y-3 w-full">
       <div class="flex items-center justify-between pb-2">
         <div class="flex items-center gap-2">
-          <h2 class="text-lg sm:text-xl font-display font-black text-white tracking-wide">VISUAL SETS</h2>
+          <h2 class="text-lg sm:text-xl font-display font-black text-white tracking-wide">VIDEO MIXES</h2>
           <span class="text-[9px] font-mono text-red-400 tracking-widest uppercase font-bold">YOUTUBE</span>
         </div>
         <a href="https://www.youtube.com/@dymetime" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white font-mono text-[11px] flex items-center gap-1 transition">
@@ -406,7 +400,7 @@
       <div class="block sm:hidden w-full">
         <div class="border border-white/10 rounded-xl overflow-hidden depth-card w-full">
           <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden" onclick="playActiveMobileVideo()">
-            <img id="mobile-video-thumb" src="https://img.youtube.com/vi/lFpetLPcdqI/hqdefault.jpg" class="w-full h-full object-cover">
+            <img id="mobile-video-thumb" src="https://img.youtube.com/vi/lFpetLPcdqI/hqdefault.jpg" alt="Uganda Video Mix 2024" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
               <div class="w-11 h-11 rounded-full bg-[#FFB300] text-black flex items-center justify-center shadow-lg"><i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i></div>
             </div>
@@ -418,10 +412,10 @@
               <p id="mobile-video-desc" class="text-[10px] font-mono text-slate-400 truncate mt-0.5">Sheebah, Vinka, Jose Chameleone</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="prevMobileVideo()" class="p-1.5 rounded bg-white/5 border border-white/10 text-white">
+              <button onclick="prevMobileVideo()" class="p-1.5 rounded bg-white/5 border border-white/10 text-white" aria-label="Previous video mix">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
               </button>
-              <button onclick="nextMobileVideo()" class="p-1.5 rounded bg-white/5 border border-white/10 text-white">
+              <button onclick="nextMobileVideo()" class="p-1.5 rounded bg-white/5 border border-white/10 text-white" aria-label="Next video mix">
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
             </div>
@@ -503,23 +497,7 @@
       </div>
     </section>
 
-    <!-- 07 // SPOTIFY COMPANION -->
-    <section id="spotify-playlist" class="space-y-2.5 my-4 w-full">
-      <div class="flex items-center justify-between pb-2">
-        <div class="flex items-center gap-2">
-          <h2 class="text-base sm:text-lg font-display font-black text-white tracking-wide">SPOTIFY COMPANION</h2>
-          <span class="text-[9px] font-mono text-[#1DB954] uppercase font-bold">LATEST ADDS FIRST</span>
-        </div>
-        <a href="https://open.spotify.com/playlist/60SPCZFgu3PbSTHfJPknD1?si=S6Kx-IiyRkawj60wCElJKA" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-[#1DB954] hover:underline flex items-center gap-1">
-          Open Spotify <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-      <div class="rounded-xl overflow-hidden border border-white/[0.08] bg-black/60 w-full">
-        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/60SPCZFgu3PbSTHfJPknD1?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      </div>
-    </section>
-
-    <!-- 08 // SLIMMED-DOWN FLUSH INTERACTION HUB -->
+    <!-- 07 // SLIMMED-DOWN FLUSH INTERACTION HUB -->
     <section id="stage-dispatch" class="rounded-xl depth-card overflow-hidden border border-white/10 my-4 w-full divide-y divide-white/[0.08]">
       
       <!-- Tour & Performance Management -->
@@ -562,8 +540,8 @@
         </button>
 
         <div class="flex items-center gap-2.5 sm:gap-3 text-[11px]">
-          <a href="https://cash.app/$dymetime" target="_blank" rel="noopener noreferrer" class="hover:text-[#00D632] transition flex items-center gap-1 font-bold">
-            <span class="text-[#00D632]">$</span> Cash App <span class="text-slate-400 font-normal hidden sm:inline">($dymetime)</span>
+          <a href="https://cash.app/$djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#00D632] transition flex items-center gap-1 font-bold">
+            <span class="text-[#00D632]">$</span> Cash App <span class="text-slate-400 font-normal hidden sm:inline">($djdyme)</span>
           </a>
           <span class="text-slate-700">|</span>
           <a href="https://buymeacoffee.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFDD00] transition flex items-center gap-1 font-bold">
@@ -609,8 +587,8 @@
           </div>
         </div>
         <div class="truncate">
-          <h4 id="player-title" class="font-display font-bold text-xs text-white truncate">Pull Up Fridays - Ep. 57</h4>
-          <p id="player-subtitle" class="font-mono text-[10px] text-[#FFB300] truncate">Kompa, Afrobeat & Dancehall</p>
+          <h4 id="player-title" class="font-display font-bold text-xs text-white truncate">Pull Up Fridays - Ep. 60</h4>
+          <p id="player-subtitle" class="font-mono text-[10px] text-[#FFB300] truncate">Jersey Club . Trap . RnB</p>
         </div>
       </div>
 
@@ -637,15 +615,15 @@
 
       <div class="hidden sm:flex items-center justify-end w-1/4">
         <span class="text-[9px] font-mono text-slate-400 border border-white/10 px-2 py-0.5 rounded uppercase flex items-center gap-1">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#FFB300] animate-pulse"></span> AUTOPLAY ON
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FFB300] animate-pulse"></span> CONTINUOUS PLAY
         </span>
       </div>
     </div>
   </div>
 
-  <!-- Mixcloud Engine (Positioned Offscreen to preserve browser audio session & WebKit postMessage channels) -->
+  <!-- Mixcloud Engine (No initial autoplay; offscreen to keep mobile audio bridge alive) -->
   <iframe id="mixcloud-frame" 
-          src="https://player-widget.mixcloud.com/widget/iframe/?mini=1&light=0&autoplay=1&feed=%2Fdjdyme%2Fspinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254%2F" 
+          src="https://player-widget.mixcloud.com/widget/iframe/?mini=1&light=0&feed=%2Fdjdyme%2Fspinz-fm-pull-up-fridays-60-jersey-club-trap-rnb%2F" 
           style="position: absolute; width: 1px; height: 1px; opacity: 0.01; left: -9999px; pointer-events: none;" 
           allow="autoplay *; encrypted-media *">
   </iframe>
@@ -735,13 +713,14 @@
     </div>
   </div>
 
-  <div id="video-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+  <!-- VIDEO MODAL (YouTube Video Mixes) -->
+  <div id="video-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeVideoModal()">
     <div class="relative max-w-2xl w-full bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-      <button onclick="closeVideoModal()" class="absolute top-3 right-3 z-10 p-1 bg-black text-white rounded-full hover:text-[#FFD54F]">
+      <button onclick="closeVideoModal()" class="absolute top-3 right-3 z-10 p-1.5 bg-black/80 text-white rounded-full hover:text-[#FFD54F] border border-white/10">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
       <div class="aspect-video w-full">
-        <iframe id="video-frame" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="video-frame" class="w-full h-full" src="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
     </div>
   </div>
@@ -750,7 +729,13 @@
   <script>
     lucide.createIcons();
 
+    const defaultBannerArt = 'https://djdyme.vercel.app/images/dymebanner26.jpg';
+
+    // Clean initial catalog with real metadata (no broken thumbnail hashes; live Mixcloud API injects genuine cover art)
     const fallbackCatalog = [
+      { slug: 'spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb', name: 'Spinz Fm | Pull Up Fridays 60 | Jersey Club . Trap . RnB' },
+      { slug: 'spinz-fm-pull-up-fridays-59-afrobeat-dancehall-hip-hop', name: 'Spinz Fm | Pull Up Fridays 59 | Afrobeat . Dancehall . Hip Hop' },
+      { slug: 'spinz-fm-pull-up-fridays-58-kompa-afrobeat-dancehall', name: 'Spinz Fm | Pull Up Fridays 58 | Kompa . Afrobeat . Dancehall' },
       { slug: 'spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', name: 'Spinz Fm | Pull Up Fridays 57 | Kompa . Afrobeat . Dancehall' },
       { slug: 'spinz-fm-pull-up-fridays-56-afrobeat-urban-piano', name: 'Spinz Fm | Pull Up Fridays 56 | Afrobeats 360' },
       { slug: 'spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx', name: 'Spinz Fm | Pull Up Fridays 55 | Old School Reggae & Dancehall' },
@@ -774,7 +759,12 @@
     let currentTrackIndex = 0;
     let currentCategoryFilter = 'all';
     let currentActiveSlug = '';
+    let latestDropItem = null;
+    let featuredPufItem = null;
+    let featuredRadioItem = null;
     let isTransitioning = false;
+    let hasPreloadedLatest = false;
+    let liveFeedLoaded = false;
 
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
@@ -854,7 +844,6 @@
       modal.classList.add('flex');
     }
 
-    // Fast, Non-Blocking Form Submissions (Never freezes audio with popup alert boxes)
     async function handleVipModalSubmit(e) {
       e.preventDefault();
 
@@ -1022,6 +1011,7 @@
       }
     }
 
+    // YOUTUBE VIDEO MIXES DATASET & AUTOMATIC SYNC
     let videoMixes = [
       { id: 'lFpetLPcdqI', title: 'Uganda Video Mix 2024', desc: 'Sheebah, Vinka, Jose Chameleone', duration: '26:24' },
       { id: 'gsoHGAKgpbs', title: 'Arbantone Video Mix 2024', desc: 'Breeder, Maandy, Tipsy Gee', duration: '32:15' },
@@ -1053,7 +1043,34 @@
 
     function playActiveMobileVideo() {
       if (!videoMixes.length) return;
-      openVideoModal(`https://www.youtube.com/embed/${videoMixes[currentMobileIndex].id}?autoplay=1`);
+      openVideoModal(videoMixes[currentMobileIndex].id);
+    }
+
+    function syncYouTubeVideos() {
+      const channelId = 'UCr0Jq-dD1b4qS6qD_WjWw1A';
+      fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`)}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.items && data.items.length > 0) {
+            const fetched = data.items.slice(0, 6).map(it => {
+              const vid = (it.guid || '').replace('yt:video:', '') || (it.link || '').split('v=')[1];
+              return {
+                id: vid,
+                title: it.title,
+                desc: 'DJ DYME Official Video Mix',
+                duration: 'HD MIX'
+              };
+            }).filter(item => item.id);
+            if (fetched.length > 0) {
+              videoMixes = fetched;
+              renderDesktopVideos();
+              renderMobileVideo();
+            }
+          }
+        })
+        .catch(() => {
+          // Retain curated YouTube video mixes on network block
+        });
     }
 
     function renderDesktopVideos() {
@@ -1061,11 +1078,17 @@
       if (!container) return;
       container.innerHTML = videoMixes.map(v => `
         <div class="rounded-xl border border-white/10 overflow-hidden depth-card group hover:border-[#FFB300]/50 transition">
-          <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('https://www.youtube.com/embed/${v.id}?autoplay=1')">
+          <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('${v.id}')">
             <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg"
+                 alt="${v.title.replace(/"/g, '&quot;')}"
                  loading="lazy"
                  decoding="async"
                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <div class="w-10 h-10 rounded-full bg-[#FFB300] text-black flex items-center justify-center shadow-lg">
+                <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+              </div>
+            </div>
             <span class="absolute bottom-1.5 right-1.5 bg-black text-white font-mono text-[9px] px-1.5 py-0.5 rounded">${v.duration}</span>
           </div>
           <div class="p-2.5">
@@ -1085,8 +1108,7 @@
 
     function updateLockScreenMetadata(title, subtitle, artworkUrl) {
       if ('mediaSession' in navigator) {
-        const defaultBanner = 'https://djdyme.vercel.app/images/dymebanner26.jpg';
-        const img = artworkUrl || defaultBanner;
+        const img = artworkUrl || defaultBannerArt;
         navigator.mediaSession.metadata = new MediaMetadata({
           title: title || 'DJ DYME Master Mix',
           artist: 'DJ DYME',
@@ -1114,8 +1136,14 @@
 
     function initMixcloudWidget() {
       try {
+        if (!window.Mixcloud || !mcFrame) return;
         mcWidget = Mixcloud.PlayerWidget(mcFrame);
         mcWidget.ready.then(() => {
+          if (!hasPreloadedLatest && latestDropItem && !isPlaying) {
+            hasPreloadedLatest = true;
+            mcWidget.load(`/djdyme/${latestDropItem.slug}/`, false).catch(() => {});
+          }
+
           mcWidget.events.play.on(() => {
             isPlaying = true;
             isTransitioning = false;
@@ -1124,7 +1152,7 @@
             }
             if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
             updateDeckUI();
-            syncSectionPlayButtons();
+            highlightActiveVaultTrack(currentActiveSlug);
           });
 
           mcWidget.events.pause.on(() => {
@@ -1135,13 +1163,14 @@
               }
               if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
               updateDeckUI();
-              syncSectionPlayButtons();
+              highlightActiveVaultTrack(currentActiveSlug);
             }
           });
 
           mcWidget.events.ended.on(() => {
-            // Clean auto-advance next show without freeze
-            playNextTrack();
+            if (!isTransitioning) {
+              playNextTrack();
+            }
           });
 
           mcWidget.events.progress.on((position, duration) => {
@@ -1160,7 +1189,7 @@
             }
           });
         }).catch(err => {
-          console.warn('Mixcloud Widget init retry scheduled:', err);
+          console.warn('Mixcloud Widget init notice:', err);
         });
       } catch (err) {
         console.warn('Mixcloud script attachment notice:', err);
@@ -1241,9 +1270,30 @@
       syncSectionPlayButtons();
     }
 
-    // Simplified, zero-lag mix playback (Starts immediately from beginning with no race conditions)
+    function playLatestDrop() {
+      const target = latestDropItem || playlistQueue[0];
+      if (target) {
+        playMixcloud(target.slug, target.title, target.subtitle, target.artwork);
+      }
+    }
+
+    function playFeaturedPuf() {
+      const target = featuredPufItem || playlistQueue.find(t => t.category === 'puf') || playlistQueue[0];
+      if (target) {
+        playMixcloud(target.slug, target.title, target.subtitle, target.artwork);
+      }
+    }
+
+    function playFeaturedRadio() {
+      const target = featuredRadioItem || playlistQueue.find(t => t.category === 'radio') || playlistQueue[0];
+      if (target) {
+        playMixcloud(target.slug, target.title, target.subtitle, target.artwork);
+      }
+    }
+
     function playMixcloud(slug, title, subtitle, artworkUrl = '') {
-      // Toggle play/pause if user tapped currently playing mix
+      if (!slug) return;
+
       if (currentActiveSlug === slug && mcWidget) {
         mcWidget.togglePlay();
         return;
@@ -1255,6 +1305,8 @@
 
       document.getElementById('player-title').innerText = title;
       document.getElementById('player-subtitle').innerText = subtitle;
+      document.getElementById('current-time').innerText = '00:00';
+      document.getElementById('progress-bar').style.width = '0%';
       updateDeckUI();
       highlightActiveVaultTrack(slug);
 
@@ -1264,23 +1316,24 @@
         if (!artworkUrl) artworkUrl = playlistQueue[idx].artwork || '';
       }
 
-      // Sync mobile lock screen metadata immediately
       updateLockScreenMetadata(title, subtitle, artworkUrl);
 
-      // Start lockscreen audio bridge cleanly on user gesture
       if (lockAudio && lockAudio.paused) {
         lockAudio.play().catch(() => {});
       }
 
-      // Direct, clean widget execution with zero delay
+      if (!mcWidget && window.Mixcloud && mcFrame) {
+        mcWidget = Mixcloud.PlayerWidget(mcFrame);
+      }
+
       const feedKey = `/djdyme/${slug}/`;
       if (mcWidget) {
         mcWidget.load(feedKey, true)
           .then(() => {
-            mcWidget.seek(0);
-            mcWidget.play();
+            isTransitioning = false;
           })
           .catch(() => {
+            isTransitioning = false;
             if (mcWidget.play) mcWidget.play();
           });
       }
@@ -1301,16 +1354,22 @@
     }
 
     function toggleDeckPlay() {
-      if (mcWidget) mcWidget.togglePlay();
+      if (!currentActiveSlug) {
+        playLatestDrop();
+        return;
+      }
+      if (mcWidget) {
+        mcWidget.togglePlay();
+      }
     }
 
     function seekDeck(e) {
-      if (!mcWidget) return;
+      if (!mcWidget || !currentActiveSlug) return;
       const rect = e.currentTarget.getBoundingClientRect();
-      const pct = (e.clientX - rect.left) / rect.width;
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       mcWidget.getDuration().then(dur => {
-        mcWidget.seek(pct * dur);
-      });
+        if (dur > 0) mcWidget.seek(pct * dur);
+      }).catch(() => {});
     }
 
     function updateDeckUI() {
@@ -1326,9 +1385,13 @@
       lucide.createIcons();
     }
 
-    function openVideoModal(url) {
+    function openVideoModal(videoId) {
+      if (isPlaying && mcWidget) {
+        mcWidget.pause();
+      }
       const m = document.getElementById('video-modal');
-      document.getElementById('video-frame').src = url;
+      const frame = document.getElementById('video-frame');
+      frame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
@@ -1380,6 +1443,7 @@
 
       let epMatch = rawName.match(/(?:ep(?:isode)?\.?|#|\s)(\d{1,3})\b/i);
       let epNumber = epMatch ? epMatch[1] : '';
+      let epInt = epNumber ? parseInt(epNumber, 10) : 0;
 
       let clean = rawName
         .replace(/^spinz\s*fm\s*[-|:]?\s*/i, '')
@@ -1390,14 +1454,14 @@
       let subTitle = '';
 
       if (isPuf) {
-        mainTitle = epNumber ? `Episode ${epNumber}` : 'Pull Up Fridays';
+        mainTitle = epNumber ? `Pull Up Fridays - Ep. ${epNumber}` : 'Pull Up Fridays';
         let remaining = clean
           .replace(/pull\s*up\s*fridays\s*(?:ep(?:isode)?\.?|#|\s)?\d*/i, '')
           .replace(/^[|\-:\s]+|[|\-:\s]+$/g, '')
           .trim();
         subTitle = remaining || 'Continuous Master Cut';
       } else if (isRadio) {
-        mainTitle = epNumber ? `Session ${epNumber.padStart(3, '0')}` : 'Dymetime Radio';
+        mainTitle = epNumber ? `Dymetime Radio - ${epNumber.padStart(3, '0')}` : 'Dymetime Radio';
         let remaining = clean
           .replace(/dymetime\s*(?:radio)?\s*(?:session|#|\s)?\d*/i, '')
           .replace(/^[|\-:\s]+|[|\-:\s]+$/g, '')
@@ -1409,7 +1473,12 @@
         subTitle = parts.slice(1).join(' • ') || 'Live DJ Set';
       }
 
-      return { isPuf, isRadio, epNumber, mainTitle, subTitle, rawName: clean };
+      return { isPuf, isRadio, epNumber, epInt, mainTitle, subTitle, rawName: clean };
+    }
+
+    function getCoverArt(cast) {
+      if (!cast || !cast.pictures) return '';
+      return cast.pictures.large || cast.pictures['320wx320h'] || cast.pictures.medium || cast.pictures.extra_large || cast.pictures.thumbnail || '';
     }
 
     function populateMixcloudCatalog(cloudcasts) {
@@ -1417,7 +1486,7 @@
 
       playlistQueue = cloudcasts.map(item => {
         const m = parseShowMetadata(item.name);
-        const art = item.pictures?.large || item.pictures?.['320wx320h'] || item.pictures?.medium || '';
+        const art = getCoverArt(item);
         return {
           slug: item.slug,
           title: m.mainTitle,
@@ -1426,6 +1495,9 @@
           artwork: art
         };
       });
+
+      const activeIdx = playlistQueue.findIndex(t => t.slug === currentActiveSlug);
+      if (activeIdx !== -1) currentTrackIndex = activeIdx;
 
       const pufShows = [];
       const radioShows = [];
@@ -1436,28 +1508,45 @@
         else radioShows.push({ cast, meta });
       });
 
+      pufShows.sort((a, b) => (b.meta.epInt || 0) - (a.meta.epInt || 0));
+      radioShows.sort((a, b) => (b.meta.epInt || 0) - (a.meta.epInt || 0));
+
       const latest = cloudcasts[0];
       const latestMeta = parseShowMetadata(latest.name);
-      const latestArt = latest.pictures?.large || latest.pictures?.['320wx320h'] || latest.pictures?.medium || '';
-      const heroBtn = document.getElementById('hero-latest-btn');
-      if (heroBtn) {
-        heroBtn.onclick = () => playMixcloud(latest.slug, latestMeta.mainTitle, latestMeta.subTitle, latestArt);
+      const latestArt = getCoverArt(latest);
+      latestDropItem = {
+        slug: latest.slug,
+        title: latestMeta.mainTitle,
+        subtitle: latestMeta.subTitle,
+        artwork: latestArt
+      };
+
+      if (!currentActiveSlug) {
+        document.getElementById('player-title').innerText = latestMeta.mainTitle;
+        document.getElementById('player-subtitle').innerText = latestMeta.subTitle;
+      }
+
+      if (mcWidget && !hasPreloadedLatest && !isPlaying) {
+        hasPreloadedLatest = true;
+        mcWidget.load(`/djdyme/${latest.slug}/`, false).catch(() => {});
       }
 
       const renderCoverCard = (item, isDrawer = false, extraClasses = '', badgeLabel = 'EPISODE') => {
-        const artworkUrl = item.cast.pictures?.large || item.cast.pictures?.['320wx320h'] || item.cast.pictures?.medium || '';
+        const artworkUrl = getCoverArt(item.cast);
+        const epBadge = item.meta.epNumber || '•';
         return `
           <div data-slug="${item.cast.slug}" onclick="playMixcloud('${item.cast.slug}', '${item.meta.mainTitle.replace(/'/g, "\\'")}', '${item.meta.subTitle.replace(/'/g, "\\'")}', '${artworkUrl}')" class="mix-card-action p-2.5 rounded-xl depth-card flex items-center justify-between gap-3 group hover:border-[#FFB300]/60 transition cursor-pointer min-w-0 w-full ${extraClasses}">
             <div class="flex items-center gap-3 min-w-0 flex-1">
-              <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-black/60 shrink-0 border border-white/10 group-hover:scale-105 transition duration-300">
+              <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-black/80 shrink-0 border border-white/15 group-hover:scale-105 transition duration-300 flex items-center justify-center">
                 ${artworkUrl ? `
-                  <img src="${artworkUrl}" alt="${item.meta.subTitle}" loading="lazy" class="w-full h-full object-cover">
+                  <img src="${artworkUrl}" alt="${item.meta.subTitle.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">
+                  <div style="display:none" class="w-full h-full items-center justify-center font-display font-black text-xs text-[#FFB300]">${epBadge}</div>
                 ` : `
-                  <div class="w-full h-full flex items-center justify-center font-display font-bold text-xs text-[#FFB300]">
-                    ${item.meta.epNumber || '•'}
+                  <div class="w-full h-full flex items-center justify-center font-display font-black text-xs text-[#FFB300]">
+                    ${epBadge}
                   </div>
                 `}
-                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                   <i data-lucide="play" class="grid-hover-icon w-4 h-4 fill-[#FFB300] text-[#FFB300]"></i>
                 </div>
               </div>
@@ -1482,16 +1571,29 @@
         const titleEl = document.getElementById('puf-featured-title');
         const descEl = document.getElementById('puf-featured-desc');
         const btnEl = document.getElementById('puf-featured-btn');
-        const numBox = document.getElementById('puf-featured-num-box');
         const dlBtn = document.getElementById('puf-featured-dl-btn');
 
-        const featArt = featPuf.cast.pictures?.large || featPuf.cast.pictures?.['320wx320h'] || featPuf.cast.pictures?.medium || '';
+        const featArt = getCoverArt(featPuf.cast);
+        featuredPufItem = {
+          slug: featPuf.cast.slug,
+          title: featPuf.meta.mainTitle,
+          subtitle: featPuf.meta.subTitle,
+          artwork: featArt
+        };
+
         if (featArt && artEl) {
           artEl.src = featArt;
+          artEl.onerror = () => {
+            artEl.classList.add('hidden');
+            if (numEl) {
+              numEl.innerText = featPuf.meta.epNumber || '60';
+              numEl.classList.remove('hidden');
+            }
+          };
           artEl.classList.remove('hidden');
           if (numEl) numEl.classList.add('hidden');
         } else if (numEl) {
-          if (featPuf.meta.epNumber) numEl.innerText = featPuf.meta.epNumber;
+          numEl.innerText = featPuf.meta.epNumber || '60';
           numEl.classList.remove('hidden');
           if (artEl) artEl.classList.add('hidden');
         }
@@ -1499,14 +1601,8 @@
         if (tagEl) tagEl.innerText = `PULL UP FRIDAYS EP. ${featPuf.meta.epNumber || 'LATEST'}`;
         if (titleEl) titleEl.innerText = featPuf.meta.subTitle;
         if (descEl) descEl.innerText = featPuf.meta.rawName;
-        
-        const pufAction = () => playMixcloud(featPuf.cast.slug, `Pull Up Fridays - Ep. ${featPuf.meta.epNumber}`, featPuf.meta.subTitle, featArt);
-        if (btnEl) {
-          btnEl.setAttribute('data-slug', featPuf.cast.slug);
-          btnEl.onclick = pufAction;
-        }
-        if (numBox) numBox.onclick = pufAction;
-        if (dlBtn) dlBtn.onclick = () => triggerDownloadGate(`Pull Up Fridays - Ep. ${featPuf.meta.epNumber}`);
+        if (btnEl) btnEl.setAttribute('data-slug', featPuf.cast.slug);
+        if (dlBtn) dlBtn.onclick = () => triggerDownloadGate(featPuf.meta.mainTitle);
 
         const pufDeskInitial = pufShows.slice(1, 7);
         const pufDeskDrawer = pufShows.slice(7, 16);
@@ -1534,11 +1630,24 @@
         const rTitleEl = document.getElementById('radio-featured-title');
         const rDescEl = document.getElementById('radio-featured-desc');
         const rBtnEl = document.getElementById('radio-featured-btn');
-        const rNumBox = document.getElementById('radio-featured-num-box');
 
-        const radioArt = featRadio.cast.pictures?.large || featRadio.cast.pictures?.['320wx320h'] || featRadio.cast.pictures?.medium || '';
+        const radioArt = getCoverArt(featRadio.cast);
+        featuredRadioItem = {
+          slug: featRadio.cast.slug,
+          title: featRadio.meta.mainTitle,
+          subtitle: featRadio.meta.subTitle,
+          artwork: radioArt
+        };
+
         if (radioArt && rArtEl) {
           rArtEl.src = radioArt;
+          rArtEl.onerror = () => {
+            rArtEl.classList.add('hidden');
+            if (rNumEl) {
+              rNumEl.innerText = featRadio.meta.epNumber ? featRadio.meta.epNumber.padStart(3, '0') : '029';
+              rNumEl.classList.remove('hidden');
+            }
+          };
           rArtEl.classList.remove('hidden');
           if (rNumEl) rNumEl.classList.add('hidden');
         } else if (rNumEl) {
@@ -1550,13 +1659,7 @@
         if (rTagEl) rTagEl.innerText = `DYMETIME RADIO ${featRadio.meta.epNumber ? featRadio.meta.epNumber.padStart(3, '0') : 'SESSION'}`;
         if (rTitleEl) rTitleEl.innerText = featRadio.meta.subTitle;
         if (rDescEl) rDescEl.innerText = featRadio.meta.rawName;
-
-        const radioAction = () => playMixcloud(featRadio.cast.slug, featRadio.meta.mainTitle, featRadio.meta.subTitle, radioArt);
-        if (rBtnEl) {
-          rBtnEl.setAttribute('data-slug', featRadio.cast.slug);
-          rBtnEl.onclick = radioAction;
-        }
-        if (rNumBox) rNumBox.onclick = radioAction;
+        if (rBtnEl) rBtnEl.setAttribute('data-slug', featRadio.cast.slug);
 
         const radioDeskInitial = radioShows.slice(1, 7);
         const radioDeskDrawer = radioShows.slice(7, 16);
@@ -1584,7 +1687,7 @@
           const displayCategory = meta.isPuf ? 'PULL UP FRIDAYS' : 'DYMETIME RADIO';
           const searchMetadata = `${meta.mainTitle} ${meta.subTitle} ${meta.rawName} ${displayCategory}`.toLowerCase();
           const isCurrentlyPlaying = item.slug === currentActiveSlug;
-          const art = item.pictures?.large || item.pictures?.['320wx320h'] || item.pictures?.medium || '';
+          const art = getCoverArt(item);
 
           return `
             <div class="vault-item flex items-center justify-between p-2.5 rounded-lg depth-card hover:border-[#FFD54F]/60 transition cursor-pointer min-w-0 ${isCurrentlyPlaying ? 'active-playing' : ''}" 
@@ -1612,19 +1715,39 @@
 
     window.handleMixcloudLiveFeed = function(payload) {
       if (payload && payload.data && payload.data.length > 0) {
+        liveFeedLoaded = true;
         populateMixcloudCatalog(payload.data);
       }
     };
 
     function syncMixcloudLiveData() {
+      // Render instant fallback first so page never waits on network
       populateMixcloudCatalog(fallbackCatalog);
 
+      const apiUrl = `https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&_=${Date.now()}`;
+
+      // 1. Primary JSONP loader (pulls genuine Mixcloud cover art & newest uploads directly)
       const script = document.createElement('script');
-      script.src = 'https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&callback=handleMixcloudLiveFeed';
-      script.onerror = () => {
-        console.warn('Mixcloud live feed retained fallback catalog.');
-      };
+      script.src = `${apiUrl}&callback=handleMixcloudLiveFeed`;
       document.body.appendChild(script);
+
+      // 2. Fallback proxy loader if Safari/Brave tracking shield blocks third-party JSONP scripts
+      setTimeout(() => {
+        if (!liveFeedLoaded) {
+          fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(apiUrl)}`)
+            .then(res => res.json())
+            .then(wrapper => {
+              if (wrapper && wrapper.contents) {
+                const parsed = JSON.parse(wrapper.contents);
+                if (parsed && parsed.data && parsed.data.length > 0) {
+                  liveFeedLoaded = true;
+                  populateMixcloudCatalog(parsed.data);
+                }
+              }
+            })
+            .catch(() => {});
+        }
+      }, 2200);
     }
 
     let statsState = {
@@ -1662,6 +1785,7 @@
 
       renderDesktopVideos();
       renderMobileVideo();
+      syncYouTubeVideos();
       syncMixcloudLiveData();
 
       setInterval(() => {
