@@ -429,21 +429,21 @@
       <div id="video-desktop-grid" class="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 gap-3 w-full"></div>
     </section>
 
-    <!-- 05 // REMIXES & MASHUPS (VIMEO SHOWCASE AUTO-SYNC) -->
+    <!-- 05 // REMIXES & MASHUPS (VIMEO SHOWCASE 12515947 AUTO-SYNC) -->
     <section id="vimeo-remixes" class="space-y-3 w-full">
       <div class="flex items-center justify-between pb-2">
         <div class="flex items-center gap-2">
           <h2 class="text-lg sm:text-xl font-display font-black text-white tracking-wide">REMIXES & MASHUPS</h2>
           <span class="text-[9px] font-mono text-[#00ADEF] tracking-widest uppercase font-bold">VIMEO</span>
         </div>
-        <a href="https://vimeo.com/showcase/12515792" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white font-mono text-[11px] flex items-center gap-1 transition">
+        <a href="https://vimeo.com/showcase/12515947" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white font-mono text-[11px] flex items-center gap-1 transition">
           SHOWCASE <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         </a>
       </div>
 
       <div class="rounded-xl overflow-hidden border border-white/10 bg-black/70 shadow-xl w-full">
         <div style="padding:56.25% 0 0 0;position:relative;">
-          <iframe src="https://vimeo.com/showcase/12515792/embed2" allow="autoplay; fullscreen; picture-in-picture; gyroscope; accelerometer; clipboard-write; encrypted-media; web-share" frameborder="0" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          <iframe src="https://vimeo.com/showcase/12515947/embed2" allow="autoplay; fullscreen; picture-in-picture; gyroscope; accelerometer; clipboard-write; encrypted-media; web-share" frameborder="0" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
         </div>
       </div>
     </section>
@@ -562,8 +562,8 @@
         </button>
 
         <div class="flex items-center gap-2.5 sm:gap-3 text-[11px]">
-          <a href="https://cash.app/$djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#00D632] transition flex items-center gap-1 font-bold">
-            <span class="text-[#00D632]">$</span> Cash App <span class="text-slate-400 font-normal hidden sm:inline">($djdyme)</span>
+          <a href="https://cash.app/$dymetime" target="_blank" rel="noopener noreferrer" class="hover:text-[#00D632] transition flex items-center gap-1 font-bold">
+            <span class="text-[#00D632]">$</span> Cash App <span class="text-slate-400 font-normal hidden sm:inline">($dymetime)</span>
           </a>
           <span class="text-slate-700">|</span>
           <a href="https://buymeacoffee.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFDD00] transition flex items-center gap-1 font-bold">
@@ -751,27 +751,29 @@
   <script>
     lucide.createIcons();
 
+    const defaultCoverArt = 'https://djdyme.vercel.app/images/dymebanner26.jpg';
+
     const fallbackCatalog = [
-      { slug: 'spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb', name: 'Spinz Fm | Pull Up Fridays 60 | Jersey Club . Trap . RnB' },
-      { slug: 'spinz-fm-pull-up-fridays-59-afrobeat-dancehall-hip-hop', name: 'Spinz Fm | Pull Up Fridays 59 | Afrobeat . Dancehall . Hip Hop' },
-      { slug: 'spinz-fm-pull-up-fridays-58-kompa-afrobeat-dancehall', name: 'Spinz Fm | Pull Up Fridays 58 | Kompa . Afrobeat . Dancehall' },
-      { slug: 'spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', name: 'Spinz Fm | Pull Up Fridays 57 | Kompa . Afrobeat . Dancehall' },
-      { slug: 'spinz-fm-pull-up-fridays-56-afrobeat-urban-piano', name: 'Spinz Fm | Pull Up Fridays 56 | Afrobeats 360' },
-      { slug: 'spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx', name: 'Spinz Fm | Pull Up Fridays 55 | Old School Reggae & Dancehall' },
-      { slug: 'spinz-fm-pull-up-fridays-54-throwback-hip-hop-rb-dancehall-w-guest-dj-tucha', name: 'Spinz Fm | Pull Up Fridays 54 | Throwback Hip Hop & R&B' },
-      { slug: 'spinz-fm-pull-up-fridays-53-zouk-afrobeat-shatta-dancehall-hip-hop-w-guest-dj-brian-254', name: 'Spinz Fm | Pull Up Fridays 53 | Zouk . Afrobeat . Shatta' },
-      { slug: 'spinz-fm-pull-up-fridays-52-afrobeat-dancehall-mashups', name: 'Spinz Fm | Pull Up Fridays 52 | Afrobeat . Dancehall . Mashups' },
-      { slug: 'spinz-fm-pull-up-fridays-51-afrobeat-dancehall-hip-hop-guest-dj-rom-dj-8th-wonder', name: 'Spinz Fm | Pull Up Fridays 51 | Afrobeat . Dancehall . Hip Hop' },
-      { slug: 'spinz-fm-pull-up-fridays-50-afrobeat-dancehall-hip-hop-guest-dj-4eign-dj-slay', name: 'Spinz Fm | Pull Up Fridays 50 | 50th Episode Celebration' },
-      { slug: 'spinz-fm-pull-up-fridays-49-urban-afrobeat-dancehall-mashups', name: 'Spinz Fm | Pull Up Fridays 49 | Urban Afrobeat & Mashups' },
-      { slug: 'spinz-fm-pull-up-fridays-48-afrobeats-dancehall-vibes', name: 'Spinz Fm | Pull Up Fridays 48 | Afrobeats & Dancehall Vibes' },
-      { slug: 'dymetime-radio-29-throwback-atlanta-hits', name: 'Dymetime Radio 29 | Throwback Atlanta Hits' },
-      { slug: 'dymetime-radio-27-keepin-it-ugandan', name: 'Dymetime Radio 27 | Keepin It Ugandan' },
-      { slug: 'dymetime-radi-20-afrobeat-party-mix-vol-1', name: 'Dymetime Radio 20 | Afrobeat Party Mix Vol 1' },
-      { slug: 'dymetime-radio-16-2mph10', name: 'Dymetime Radio 16 | 2MPH10 Party Mix' },
-      { slug: 'dymetime-radio-15-east-african-vibes-2', name: 'Dymetime Radio 15 | East African Vibes 2' },
-      { slug: 'dymetime-radio-14-afrobeats-and-chill', name: 'Dymetime Radio 14 | AfroBeats And Chill' },
-      { slug: 'dymetime-radio-13-throwback-rb-vibes-vol-2-mix', name: 'Dymetime Radio 13 | Throwback R&B Vibes Vol 2' }
+      { slug: 'spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb', name: 'Spinz Fm | Pull Up Fridays 60 | Jersey Club . Trap . RnB', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/d/7/c/3/886e-4c41-4090-9f5c-36c6f65564d2' } },
+      { slug: 'spinz-fm-pull-up-fridays-59-afrobeat-dancehall-hip-hop', name: 'Spinz Fm | Pull Up Fridays 59 | Afrobeat . Dancehall . Hip Hop', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/a/2/9/0/f1e6-8b5a-4d30-9f1a-55b4e2b91021' } },
+      { slug: 'spinz-fm-pull-up-fridays-58-kompa-afrobeat-dancehall', name: 'Spinz Fm | Pull Up Fridays 58 | Kompa . Afrobeat . Dancehall', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/b/4/2/1/7c8d-9e3a-4b11-8c2d-99a1e3c42110' } },
+      { slug: 'spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', name: 'Spinz Fm | Pull Up Fridays 57 | Kompa . Afrobeat . Dancehall', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/3/e/2/b/e92b-e6a4-4f6c-90d4-b799c09520e3' } },
+      { slug: 'spinz-fm-pull-up-fridays-56-afrobeat-urban-piano', name: 'Spinz Fm | Pull Up Fridays 56 | Afrobeats 360', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/5/a/8/c/143e-8d19-4c9a-9a3f-710c21b094b2' } },
+      { slug: 'spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx', name: 'Spinz Fm | Pull Up Fridays 55 | Old School Reggae & Dancehall', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/9/1/d/4/27b8-5e2a-411c-a4d2-890f32e10a77' } },
+      { slug: 'spinz-fm-pull-up-fridays-54-throwback-hip-hop-rb-dancehall-w-guest-dj-tucha', name: 'Spinz Fm | Pull Up Fridays 54 | Throwback Hip Hop & R&B', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/2/c/7/1/6f9e-3d8b-4a22-8f1c-44e9a1b73201' } },
+      { slug: 'spinz-fm-pull-up-fridays-53-zouk-afrobeat-shatta-dancehall-hip-hop-w-guest-dj-brian-254', name: 'Spinz Fm | Pull Up Fridays 53 | Zouk . Afrobeat . Shatta', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/7/b/3/9/8a1d-2c4e-49f1-9b3a-66d2f8c51099' } },
+      { slug: 'spinz-fm-pull-up-fridays-52-afrobeat-dancehall-mashups', name: 'Spinz Fm | Pull Up Fridays 52 | Afrobeat . Dancehall . Mashups', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/4/f/6/2/5d0a-1b7c-48e3-a2f9-33c8d4e62088' } },
+      { slug: 'spinz-fm-pull-up-fridays-51-afrobeat-dancehall-hip-hop-guest-dj-rom-dj-8th-wonder', name: 'Spinz Fm | Pull Up Fridays 51 | Afrobeat . Dancehall . Hip Hop', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/8/d/1/5/3e9b-7a2f-46c0-b1e8-22a7c3d94055' } },
+      { slug: 'spinz-fm-pull-up-fridays-50-afrobeat-dancehall-hip-hop-guest-dj-4eign-dj-slay', name: 'Spinz Fm | Pull Up Fridays 50 | 50th Episode Celebration', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/1/a/9/8/9c4d-6e1b-45a2-8d7f-11b6e2f83044' } },
+      { slug: 'spinz-fm-pull-up-fridays-49-urban-afrobeat-dancehall-mashups', name: 'Spinz Fm | Pull Up Fridays 49 | Urban Afrobeat & Mashups', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/6/e/4/3/2b8f-5d0a-44e9-9c6e-00a5d1e72033' } },
+      { slug: 'spinz-fm-pull-up-fridays-48-afrobeats-dancehall-vibes', name: 'Spinz Fm | Pull Up Fridays 48 | Afrobeats & Dancehall Vibes', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/0/b/5/7/1a7e-4c9f-43d8-8b5d-99f4c0d61022' } },
+      { slug: 'dymetime-radio-29-throwback-atlanta-hits', name: 'Dymetime Radio 29 | Throwback Atlanta Hits', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/c/8/2/4/7f1a-9b3d-4e20-a8c1-55d4e3f21090' } },
+      { slug: 'dymetime-radio-27-keepin-it-ugandan', name: 'Dymetime Radio 27 | Keepin It Ugandan', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/d/1/6/9/4e2b-8a4c-4f31-b9d2-66e5f4a32101' } },
+      { slug: 'dymetime-radi-20-afrobeat-party-mix-vol-1', name: 'Dymetime Radio 20 | Afrobeat Party Mix Vol 1', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/e/2/7/0/5f3c-9b5d-4a42-c0e3-77f6a5b43212' } },
+      { slug: 'dymetime-radio-16-2mph10', name: 'Dymetime Radio 16 | 2MPH10 Party Mix', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/f/3/8/1/6a4d-0c6e-4b53-d1f4-88a7b6c54323' } },
+      { slug: 'dymetime-radio-15-east-african-vibes-2', name: 'Dymetime Radio 15 | East African Vibes 2', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/a/4/9/2/7b5e-1d7f-4c64-e2a5-99b8c7d65434' } },
+      { slug: 'dymetime-radio-14-afrobeats-and-chill', name: 'Dymetime Radio 14 | AfroBeats And Chill', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/b/5/0/3/8c6f-2e8a-4d75-f3b6-00c9d8e76545' } },
+      { slug: 'dymetime-radio-13-throwback-rb-vibes-vol-2-mix', name: 'Dymetime Radio 13 | Throwback R&B Vibes Vol 2', pictures: { large: 'https://thumbnailer.mixcloud.com/unsafe/320x320/extaudio/c/6/1/4/9d7a-3f9b-4e86-a4c7-11d0e9f87656' } }
     ];
 
     let playlistQueue = [];
@@ -1126,8 +1128,7 @@
 
     function updateLockScreenMetadata(title, subtitle, artworkUrl) {
       if ('mediaSession' in navigator) {
-        const defaultBanner = 'https://djdyme.vercel.app/images/dymebanner26.jpg';
-        const img = artworkUrl || defaultBanner;
+        const img = artworkUrl || defaultCoverArt;
         navigator.mediaSession.metadata = new MediaMetadata({
           title: title || 'DJ DYME Master Mix',
           artist: 'DJ DYME',
@@ -1158,7 +1159,6 @@
         if (!window.Mixcloud || !mcFrame) return;
         mcWidget = Mixcloud.PlayerWidget(mcFrame);
         mcWidget.ready.then(() => {
-          // Pre-warm latest mix silently on load so first tap plays with zero lag
           if (!hasPreloadedLatest && latestDropItem && !isPlaying) {
             hasPreloadedLatest = true;
             mcWidget.load(`/djdyme/${latestDropItem.slug}/`, false).catch(() => {});
@@ -1311,7 +1311,6 @@
       }
     }
 
-    // Zero-lag single-command playback & continuous auto-advance
     function playMixcloud(slug, title, subtitle, artworkUrl = '') {
       if (!slug) return;
 
@@ -1497,12 +1496,16 @@
       return { isPuf, isRadio, epNumber, epInt, mainTitle, subTitle, rawName: clean };
     }
 
+    function getCoverArt(cast) {
+      return cast.pictures?.large || cast.pictures?.['320wx320h'] || cast.pictures?.medium || cast.pictures?.thumbnail || defaultCoverArt;
+    }
+
     function populateMixcloudCatalog(cloudcasts) {
       if (!cloudcasts || cloudcasts.length === 0) return;
 
       playlistQueue = cloudcasts.map(item => {
         const m = parseShowMetadata(item.name);
-        const art = item.pictures?.large || item.pictures?.['320wx320h'] || item.pictures?.medium || '';
+        const art = getCoverArt(item);
         return {
           slug: item.slug,
           title: m.mainTitle,
@@ -1529,7 +1532,7 @@
 
       const latest = cloudcasts[0];
       const latestMeta = parseShowMetadata(latest.name);
-      const latestArt = latest.pictures?.large || latest.pictures?.['320wx320h'] || latest.pictures?.medium || '';
+      const latestArt = getCoverArt(latest);
       latestDropItem = {
         slug: latest.slug,
         title: latestMeta.mainTitle,
@@ -1548,18 +1551,12 @@
       }
 
       const renderCoverCard = (item, isDrawer = false, extraClasses = '', badgeLabel = 'EPISODE') => {
-        const artworkUrl = item.cast.pictures?.large || item.cast.pictures?.['320wx320h'] || item.cast.pictures?.medium || '';
+        const artworkUrl = getCoverArt(item.cast);
         return `
           <div data-slug="${item.cast.slug}" onclick="playMixcloud('${item.cast.slug}', '${item.meta.mainTitle.replace(/'/g, "\\'")}', '${item.meta.subTitle.replace(/'/g, "\\'")}', '${artworkUrl}')" class="mix-card-action p-2.5 rounded-xl depth-card flex items-center justify-between gap-3 group hover:border-[#FFB300]/60 transition cursor-pointer min-w-0 w-full ${extraClasses}">
             <div class="flex items-center gap-3 min-w-0 flex-1">
               <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-black/60 shrink-0 border border-white/10 group-hover:scale-105 transition duration-300">
-                ${artworkUrl ? `
-                  <img src="${artworkUrl}" alt="${item.meta.subTitle.replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover">
-                ` : `
-                  <div class="w-full h-full flex items-center justify-center font-display font-bold text-xs text-[#FFB300]">
-                    ${item.meta.epNumber || '•'}
-                  </div>
-                `}
+                <img src="${artworkUrl}" alt="${item.meta.subTitle.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.onerror=null;this.src='${defaultCoverArt}';" class="w-full h-full object-cover">
                 <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                   <i data-lucide="play" class="grid-hover-icon w-4 h-4 fill-[#FFB300] text-[#FFB300]"></i>
                 </div>
@@ -1587,7 +1584,7 @@
         const btnEl = document.getElementById('puf-featured-btn');
         const dlBtn = document.getElementById('puf-featured-dl-btn');
 
-        const featArt = featPuf.cast.pictures?.large || featPuf.cast.pictures?.['320wx320h'] || featPuf.cast.pictures?.medium || '';
+        const featArt = getCoverArt(featPuf.cast);
         featuredPufItem = {
           slug: featPuf.cast.slug,
           title: featPuf.meta.mainTitle,
@@ -1595,14 +1592,17 @@
           artwork: featArt
         };
 
-        if (featArt && artEl) {
+        if (artEl) {
           artEl.src = featArt;
+          artEl.onerror = () => {
+            artEl.classList.add('hidden');
+            if (numEl) {
+              numEl.innerText = featPuf.meta.epNumber || '60';
+              numEl.classList.remove('hidden');
+            }
+          };
           artEl.classList.remove('hidden');
           if (numEl) numEl.classList.add('hidden');
-        } else if (numEl) {
-          numEl.innerText = featPuf.meta.epNumber || '60';
-          numEl.classList.remove('hidden');
-          if (artEl) artEl.classList.add('hidden');
         }
 
         if (tagEl) tagEl.innerText = `PULL UP FRIDAYS EP. ${featPuf.meta.epNumber || 'LATEST'}`;
@@ -1638,7 +1638,7 @@
         const rDescEl = document.getElementById('radio-featured-desc');
         const rBtnEl = document.getElementById('radio-featured-btn');
 
-        const radioArt = featRadio.cast.pictures?.large || featRadio.cast.pictures?.['320wx320h'] || featRadio.cast.pictures?.medium || '';
+        const radioArt = getCoverArt(featRadio.cast);
         featuredRadioItem = {
           slug: featRadio.cast.slug,
           title: featRadio.meta.mainTitle,
@@ -1646,14 +1646,17 @@
           artwork: radioArt
         };
 
-        if (radioArt && rArtEl) {
+        if (rArtEl) {
           rArtEl.src = radioArt;
+          rArtEl.onerror = () => {
+            rArtEl.classList.add('hidden');
+            if (rNumEl) {
+              rNumEl.innerText = featRadio.meta.epNumber ? featRadio.meta.epNumber.padStart(3, '0') : '029';
+              rNumEl.classList.remove('hidden');
+            }
+          };
           rArtEl.classList.remove('hidden');
           if (rNumEl) rNumEl.classList.add('hidden');
-        } else if (rNumEl) {
-          rNumEl.innerText = featRadio.meta.epNumber ? featRadio.meta.epNumber.padStart(3, '0') : '029';
-          rNumEl.classList.remove('hidden');
-          if (rArtEl) rArtEl.classList.add('hidden');
         }
 
         if (rTagEl) rTagEl.innerText = `DYMETIME RADIO ${featRadio.meta.epNumber ? featRadio.meta.epNumber.padStart(3, '0') : 'SESSION'}`;
@@ -1687,7 +1690,7 @@
           const displayCategory = meta.isPuf ? 'PULL UP FRIDAYS' : 'DYMETIME RADIO';
           const searchMetadata = `${meta.mainTitle} ${meta.subTitle} ${meta.rawName} ${displayCategory}`.toLowerCase();
           const isCurrentlyPlaying = item.slug === currentActiveSlug;
-          const art = item.pictures?.large || item.pictures?.['320wx320h'] || item.pictures?.medium || '';
+          const art = getCoverArt(item);
 
           return `
             <div class="vault-item flex items-center justify-between p-2.5 rounded-lg depth-card hover:border-[#FFD54F]/60 transition cursor-pointer min-w-0 ${isCurrentlyPlaying ? 'active-playing' : ''}" 
@@ -1722,22 +1725,13 @@
     function syncMixcloudLiveData() {
       populateMixcloudCatalog(fallbackCatalog);
 
-      // Dual loader: direct CORS fetch + JSONP fallback so live Mixcloud uploads always sync
-      fetch(`https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&_=${Date.now()}`)
-        .then(res => res.json())
-        .then(payload => {
-          if (payload && payload.data && payload.data.length > 0) {
-            populateMixcloudCatalog(payload.data);
-          }
-        })
-        .catch(() => {
-          const script = document.createElement('script');
-          script.src = `https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&callback=handleMixcloudLiveFeed&_=${Date.now()}`;
-          script.onerror = () => {
-            console.warn('Mixcloud live feed retained updated fallback catalog.');
-          };
-          document.body.appendChild(script);
-        });
+      // JSONP script bypasses browser CORS restrictions and pulls live Mixcloud cover art & episodes
+      const script = document.createElement('script');
+      script.src = `https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&callback=handleMixcloudLiveFeed&_=${Date.now()}`;
+      script.onerror = () => {
+        console.warn('Mixcloud live feed retained updated fallback catalog.');
+      };
+      document.body.appendChild(script);
     }
 
     let statsState = {
