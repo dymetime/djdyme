@@ -21,6 +21,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.mixcloud.com">
+  <link rel="preconnect" href="https://player-widget.mixcloud.com">
+  <link rel="preconnect" href="https://thumbnailer.mixcloud.com">
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -98,7 +101,7 @@
       width: 100vw;
       height: 100vh;
       z-index: -10;
-      background: 
+      background:
         radial-gradient(circle at 50% 0%, rgba(255, 179, 0, 0.04) 0%, transparent 55%),
         linear-gradient(180deg, #050811 0%, #070c18 50%, #03050a 100%);
       pointer-events: none;
@@ -172,7 +175,7 @@
         <span class="font-display font-black text-lg tracking-wider text-white group-hover:text-[#FFD54F] transition">DJDYME</span>
         <span class="w-1.5 h-1.5 rounded-full bg-[#FFB300] shadow-[0_0_8px_#FFB300]"></span>
       </a>
-      
+
       <nav class="hidden md:flex items-center gap-3.5 text-[11px] font-mono tracking-widest text-slate-300">
         <a href="#pull-up-fridays" class="hover:text-[#FFD54F] transition">PULL UP FRIDAYS</a>
         <span class="text-slate-600">|</span>
@@ -209,8 +212,8 @@
   <!-- BANNER & COMPACT ACTION RACK -->
   <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-1 w-full">
     <div class="w-full aspect-[4/1] rounded-xl overflow-hidden border border-white/10 shadow-xl bg-[#0b101d] relative group">
-      <img src="images/dymebanner26.jpg" 
-           alt="DJ DYME" 
+      <img src="images/dymebanner26.jpg"
+           alt="DJ DYME"
            class="w-full h-full object-cover group-hover:scale-[1.01] transition duration-500"
            onerror="if(!this.t1){this.t1=true;this.src='dymebanner26.jpg';}else if(!this.t2){this.t2=true;this.src='images/djdymebanner26.png';}else if(!this.t3){this.t3=true;this.src='djdymebanner26.png';}else{this.onerror=null;this.classList.add('hidden');}">
     </div>
@@ -235,7 +238,7 @@
     </div>
   </section>
 
-  <!-- MAIN TEMPLATE -->
+  <!-- MAIN CONTENT -->
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-2 space-y-12 w-full">
 
     <!-- 01 // PULL UP FRIDAYS -->
@@ -263,7 +266,7 @@
       <div id="puf-featured-card" class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#0e1628] to-[#090f1d] border-2 border-[#FFB300]/50 shadow-[0_4px_24px_rgba(255,179,0,0.15)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
         <div class="flex items-center gap-3.5 min-w-0">
           <div id="puf-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFB300]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFB300] transition relative group" onclick="playFeaturedPuf()">
-            <img id="puf-featured-art" alt="Latest Pull Up Fridays Cover" class="w-full h-full object-cover hidden" />
+            <img id="puf-featured-art" alt="Latest Pull Up Fridays Cover" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden" />
             <span id="puf-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFB300]">60</span>
           </div>
           <div class="min-w-0 space-y-0.5">
@@ -291,15 +294,16 @@
       <div id="puf-mobile-grid" class="grid sm:hidden grid-cols-1 gap-2 w-full"></div>
 
       <div id="puf-archive-drawer" class="drawer-collapse w-full">
-        <div class="drawer-inner pt-2 w-full">
+        <div class="drawer-inner pt-2 space-y-2.5 w-full">
           <div id="puf-desktop-drawer-grid" class="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 gap-2.5 w-full"></div>
           <div id="puf-mobile-drawer-grid" class="grid sm:hidden grid-cols-1 gap-2 w-full"></div>
+          <div id="puf-more-actions" class="hidden pt-1 text-center"></div>
         </div>
       </div>
 
       <div id="puf-toggle-container" class="pt-1 w-full">
         <button type="button" onclick="toggleArchiveDrawer('puf-archive-drawer', 'puf-toggle-text', 'puf-icon')" class="w-full flex items-center justify-between py-2 border-y border-white/10 hover:border-[#FFB300]/40 text-slate-400 hover:text-white transition group">
-          <span class="text-[9px] font-mono tracking-widest uppercase text-slate-500">Pull Up Fridays Archive</span>
+          <span id="puf-vault-label" class="text-[9px] font-mono tracking-widest uppercase text-slate-500">Pull Up Fridays Archive</span>
           <span id="puf-toggle-text" class="text-[11px] font-mono font-bold text-[#FFB300] tracking-wider uppercase group-hover:underline">Show More Episodes</span>
           <i data-lucide="arrow-down" id="puf-icon" class="w-3.5 h-3.5 text-[#FFB300] transition-transform duration-300"></i>
         </button>
@@ -313,14 +317,14 @@
           <h2 class="text-lg sm:text-xl font-display font-black text-white tracking-wide">DYMETIME RADIO</h2>
           <span class="text-[9px] font-mono text-[#FFB300] uppercase tracking-widest font-bold">SYNDICATED</span>
         </div>
-        <span class="hidden sm:inline-block text-[9px] font-mono text-slate-500 uppercase tracking-widest">OFFICIAL SESSIONS</span>
+        <span id="radio-total-label" class="hidden sm:inline-block text-[9px] font-mono text-slate-500 uppercase tracking-widest">OFFICIAL SESSIONS</span>
       </div>
 
       <!-- Featured Radio Anchor -->
       <div id="radio-featured-card" class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#0e1628] to-[#090f1d] border-2 border-[#FFD54F]/50 shadow-[0_4px_24px_rgba(255,213,79,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
         <div class="flex items-center gap-3.5 min-w-0">
           <div id="radio-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFD54F]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFD54F] transition relative group" onclick="playFeaturedRadio()">
-            <img id="radio-featured-art" alt="Latest Dymetime Radio Cover" class="w-full h-full object-cover hidden" />
+            <img id="radio-featured-art" alt="Latest Dymetime Radio Cover" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden" />
             <span id="radio-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFD54F]">029</span>
           </div>
           <div class="min-w-0 space-y-0.5">
@@ -344,15 +348,16 @@
       <div id="radio-mobile-grid" class="grid sm:hidden grid-cols-1 gap-2 w-full"></div>
 
       <div id="dymetime-archive-drawer" class="drawer-collapse w-full">
-        <div class="drawer-inner pt-2 w-full">
+        <div class="drawer-inner pt-2 space-y-2.5 w-full">
           <div id="radio-desktop-drawer-grid" class="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 gap-2.5 w-full"></div>
           <div id="radio-mobile-drawer-grid" class="grid sm:hidden grid-cols-1 gap-2 w-full"></div>
+          <div id="radio-more-actions" class="hidden pt-1 text-center"></div>
         </div>
       </div>
 
       <div id="radio-toggle-container" class="pt-1 w-full">
         <button type="button" onclick="toggleArchiveDrawer('dymetime-archive-drawer', 'archive-toggle-text', 'archive-icon')" class="w-full flex items-center justify-between py-2 border-y border-white/10 hover:border-[#FFB300]/40 text-slate-400 hover:text-white transition group">
-          <span class="text-[9px] font-mono tracking-widest uppercase text-slate-500">Dymetime Radio Vault</span>
+          <span id="radio-vault-label" class="text-[9px] font-mono tracking-widest uppercase text-slate-500">Dymetime Radio Vault</span>
           <span id="archive-toggle-text" class="text-[11px] font-mono font-bold text-[#FFB300] tracking-wider uppercase group-hover:underline">Show More Sessions</span>
           <i data-lucide="arrow-down" id="archive-icon" class="w-3.5 h-3.5 text-[#FFB300] transition-transform duration-300"></i>
         </button>
@@ -455,11 +460,11 @@
         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
           <i data-lucide="search" class="w-4 h-4"></i>
         </div>
-        <input 
-          type="text" 
-          id="vault-search-input" 
-          oninput="handleVaultSearch()" 
-          placeholder="Instant search by vibe, genre, episode, or guest DJ (e.g. Afrobeats, Travis, Throwback)..." 
+        <input
+          type="text"
+          id="vault-search-input"
+          oninput="handleVaultSearch()"
+          placeholder="Instant search by vibe, genre, episode, or guest DJ (e.g. Afrobeats, Travis, Throwback)..."
           class="w-full bg-[#090f1d] border border-white/10 rounded-xl pl-9 pr-24 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#FFB300] transition"
         />
         <div id="vault-search-count" class="absolute inset-y-0 right-0 pr-3 flex items-center text-[10px] font-mono text-slate-400 pointer-events-none">
@@ -474,11 +479,11 @@
     <section id="about-me" class="border-y border-white/[0.08] py-10 my-4 w-full">
       <div class="flex flex-col md:flex-row items-center gap-6">
         <div class="w-36 h-36 sm:w-44 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-white/10 bg-black">
-          <img src="images/dj%20dyme%201.JPG" 
-               alt="DJ DYME" 
-               loading="lazy" 
-               decoding="async" 
-               class="w-full h-full object-cover grayscale contrast-125" 
+          <img src="images/dj%20dyme%201.JPG"
+               alt="DJ DYME"
+               loading="lazy"
+               decoding="async"
+               class="w-full h-full object-cover grayscale contrast-125"
                onerror="if(!this.t1){this.t1=true;this.src='dj%20dyme%201.JPG';}else if(!this.t2){this.t2=true;this.src='images/dj-dyme-1.jpg';}else if(!this.t3){this.t3=true;this.src='dj-dyme-1.jpg';}else{this.onerror=null;this.classList.add('hidden');}">
         </div>
 
@@ -503,7 +508,7 @@
 
     <!-- 07 // SLIMMED-DOWN FLUSH INTERACTION HUB -->
     <section id="stage-dispatch" class="rounded-xl depth-card overflow-hidden border border-white/10 my-4 w-full divide-y divide-white/[0.08]">
-      
+
       <!-- Tour & Performance Management -->
       <div class="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="space-y-0.5 max-w-xl">
@@ -579,15 +584,26 @@
     </div>
   </footer>
 
-  <!-- PERSISTENT FOOTER PLAYER -->
-  <div class="fixed bottom-0 left-0 right-0 z-50 bg-[#050811]/98 backdrop-blur-2xl border-t border-white/[0.08] py-2 px-4 shadow-[0_-16px_36px_rgba(0,0,0,0.95)]">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+  <!-- Mixcloud Engine: Mounted in-viewport directly behind the solid footer bar so Mixcloud Widget API stays warm & instant -->
+  <iframe id="mixcloud-frame"
+          title="DJ DYME Audio Engine"
+          src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&feed=%2Fdjdyme%2Fspinz-fm-pull-up-fridays-60-jersey-club-trap-rnb%2F"
+          class="fixed bottom-0 left-0 right-0 z-40 w-full h-[60px] pointer-events-none border-0"
+          allow="autoplay; encrypted-media">
+  </iframe>
+
+  <!-- PERSISTENT FOOTER PLAYER (Opaque z-50 deck sits cleanly over the pre-warmed Mixcloud engine) -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 min-h-[64px] bg-[#050811] border-t border-white/[0.08] py-2 px-4 shadow-[0_-16px_36px_rgba(0,0,0,0.95)] flex items-center">
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0 w-1/3">
-        <div class="w-9 h-9 rounded bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-          <div id="playing-eq" class="eq-paused flex items-end gap-[2px] h-3.5">
-            <span class="eq-bar w-[2px] bg-[#FFB300]"></span>
-            <span class="eq-bar w-[2px] bg-[#FFD54F]"></span>
-            <span class="eq-bar w-[2px] bg-[#FFB300]"></span>
+        <div class="w-9 h-9 rounded bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center shrink-0 relative">
+          <img id="player-cover" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden opacity-85" />
+          <div id="playing-eq" class="eq-paused absolute inset-0 flex items-center justify-center bg-black/45">
+            <div class="flex items-end gap-[2px] h-3.5">
+              <span class="eq-bar w-[2px] bg-[#FFB300]"></span>
+              <span class="eq-bar w-[2px] bg-[#FFD54F]"></span>
+              <span class="eq-bar w-[2px] bg-[#FFB300]"></span>
+            </div>
           </div>
         </div>
         <div class="truncate min-w-0">
@@ -618,20 +634,12 @@
       </div>
 
       <div class="hidden sm:flex items-center justify-end w-1/4">
-        <span class="text-[9px] font-mono text-slate-400 border border-white/10 px-2 py-0.5 rounded uppercase flex items-center gap-1">
+        <span id="player-status-pill" class="text-[9px] font-mono text-slate-400 border border-white/10 px-2 py-0.5 rounded uppercase flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-[#FFB300]"></span> ON DEMAND
         </span>
       </div>
     </div>
   </div>
-
-  <!-- Mixcloud Engine (Offscreen active audio bridge) -->
-  <iframe id="mixcloud-frame" 
-          title="DJ DYME Audio Player"
-          src="about:blank" 
-          style="position: fixed; width: 1px; height: 1px; opacity: 0.01; left: -9999px; pointer-events: none;" 
-          allow="autoplay *; encrypted-media *">
-  </iframe>
 
   <!-- POPUP MODALS -->
   <div id="booking-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeBookingModal()">
@@ -733,8 +741,9 @@
   <!-- JAVASCRIPT LOGIC -->
   <script>
     const defaultBannerArt = 'https://www.djdyme.com/images/dymebanner26.jpg';
+    const PRELOADED_FEED_KEY = '/djdyme/spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb/';
 
-    // Direct inline SVGs for dynamic Play/Pause states (immune to Lucide DOM-replacement quirks)
+    // Inline SVGs for Play / Pause / Loading (zero Lucide DOM replacement issues)
     function playSvg(classes = 'w-3.5 h-3.5') {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="${classes}"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>`;
     }
@@ -743,30 +752,38 @@
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="${classes}"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
     }
 
+    function spinnerSvg(classes = 'w-3.5 h-3.5') {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="${classes} animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56" stroke-linecap="round"/></svg>`;
+    }
+
     const fallbackCatalog = [
-      { slug: 'spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb', name: 'Spinz Fm | Pull Up Fridays 60 | Jersey Club . Trap . RnB' },
-      { slug: 'spinz-fm-pull-up-fridays-59-2010-afrobeat-hits', name: 'Spinz Fm | Pull Up Fridays 59 | 2010 Afrobeat Hits' },
-      { slug: 'spinz-fm-pull-up-fridays-58-dancehall-fresh-hits', name: 'Spinz Fm | Pull Up Fridays 58 | Dancehall Fresh Hits' },
-      { slug: 'spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', name: 'Spinz Fm | Pull Up Fridays 57 | Kompa . Afrobeat . Dancehall' },
-      { slug: 'spinz-fm-pull-up-fridays-56-afrobeat-urban-piano', name: 'Spinz Fm | Pull Up Fridays 56 | Afrobeats 360' },
-      { slug: 'spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx', name: 'Spinz Fm | Pull Up Fridays 55 | Old School Reggae & Dancehall' },
-      { slug: 'spinz-fm-pull-up-fridays-54-throwback-hip-hop-rb-dancehall-w-guest-dj-tucha', name: 'Spinz Fm | Pull Up Fridays 54 | Throwback Hip Hop & R&B' },
-      { slug: 'spinz-fm-pull-up-fridays-53-zouk-afrobeat-shatta-dancehall-hip-hop-w-guest-dj-brian-254', name: 'Spinz Fm | Pull Up Fridays 53 | Zouk . Afrobeat . Shatta' },
-      { slug: 'spinz-fm-pull-up-fridays-52-afrobeat-dancehall-mashups', name: 'Spinz Fm | Pull Up Fridays 52 | Afrobeat . Dancehall . Mashups' },
-      { slug: 'spinz-fm-pull-up-fridays-51-afrobeat-dancehall-hip-hop-guest-dj-rom-dj-8th-wonder', name: 'Spinz Fm | Pull Up Fridays 51 | Afrobeat . Dancehall . Hip Hop' },
-      { slug: 'spinz-fm-pull-up-fridays-50-afrobeat-dancehall-hip-hop-guest-dj-4eign-dj-slay', name: 'Spinz Fm | Pull Up Fridays 50 | 50th Episode Celebration' },
-      { slug: 'spinz-fm-pull-up-fridays-49-urban-afrobeat-dancehall-mashups', name: 'Spinz Fm | Pull Up Fridays 49 | Urban Afrobeat & Mashups' },
-      { slug: 'spinz-fm-pull-up-fridays-48-afrobeats-dancehall-vibes', name: 'Spinz Fm | Pull Up Fridays 48 | Afrobeats & Dancehall Vibes' },
-      { slug: 'dymetime-radio-29-throwback-atlanta-hits', name: 'Dymetime Radio 29 | Throwback Atlanta Hits' },
-      { slug: 'dymetime-radio-27-keepin-it-ugandan', name: 'Dymetime Radio 27 | Keepin It Ugandan' },
-      { slug: 'dymetime-radi-20-afrobeat-party-mix-vol-1', name: 'Dymetime Radio 20 | Afrobeat Party Mix Vol 1' },
-      { slug: 'dymetime-radio-16-2mph10', name: 'Dymetime Radio 16 | 2MPH10 Party Mix' },
-      { slug: 'dymetime-radio-15-east-african-vibes-2', name: 'Dymetime Radio 15 | East African Vibes 2' },
-      { slug: 'dymetime-radio-14-afrobeats-and-chill', name: 'Dymetime Radio 14 | AfroBeats And Chill' },
-      { slug: 'dymetime-radio-13-throwback-rb-vibes-vol-2-mix', name: 'Dymetime Radio 13 | Throwback R&B Vibes Vol 2' }
+      { slug: 'spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb', key: '/djdyme/spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb/', name: 'Spinz Fm | Pull Up Fridays 60 | Jersey Club . Trap . RnB' },
+      { slug: 'spinz-fm-pull-up-fridays-59-2010-afrobeat-hits', key: '/djdyme/spinz-fm-pull-up-fridays-59-2010-afrobeat-hits/', name: 'Spinz Fm | Pull Up Fridays 59 | 2010 Afrobeat Hits' },
+      { slug: 'spinz-fm-pull-up-fridays-58-dancehall-fresh-hits', key: '/djdyme/spinz-fm-pull-up-fridays-58-dancehall-fresh-hits/', name: 'Spinz Fm | Pull Up Fridays 58 | Dancehall Fresh Hits' },
+      { slug: 'spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', key: '/djdyme/spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254/', name: 'Spinz Fm | Pull Up Fridays 57 | Kompa . Afrobeat . Dancehall' },
+      { slug: 'spinz-fm-pull-up-fridays-56-afrobeat-urban-piano', key: '/djdyme/spinz-fm-pull-up-fridays-56-afrobeat-urban-piano/', name: 'Spinz Fm | Pull Up Fridays 56 | Afrobeats 360' },
+      { slug: 'spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx', key: '/djdyme/spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx/', name: 'Spinz Fm | Pull Up Fridays 55 | Old School Reggae & Dancehall' },
+      { slug: 'spinz-fm-pull-up-fridays-54-throwback-hip-hop-rb-dancehall-w-guest-dj-tucha', key: '/djdyme/spinz-fm-pull-up-fridays-54-throwback-hip-hop-rb-dancehall-w-guest-dj-tucha/', name: 'Spinz Fm | Pull Up Fridays 54 | Throwback Hip Hop & R&B' },
+      { slug: 'spinz-fm-pull-up-fridays-53-zouk-afrobeat-shatta-dancehall-hip-hop-w-guest-dj-brian-254', key: '/djdyme/spinz-fm-pull-up-fridays-53-zouk-afrobeat-shatta-dancehall-hip-hop-w-guest-dj-brian-254/', name: 'Spinz Fm | Pull Up Fridays 53 | Zouk . Afrobeat . Shatta' },
+      { slug: 'spinz-fm-pull-up-fridays-52-afrobeat-dancehall-mashups', key: '/djdyme/spinz-fm-pull-up-fridays-52-afrobeat-dancehall-mashups/', name: 'Spinz Fm | Pull Up Fridays 52 | Afrobeat . Dancehall . Mashups' },
+      { slug: 'spinz-fm-pull-up-fridays-51-afrobeat-dancehall-hip-hop-guest-dj-rom-dj-8th-wonder', key: '/djdyme/spinz-fm-pull-up-fridays-51-afrobeat-dancehall-hip-hop-guest-dj-rom-dj-8th-wonder/', name: 'Spinz Fm | Pull Up Fridays 51 | Afrobeat . Dancehall . Hip Hop' },
+      { slug: 'spinz-fm-pull-up-fridays-50-afrobeat-dancehall-hip-hop-guest-dj-4eign-dj-slay', key: '/djdyme/spinz-fm-pull-up-fridays-50-afrobeat-dancehall-hip-hop-guest-dj-4eign-dj-slay/', name: 'Spinz Fm | Pull Up Fridays 50 | 50th Episode Celebration' },
+      { slug: 'spinz-fm-pull-up-fridays-49-urban-afrobeat-dancehall-mashups', key: '/djdyme/spinz-fm-pull-up-fridays-49-urban-afrobeat-dancehall-mashups/', name: 'Spinz Fm | Pull Up Fridays 49 | Urban Afrobeat & Mashups' },
+      { slug: 'spinz-fm-pull-up-fridays-48-afrobeats-dancehall-vibes', key: '/djdyme/spinz-fm-pull-up-fridays-48-afrobeats-dancehall-vibes/', name: 'Spinz Fm | Pull Up Fridays 48 | Afrobeats & Dancehall Vibes' },
+      { slug: 'dymetime-radio-29-throwback-atlanta-hits', key: '/djdyme/dymetime-radio-29-throwback-atlanta-hits/', name: 'Dymetime Radio 29 | Throwback Atlanta Hits' },
+      { slug: 'dymetime-radio-27-keepin-it-ugandan', key: '/djdyme/dymetime-radio-27-keepin-it-ugandan/', name: 'Dymetime Radio 27 | Keepin It Ugandan' },
+      { slug: 'dymetime-radi-20-afrobeat-party-mix-vol-1', key: '/djdyme/dymetime-radi-20-afrobeat-party-mix-vol-1/', name: 'Dymetime Radio 20 | Afrobeat Party Mix Vol 1' },
+      { slug: 'dymetime-radio-16-2mph10', key: '/djdyme/dymetime-radio-16-2mph10/', name: 'Dymetime Radio 16 | 2MPH10 Party Mix' },
+      { slug: 'dymetime-radio-15-east-african-vibes-2', key: '/djdyme/dymetime-radio-15-east-african-vibes-2/', name: 'Dymetime Radio 15 | East African Vibes 2' },
+      { slug: 'dymetime-radio-14-afrobeats-and-chill', key: '/djdyme/dymetime-radio-14-afrobeats-and-chill/', name: 'Dymetime Radio 14 | AfroBeats And Chill' },
+      { slug: 'dymetime-radio-13-throwback-rb-vibes-vol-2-mix', key: '/djdyme/dymetime-radio-13-throwback-rb-vibes-vol-2-mix/', name: 'Dymetime Radio 13 | Throwback R&B Vibes Vol 2' }
     ];
 
     let playlistQueue = [];
+    let allPufShows = [];
+    let allRadioShows = [];
+    let pufExpandedAll = false;
+    let radioExpandedAll = false;
     let currentTrackIndex = 0;
     let currentCategoryFilter = 'all';
     let currentActiveSlug = '';
@@ -936,7 +953,6 @@
           signal: controller.signal
         });
         clearTimeout(timeoutId);
-
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         showModalAlert(alertBox, 'Subscribed! Check your inbox for the next drop.', false);
@@ -948,7 +964,6 @@
         }, 1400);
       } catch (err) {
         clearTimeout(timeoutId);
-        console.warn('VIP Form delivery error:', err);
         showModalAlert(
           alertBox,
           'Could not submit right now. Please try again or email <a href="mailto:dymetime@gmail.com" class="underline text-white">dymetime@gmail.com</a>.',
@@ -997,7 +1012,6 @@
           signal: controller.signal
         });
         clearTimeout(timeoutId);
-
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         showModalAlert(
@@ -1013,7 +1027,6 @@
         }, 1400);
       } catch (err) {
         clearTimeout(timeoutId);
-        console.warn('Booking Form delivery error:', err);
         showModalAlert(
           alertBox,
           'Could not send right now. Please try again or email <a href="mailto:djdyme@gmail.com" class="underline text-white">djdyme@gmail.com</a>.',
@@ -1069,7 +1082,7 @@
       items.forEach(item => {
         const itemCat = item.getAttribute('data-category');
         const text = item.getAttribute('data-search') || item.innerText.toLowerCase();
-        
+
         const matchesCategory = (currentCategoryFilter === 'all' || itemCat === currentCategoryFilter);
         const matchesQuery = query === '' || text.includes(query);
 
@@ -1187,51 +1200,77 @@
       `).join('');
     }
 
-    // Mixcloud Widget Engine & Lock Screen Bridge (Regular Play — stops cleanly when mix finishes)
+    // =========================================================================
+    // MIXCLOUD PERSISTENT WIDGET ENGINE (Zero-Reload Prompt Playback)
+    // =========================================================================
     const mcFrame = document.getElementById('mixcloud-frame');
     const lockAudio = document.getElementById('lockscreen-audio-bridge');
     let mcWidget = null;
+    let widgetIsReady = false;
+    let widgetInitStarted = false;
+    let loadedFeedKey = PRELOADED_FEED_KEY;
+    let pendingPlayRequest = null;
     let isPlaying = false;
-    let isFrameLoading = false;
+    let isBuffering = false;
+    let playRequestSeq = 0;
+
+    function normalizeFeedKey(slug, key) {
+      if (key && key.startsWith('/')) {
+        return key.endsWith('/') ? key : `${key}/`;
+      }
+      return `/djdyme/${slug}/`;
+    }
 
     function updateLockScreenMetadata(title, subtitle, artworkUrl) {
       if ('mediaSession' in navigator) {
         const img = artworkUrl || defaultBannerArt;
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: title || 'DJ DYME Master Mix',
-          artist: 'DJ DYME',
-          album: subtitle || 'Spinz FM / Dymetime Radio',
-          artwork: [
-            { src: img, sizes: '512x512', type: 'image/jpeg' },
-            { src: img, sizes: '256x256', type: 'image/jpeg' }
-          ]
-        });
-
-        navigator.mediaSession.setActionHandler('play', () => {
-          if (mcWidget) mcWidget.play();
-        });
-        navigator.mediaSession.setActionHandler('pause', () => {
-          if (mcWidget) mcWidget.pause();
-        });
-        navigator.mediaSession.setActionHandler('previoustrack', () => {
-          playPrevTrack();
-        });
-        navigator.mediaSession.setActionHandler('nexttrack', () => {
-          playNextTrack();
-        });
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: title || 'DJ DYME Master Mix',
+            artist: 'DJ DYME',
+            album: subtitle || 'Spinz FM / Dymetime Radio',
+            artwork: [
+              { src: img, sizes: '512x512', type: 'image/jpeg' },
+              { src: img, sizes: '256x256', type: 'image/jpeg' }
+            ]
+          });
+          navigator.mediaSession.setActionHandler('play', () => {
+            if (mcWidget && widgetIsReady) mcWidget.play();
+          });
+          navigator.mediaSession.setActionHandler('pause', () => {
+            if (mcWidget && widgetIsReady) mcWidget.pause();
+          });
+          navigator.mediaSession.setActionHandler('previoustrack', () => playPrevTrack());
+          navigator.mediaSession.setActionHandler('nexttrack', () => playNextTrack());
+        } catch (err) {
+          // Ignore MediaSession errors on unsupported browsers
+        }
       }
     }
 
-    function attachMixcloudEvents() {
+    function initMixcloudWidget() {
+      if (widgetInitStarted || !mcFrame) return;
+      if (!window.Mixcloud || typeof window.Mixcloud.PlayerWidget !== 'function') {
+        setTimeout(initMixcloudWidget, 250);
+        return;
+      }
+
+      widgetInitStarted = true;
       try {
-        if (!window.Mixcloud || !mcFrame || !mcFrame.src || mcFrame.src === 'about:blank') return;
-        const widgetInstance = Mixcloud.PlayerWidget(mcFrame);
+        const widgetInstance = window.Mixcloud.PlayerWidget(mcFrame);
         widgetInstance.ready.then(() => {
           mcWidget = widgetInstance;
-          isFrameLoading = false;
+          widgetIsReady = true;
+
+          mcWidget.events.buffering.on(() => {
+            isBuffering = true;
+            updateDeckUI();
+            highlightActiveVaultTrack(currentActiveSlug);
+          });
 
           mcWidget.events.play.on(() => {
             isPlaying = true;
+            isBuffering = false;
             if (lockAudio && lockAudio.paused) {
               lockAudio.play().catch(() => {});
             }
@@ -1242,6 +1281,7 @@
 
           mcWidget.events.pause.on(() => {
             isPlaying = false;
+            isBuffering = false;
             if (lockAudio && !lockAudio.paused) {
               lockAudio.pause();
             }
@@ -1252,6 +1292,7 @@
 
           mcWidget.events.ended.on(() => {
             isPlaying = false;
+            isBuffering = false;
             if (lockAudio && !lockAudio.paused) {
               lockAudio.pause();
             }
@@ -1263,31 +1304,61 @@
           });
 
           mcWidget.events.progress.on((position, duration) => {
+            if (isBuffering && position > 0) {
+              isBuffering = false;
+              isPlaying = true;
+              updateDeckUI();
+              highlightActiveVaultTrack(currentActiveSlug);
+            }
             const posMins = Math.floor(position / 60);
             const posSecs = Math.floor(position % 60);
             const durMins = Math.floor(duration / 60);
             const durSecs = Math.floor(duration % 60);
 
-            document.getElementById('current-time').innerText = 
+            document.getElementById('current-time').innerText =
               `${posMins.toString().padStart(2, '0')}:${posSecs.toString().padStart(2, '0')}`;
-            document.getElementById('total-time').innerText = 
+            document.getElementById('total-time').innerText =
               `${durMins.toString().padStart(2, '0')}:${durSecs.toString().padStart(2, '0')}`;
-            
+
             if (duration > 0) {
-              document.getElementById('progress-bar').style.width = ((position / duration) * 100) + '%';
+              document.getElementById('progress-bar').style.width = `${Math.min(100, (position / duration) * 100)}%`;
             }
           });
 
-          if (isPlaying) {
-            mcWidget.play();
+          if (pendingPlayRequest) {
+            const req = pendingPlayRequest;
+            pendingPlayRequest = null;
+            executeWidgetPlay(req.key, req.seq);
           }
         }).catch(() => {
-          isFrameLoading = false;
+          widgetInitStarted = false;
         });
       } catch (err) {
-        isFrameLoading = false;
-        console.warn('Mixcloud script attachment notice:', err);
+        widgetInitStarted = false;
       }
+    }
+
+    function executeWidgetPlay(targetKey, seq) {
+      if (!mcWidget || !widgetIsReady) return;
+
+      if (loadedFeedKey === targetKey) {
+        mcWidget.play();
+        return;
+      }
+
+      loadedFeedKey = targetKey;
+      mcWidget.load(targetKey, true).then(() => {
+        if (seq !== playRequestSeq) return;
+        return mcWidget.getIsPaused().then(paused => {
+          if (paused && seq === playRequestSeq && isPlaying) {
+            mcWidget.play();
+          }
+        });
+      }).catch(() => {
+        if (seq !== playRequestSeq) return;
+        isBuffering = false;
+        updateDeckUI();
+      });
     }
 
     function syncSectionPlayButtons() {
@@ -1296,7 +1367,10 @@
         const isMatch = pufBtn.getAttribute('data-slug') === currentActiveSlug;
         const icon = pufBtn.querySelector('.btn-play-icon');
         const text = pufBtn.querySelector('.btn-play-text');
-        if (isMatch && isPlaying) {
+        if (isMatch && isBuffering) {
+          if (icon) icon.innerHTML = spinnerSvg('w-3.5 h-3.5');
+          if (text) text.innerText = 'Loading...';
+        } else if (isMatch && isPlaying) {
           if (icon) icon.innerHTML = pauseSvg('w-3.5 h-3.5');
           if (text) text.innerText = 'Pause Mix';
         } else {
@@ -1310,7 +1384,10 @@
         const isMatch = radioBtn.getAttribute('data-slug') === currentActiveSlug;
         const icon = radioBtn.querySelector('.btn-play-icon');
         const text = radioBtn.querySelector('.btn-play-text');
-        if (isMatch && isPlaying) {
+        if (isMatch && isBuffering) {
+          if (icon) icon.innerHTML = spinnerSvg('w-3.5 h-3.5');
+          if (text) text.innerText = 'Loading...';
+        } else if (isMatch && isPlaying) {
           if (icon) icon.innerHTML = pauseSvg('w-3.5 h-3.5');
           if (text) text.innerText = 'Pause Session';
         } else {
@@ -1324,8 +1401,15 @@
         const roundIcon = card.querySelector('.grid-play-icon');
         const hoverIcon = card.querySelector('.grid-hover-icon');
         const actionCircle = card.querySelector('.grid-action-circle');
-        
-        if (isMatch && isPlaying) {
+
+        if (isMatch && isBuffering) {
+          if (roundIcon) roundIcon.innerHTML = spinnerSvg('w-3 h-3');
+          if (hoverIcon) hoverIcon.innerHTML = spinnerSvg('w-4 h-4 text-[#FFB300]');
+          if (actionCircle) {
+            actionCircle.classList.remove('bg-white/5', 'text-slate-400');
+            actionCircle.classList.add('bg-[#FFB300]', 'text-black');
+          }
+        } else if (isMatch && isPlaying) {
           if (roundIcon) roundIcon.innerHTML = pauseSvg('w-3 h-3');
           if (hoverIcon) hoverIcon.innerHTML = pauseSvg('w-4 h-4 text-[#FFB300]');
           if (actionCircle) {
@@ -1350,7 +1434,9 @@
         if (itemSlug === slug) {
           el.classList.add('active-playing');
           const tag = el.querySelector('.vault-stream-tag');
-          if (tag) tag.innerText = isPlaying ? 'PLAYING' : 'PAUSED';
+          if (tag) {
+            tag.innerText = isBuffering ? 'LOADING' : (isPlaying ? 'PLAYING' : 'PAUSED');
+          }
         } else {
           el.classList.remove('active-playing');
           const tag = el.querySelector('.vault-stream-tag');
@@ -1360,57 +1446,62 @@
       syncSectionPlayButtons();
     }
 
+    function updatePlayerCover(artworkUrl) {
+      const coverEl = document.getElementById('player-cover');
+      if (!coverEl) return;
+      if (artworkUrl) {
+        coverEl.src = artworkUrl;
+        coverEl.classList.remove('hidden');
+      } else {
+        coverEl.classList.add('hidden');
+      }
+    }
+
     function playLatestDrop() {
       const target = latestDropItem || playlistQueue[0];
       if (target) {
-        playMixcloud(target.slug, target.title, target.subtitle, target.artwork);
+        playMixcloud(target.slug, target.title, target.subtitle, target.artwork, target.key);
       }
     }
 
     function playFeaturedPuf() {
       const target = featuredPufItem || playlistQueue.find(t => t.category === 'puf') || playlistQueue[0];
       if (target) {
-        playMixcloud(target.slug, target.title, target.subtitle, target.artwork);
+        playMixcloud(target.slug, target.title, target.subtitle, target.artwork, target.key);
       }
     }
 
     function playFeaturedRadio() {
       const target = featuredRadioItem || playlistQueue.find(t => t.category === 'radio') || playlistQueue[0];
       if (target) {
-        playMixcloud(target.slug, target.title, target.subtitle, target.artwork);
+        playMixcloud(target.slug, target.title, target.subtitle, target.artwork, target.key);
       }
     }
 
     function playFromElement(el) {
       if (!el) return;
       const slug = el.dataset.slug || '';
+      const key = el.dataset.key || '';
       const title = el.dataset.title || '';
       const subtitle = el.dataset.subtitle || '';
       const artwork = el.dataset.artwork || coverArtCache[slug] || '';
-      playMixcloud(slug, title, subtitle, artwork);
+      playMixcloud(slug, title, subtitle, artwork, key);
     }
 
-    function playMixcloud(slug, title, subtitle, artworkUrl = '') {
+    function playMixcloud(slug, title, subtitle, artworkUrl = '', key = '') {
       if (!slug) return;
+      const targetKey = normalizeFeedKey(slug, key);
 
-      if (currentActiveSlug === slug) {
-        if (mcWidget) {
-          mcWidget.togglePlay();
-        }
+      // Instant toggle if clicking the currently active mix
+      if (currentActiveSlug === slug && loadedFeedKey === targetKey && widgetIsReady && mcWidget) {
+        mcWidget.togglePlay();
         return;
       }
 
-      isPlaying = true;
-      isFrameLoading = true;
-      mcWidget = null;
+      const seq = ++playRequestSeq;
       currentActiveSlug = slug;
-
-      document.getElementById('player-title').innerText = title;
-      document.getElementById('player-subtitle').innerText = subtitle;
-      document.getElementById('current-time').innerText = '00:00';
-      document.getElementById('progress-bar').style.width = '0%';
-      updateDeckUI();
-      highlightActiveVaultTrack(slug);
+      isPlaying = true;
+      isBuffering = true;
 
       const idx = playlistQueue.findIndex(t => t.slug === slug);
       if (idx !== -1) {
@@ -1418,28 +1509,35 @@
         if (!artworkUrl) artworkUrl = coverArtCache[slug] || playlistQueue[idx].artwork || '';
       }
 
+      document.getElementById('player-title').innerText = title;
+      document.getElementById('player-subtitle').innerText = subtitle;
+      document.getElementById('current-time').innerText = '00:00';
+      document.getElementById('progress-bar').style.width = '0%';
+      updatePlayerCover(artworkUrl);
       updateLockScreenMetadata(title, subtitle, artworkUrl);
+      updateDeckUI();
+      highlightActiveVaultTrack(slug);
 
-      if (lockAudio && lockAudio.paused) {
-        lockAudio.play().catch(() => {});
+      if (widgetIsReady && mcWidget) {
+        executeWidgetPlay(targetKey, seq);
+      } else {
+        pendingPlayRequest = { key: targetKey, seq };
+        initMixcloudWidget();
       }
-
-      const feedPath = encodeURIComponent(`/djdyme/${slug}/`);
-      mcFrame.src = `https://player-widget.mixcloud.com/widget/iframe/?mini=1&light=0&autoplay=1&feed=${feedPath}`;
     }
 
     function playNextTrack() {
       if (!playlistQueue.length) return;
       currentTrackIndex = (currentTrackIndex + 1) % playlistQueue.length;
       const next = playlistQueue[currentTrackIndex];
-      playMixcloud(next.slug, next.title, next.subtitle, next.artwork);
+      playMixcloud(next.slug, next.title, next.subtitle, next.artwork, next.key);
     }
 
     function playPrevTrack() {
       if (!playlistQueue.length) return;
       currentTrackIndex = (currentTrackIndex - 1 + playlistQueue.length) % playlistQueue.length;
       const prev = playlistQueue[currentTrackIndex];
-      playMixcloud(prev.slug, prev.title, prev.subtitle, prev.artwork);
+      playMixcloud(prev.slug, prev.title, prev.subtitle, prev.artwork, prev.key);
     }
 
     function toggleDeckPlay() {
@@ -1447,13 +1545,13 @@
         playLatestDrop();
         return;
       }
-      if (mcWidget) {
+      if (widgetIsReady && mcWidget) {
         mcWidget.togglePlay();
       }
     }
 
     function seekDeck(e) {
-      if (!mcWidget || !currentActiveSlug) return;
+      if (!widgetIsReady || !mcWidget || !currentActiveSlug) return;
       const rect = e.currentTarget.getBoundingClientRect();
       const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       mcWidget.getDuration().then(dur => {
@@ -1464,17 +1562,29 @@
     function updateDeckUI() {
       const slot = document.getElementById('play-icon-slot');
       const eq = document.getElementById('playing-eq');
+      const statusPill = document.getElementById('player-status-pill');
+
       if (slot) {
-        slot.innerHTML = isPlaying ? pauseSvg('w-3.5 h-3.5') : playSvg('w-3.5 h-3.5 ml-0.5');
+        if (isBuffering) {
+          slot.innerHTML = spinnerSvg('w-3.5 h-3.5');
+        } else if (isPlaying) {
+          slot.innerHTML = pauseSvg('w-3.5 h-3.5');
+        } else {
+          slot.innerHTML = playSvg('w-3.5 h-3.5 ml-0.5');
+        }
       }
       if (eq) {
-        eq.classList.toggle('eq-paused', !isPlaying);
+        eq.classList.toggle('eq-paused', !isPlaying || isBuffering);
+      }
+      if (statusPill) {
+        const label = isBuffering ? 'LOADING' : (isPlaying ? 'LIVE AUDIO' : 'ON DEMAND');
+        statusPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-[#FFB300] animate-pulse' : 'bg-[#FFB300]'}"></span> ${label}`;
       }
     }
 
     function openVideoModal(videoId) {
       if (!videoId) return;
-      if (isPlaying && mcWidget) {
+      if (isPlaying && widgetIsReady && mcWidget) {
         mcWidget.pause();
       }
       const m = document.getElementById('video-modal');
@@ -1491,6 +1601,7 @@
       m.classList.remove('flex');
     }
 
+    // Countdown anchored to America/New_York (Friday 7:00 PM EST/EDT)
     const nyFormatter = new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/New_York',
       year: 'numeric',
@@ -1548,20 +1659,23 @@
       if (sEl) sEl.innerText = secs;
     }
 
-    function parseShowMetadata(rawName) {
-      const lower = rawName.toLowerCase();
+    // =========================================================================
+    // MIXCLOUD LIVE CATALOG & COVER ART ENGINE (Direct CORS fetch + Pagination)
+    // =========================================================================
+    function parseShowMetadata(rawName, slug = '') {
+      const combined = `${rawName} ${slug}`.toLowerCase();
 
-      const isPuf = lower.includes('pull up fridays') || lower.includes('puf');
-      const isRadio = lower.includes('dymetime') || lower.includes('session') || lower.includes('radio');
+      const isPuf = /pull[\s_-]*up[\s_-]*fridays|\bpuf\b/i.test(combined);
+      const isRadio = !isPuf;
 
       let epMatch = null;
       if (isPuf) {
-        epMatch = rawName.match(/pull\s*up\s*fridays\s*(?:ep(?:isode)?\.?|#|\s)*(\d{1,3})\b/i);
-      } else if (isRadio) {
-        epMatch = rawName.match(/dymetime\s*(?:radio)?\s*(?:session|ep(?:isode)?\.?|#|\s)*(\d{1,3})\b/i);
-      }
-      if (!epMatch) {
-        epMatch = rawName.match(/(?:ep(?:isode)?\.?|#|\s)(\d{1,3})\b/i);
+        epMatch = rawName.match(/pull\s*up\s*fridays\s*(?:ep(?:isode)?\.?|#|\s)*(\d{1,3})\b/i)
+          || slug.match(/pull-up-fridays-(\d{1,3})\b/i);
+      } else {
+        epMatch = rawName.match(/dyme\s*time\s*(?:radi[o]?)?\s*(?:session|ep(?:isode)?\.?|vol\.?|#|\s)*(\d{1,3})\b/i)
+          || slug.match(/dymetime-radi[o]?-(\d{1,3})\b/i)
+          || rawName.match(/(?:ep(?:isode)?\.?|session|#)\s*(\d{1,3})\b/i);
       }
 
       const epNumber = epMatch ? epMatch[1] : '';
@@ -1582,97 +1696,77 @@
           .replace(/^[|\-:\s]+|[|\-:\s]+$/g, '')
           .trim();
         subTitle = remaining || 'Continuous Master Cut';
-      } else if (isRadio) {
-        mainTitle = epNumber ? `Dymetime Radio - ${epNumber.padStart(3, '0')}` : 'Dymetime Radio';
-        const remaining = clean
-          .replace(/dymetime\s*(?:radio)?\s*(?:session|#|\s)?\d*/i, '')
-          .replace(/^[|\-:\s]+|[|\-:\s]+$/g, '')
-          .trim();
-        subTitle = remaining || 'Syndicated Master Cut';
       } else {
-        const parts = clean.split(/[|\-:]/).map(p => p.trim()).filter(Boolean);
-        mainTitle = parts[0] || clean;
-        subTitle = parts.slice(1).join(' • ') || 'Live DJ Set';
+        const isNamedDymetime = /dyme\s*time|radio/i.test(combined);
+        if (isNamedDymetime) {
+          mainTitle = epNumber ? `Dymetime Radio - ${epNumber.padStart(3, '0')}` : 'Dymetime Radio';
+          const remaining = clean
+            .replace(/dyme\s*time\s*(?:radi[o]?)?\s*(?:session|ep(?:isode)?\.?|#|\s)?\d*/i, '')
+            .replace(/^[|\-:\s]+|[|\-:\s]+$/g, '')
+            .trim();
+          subTitle = remaining || 'Syndicated Master Cut';
+        } else {
+          const parts = clean.split(/[|\-:]/).map(p => p.trim()).filter(Boolean);
+          mainTitle = parts[0] || clean;
+          subTitle = parts.slice(1).join(' • ') || 'Dymetime Radio Mix';
+        }
       }
 
       return { isPuf, isRadio, epNumber, epInt, mainTitle, subTitle, rawName: clean };
     }
 
-    function applyCoverArtToDOM(slug, artUrl) {
-      if (!slug || !artUrl) return;
-      coverArtCache[slug] = artUrl;
-
-      const idx = playlistQueue.findIndex(t => t.slug === slug);
-      if (idx !== -1) playlistQueue[idx].artwork = artUrl;
-      if (latestDropItem && latestDropItem.slug === slug) latestDropItem.artwork = artUrl;
-
-      if (featuredPufItem && featuredPufItem.slug === slug) {
-        featuredPufItem.artwork = artUrl;
-        const artEl = document.getElementById('puf-featured-art');
-        const numEl = document.getElementById('puf-featured-num');
-        if (artEl) {
-          artEl.src = artUrl;
-          artEl.classList.remove('hidden');
-          if (numEl) numEl.classList.add('hidden');
-        }
-      }
-
-      if (featuredRadioItem && featuredRadioItem.slug === slug) {
-        featuredRadioItem.artwork = artUrl;
-        const rArtEl = document.getElementById('radio-featured-art');
-        const rNumEl = document.getElementById('radio-featured-num');
-        if (rArtEl) {
-          rArtEl.src = artUrl;
-          rArtEl.classList.remove('hidden');
-          if (rNumEl) rNumEl.classList.add('hidden');
-        }
-      }
-
-      const safeSlug = escapeSelector(slug);
-      document.querySelectorAll(`.mix-card-action[data-slug="${safeSlug}"]`).forEach(card => {
-        card.dataset.artwork = artUrl;
-        const img = card.querySelector('.mix-cover-img');
-        const badge = card.querySelector('.mix-cover-badge');
-        if (img) {
-          img.src = artUrl;
-          img.classList.remove('hidden');
-          if (badge) badge.classList.add('hidden');
-        }
-      });
-
-      document.querySelectorAll(`.vault-item[data-slug="${safeSlug}"]`).forEach(item => {
-        item.dataset.artwork = artUrl;
-      });
-    }
-
     function getCoverArt(cast) {
       if (!cast) return '';
       if (coverArtCache[cast.slug]) return coverArtCache[cast.slug];
-      if (!cast.pictures) return '';
-      const pic = cast.pictures.large || cast.pictures['320wx320h'] || cast.pictures.medium || cast.pictures.extra_large || cast.pictures.thumbnail || '';
+      const p = cast.pictures;
+      if (!p) return '';
+      const pic =
+        p['640wx640h'] ||
+        p.extra_large ||
+        p.large ||
+        p['320wx320h'] ||
+        p.medium ||
+        p.medium_mobile ||
+        p.thumbnail ||
+        '';
       if (pic) coverArtCache[cast.slug] = pic;
       return pic;
     }
 
-    let jsonpCounter = 0;
-    function hydrateSingleShowJSONP(slug) {
-      if (!slug || coverArtCache[slug]) return;
-      const cbName = `mcShowCb_${++jsonpCounter}`;
-      const s = document.createElement('script');
-      window[cbName] = function(data) {
-        if (data && data.pictures) {
-          const pic = data.pictures.large || data.pictures['320wx320h'] || data.pictures.medium || data.pictures.extra_large;
-          if (pic) applyCoverArtToDOM(slug, pic);
-        }
-        delete window[cbName];
-        s.remove();
-      };
-      s.src = `https://api.mixcloud.com/djdyme/${encodeURIComponent(slug)}/?callback=${cbName}`;
-      s.onerror = () => {
-        delete window[cbName];
-        s.remove();
-      };
-      document.body.appendChild(s);
+    function renderCoverCard(item, badgeLabel = 'EPISODE') {
+      const artworkUrl = getCoverArt(item.cast);
+      const epBadge = item.meta.epNumber || '•';
+      const imgAttr = artworkUrl ? `src="${escapeHtml(artworkUrl)}"` : '';
+      const feedKey = normalizeFeedKey(item.cast.slug, item.cast.key);
+      return `
+        <div data-slug="${escapeHtml(item.cast.slug)}"
+             data-key="${escapeHtml(feedKey)}"
+             data-title="${escapeHtml(item.meta.mainTitle)}"
+             data-subtitle="${escapeHtml(item.meta.subTitle)}"
+             data-artwork="${escapeHtml(artworkUrl)}"
+             onclick="playFromElement(this)"
+             class="mix-card-action p-2.5 rounded-xl depth-card flex items-center justify-between gap-3 group hover:border-[#FFB300]/60 transition cursor-pointer min-w-0 w-full">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-black/80 shrink-0 border border-white/15 group-hover:scale-105 transition duration-300 flex items-center justify-center">
+              <img ${imgAttr} alt="${escapeHtml(item.meta.subTitle)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="mix-cover-img w-full h-full object-cover ${artworkUrl ? '' : 'hidden'}">
+              <div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-xs text-[#FFB300] ${artworkUrl ? 'hidden' : ''}">
+                ${escapeHtml(epBadge)}
+              </div>
+              <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <span class="grid-hover-icon inline-flex items-center justify-center">${playSvg('w-4 h-4 text-[#FFB300]')}</span>
+              </div>
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="text-[9px] font-mono text-[#FFB300] font-bold block">${badgeLabel} ${escapeHtml(item.meta.epNumber || 'MIX')}</span>
+              <h4 class="font-display font-bold text-xs text-white truncate group-hover:text-[#FFD54F] transition">${escapeHtml(item.meta.subTitle)}</h4>
+              <p class="text-[10px] text-slate-400 font-mono truncate">${escapeHtml(item.meta.rawName)}</p>
+            </div>
+          </div>
+          <div class="grid-action-circle w-7 h-7 rounded-full bg-white/5 group-hover:bg-[#FFB300] text-slate-400 group-hover:text-black flex items-center justify-center shrink-0 transition">
+            <span class="grid-play-icon inline-flex items-center justify-center">${playSvg('w-3 h-3 ml-0.5')}</span>
+          </div>
+        </div>
+      `;
     }
 
     function updateToggleVisibility(container, totalCount) {
@@ -1685,14 +1779,70 @@
       }
     }
 
-    function populateMixcloudCatalog(cloudcasts, hydrateMissingArt = false) {
+    function renderSectionGrids(section) {
+      const isPuf = section === 'puf';
+      const shows = isPuf ? allPufShows : allRadioShows;
+      const expandedAll = isPuf ? pufExpandedAll : radioExpandedAll;
+      const badgeLabel = isPuf ? 'EPISODE' : 'SESSION';
+
+      const deskGrid = document.getElementById(isPuf ? 'puf-desktop-grid' : 'radio-desktop-grid');
+      const mobGrid = document.getElementById(isPuf ? 'puf-mobile-grid' : 'radio-mobile-grid');
+      const deskDrawer = document.getElementById(isPuf ? 'puf-desktop-drawer-grid' : 'radio-desktop-drawer-grid');
+      const mobDrawer = document.getElementById(isPuf ? 'puf-mobile-drawer-grid' : 'radio-mobile-drawer-grid');
+      const moreActions = document.getElementById(isPuf ? 'puf-more-actions' : 'radio-more-actions');
+      const toggleContainer = document.getElementById(isPuf ? 'puf-toggle-container' : 'radio-toggle-container');
+
+      // Initial visible: 6 on desktop (1..6), 3 on mobile (1..3)
+      // Under "Show More": 12 mixes on desktop (7..18) and 12 mixes on mobile (4..15),
+      // with a button to expand all remaining mixes right in the drawer if more exist.
+      const deskInitial = shows.slice(1, 7);
+      const mobInitial = shows.slice(1, 4);
+      const deskDrawerItems = expandedAll ? shows.slice(7) : shows.slice(7, 19);
+      const mobDrawerItems = expandedAll ? shows.slice(4) : shows.slice(4, 16);
+
+      if (deskGrid) deskGrid.innerHTML = deskInitial.map(item => renderCoverCard(item, badgeLabel)).join('');
+      if (mobGrid) mobGrid.innerHTML = mobInitial.map(item => renderCoverCard(item, badgeLabel)).join('');
+      if (deskDrawer) deskDrawer.innerHTML = deskDrawerItems.map(item => renderCoverCard(item, badgeLabel)).join('');
+      if (mobDrawer) mobDrawer.innerHTML = mobDrawerItems.map(item => renderCoverCard(item, badgeLabel)).join('');
+
+      updateToggleVisibility(toggleContainer, shows.length);
+
+      if (moreActions) {
+        const remainingDesktop = Math.max(0, shows.length - 19);
+        const remainingMobile = Math.max(0, shows.length - 16);
+        if (!expandedAll && (remainingDesktop > 0 || remainingMobile > 0)) {
+          moreActions.classList.remove('hidden');
+          const deskBtn = remainingDesktop > 0
+            ? `<button type="button" onclick="expandAllSection('${section}')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white/5 hover:bg-[#FFB300] hover:text-black border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 transition">Load All Remaining (${remainingDesktop} More)</button>`
+            : '';
+          const mobBtn = remainingMobile > 0
+            ? `<button type="button" onclick="expandAllSection('${section}')" class="inline-flex sm:hidden items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white/5 hover:bg-[#FFB300] hover:text-black border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 transition">Load All Remaining (${remainingMobile} More)</button>`
+            : '';
+          moreActions.innerHTML = `${deskBtn}${mobBtn}`;
+        } else {
+          moreActions.classList.add('hidden');
+          moreActions.innerHTML = '';
+        }
+      }
+
+      syncSectionPlayButtons();
+    }
+
+    function expandAllSection(section) {
+      if (section === 'puf') pufExpandedAll = true;
+      else radioExpandedAll = true;
+      renderSectionGrids(section);
+    }
+
+    function populateMixcloudCatalog(cloudcasts) {
       if (!cloudcasts || cloudcasts.length === 0) return;
 
       playlistQueue = cloudcasts.map(item => {
-        const m = parseShowMetadata(item.name);
+        const m = parseShowMetadata(item.name, item.slug);
         const art = getCoverArt(item);
         return {
           slug: item.slug,
+          key: normalizeFeedKey(item.slug, item.key),
           title: m.mainTitle,
           subtitle: m.subTitle,
           category: m.isPuf ? 'puf' : 'radio',
@@ -1707,19 +1857,31 @@
       const radioShows = [];
 
       cloudcasts.forEach(cast => {
-        const meta = parseShowMetadata(cast.name);
+        const meta = parseShowMetadata(cast.name, cast.slug);
         if (meta.isPuf) pufShows.push({ cast, meta });
         else radioShows.push({ cast, meta });
       });
 
-      pufShows.sort((a, b) => (b.meta.epInt || 0) - (a.meta.epInt || 0));
-      radioShows.sort((a, b) => (b.meta.epInt || 0) - (a.meta.epInt || 0));
+      // Keep newest first: use Mixcloud created_time when available, else episode number
+      const sortNewestFirst = (a, b) => {
+        const timeA = a.cast.created_time ? Date.parse(a.cast.created_time) : 0;
+        const timeB = b.cast.created_time ? Date.parse(b.cast.created_time) : 0;
+        if (timeA && timeB && timeA !== timeB) return timeB - timeA;
+        return (b.meta.epInt || 0) - (a.meta.epInt || 0);
+      };
+
+      pufShows.sort(sortNewestFirst);
+      radioShows.sort(sortNewestFirst);
+
+      allPufShows = pufShows;
+      allRadioShows = radioShows;
 
       const latest = cloudcasts[0];
-      const latestMeta = parseShowMetadata(latest.name);
+      const latestMeta = parseShowMetadata(latest.name, latest.slug);
       const latestArt = getCoverArt(latest);
       latestDropItem = {
         slug: latest.slug,
+        key: normalizeFeedKey(latest.slug, latest.key),
         title: latestMeta.mainTitle,
         subtitle: latestMeta.subTitle,
         artwork: latestArt
@@ -1728,41 +1890,8 @@
       if (!currentActiveSlug) {
         document.getElementById('player-title').innerText = latestMeta.mainTitle;
         document.getElementById('player-subtitle').innerText = latestMeta.subTitle;
+        updatePlayerCover(latestArt);
       }
-
-      const renderCoverCard = (item, extraClasses = '', badgeLabel = 'EPISODE') => {
-        const artworkUrl = getCoverArt(item.cast);
-        const epBadge = item.meta.epNumber || '•';
-        const imgAttr = artworkUrl ? `src="${escapeHtml(artworkUrl)}"` : '';
-        return `
-          <div data-slug="${escapeHtml(item.cast.slug)}" 
-               data-title="${escapeHtml(item.meta.mainTitle)}" 
-               data-subtitle="${escapeHtml(item.meta.subTitle)}" 
-               data-artwork="${escapeHtml(artworkUrl)}"
-               onclick="playFromElement(this)" 
-               class="mix-card-action p-2.5 rounded-xl depth-card flex items-center justify-between gap-3 group hover:border-[#FFB300]/60 transition cursor-pointer min-w-0 w-full ${extraClasses}">
-            <div class="flex items-center gap-3 min-w-0 flex-1">
-              <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-black/80 shrink-0 border border-white/15 group-hover:scale-105 transition duration-300 flex items-center justify-center">
-                <img ${imgAttr} alt="${escapeHtml(item.meta.subTitle)}" loading="lazy" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="mix-cover-img w-full h-full object-cover ${artworkUrl ? '' : 'hidden'}">
-                <div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-xs text-[#FFB300] ${artworkUrl ? 'hidden' : ''}">
-                  ${escapeHtml(epBadge)}
-                </div>
-                <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                  <span class="grid-hover-icon inline-flex items-center justify-center">${playSvg('w-4 h-4 text-[#FFB300]')}</span>
-                </div>
-              </div>
-              <div class="min-w-0 flex-1">
-                <span class="text-[9px] font-mono text-[#FFB300] font-bold block">${badgeLabel} ${escapeHtml(item.meta.epNumber || 'DROP')}</span>
-                <h4 class="font-display font-bold text-xs text-white truncate group-hover:text-[#FFD54F] transition">${escapeHtml(item.meta.subTitle)}</h4>
-                <p class="text-[10px] text-slate-400 font-mono truncate">${escapeHtml(item.meta.rawName)}</p>
-              </div>
-            </div>
-            <div class="grid-action-circle w-7 h-7 rounded-full bg-white/5 group-hover:bg-[#FFB300] text-slate-400 group-hover:text-black flex items-center justify-center shrink-0 transition">
-              <span class="grid-play-icon inline-flex items-center justify-center">${playSvg('w-3 h-3 ml-0.5')}</span>
-            </div>
-          </div>
-        `;
-      };
 
       if (pufShows.length > 0) {
         const featPuf = pufShows[0];
@@ -1773,10 +1902,12 @@
         const descEl = document.getElementById('puf-featured-desc');
         const btnEl = document.getElementById('puf-featured-btn');
         const dlBtn = document.getElementById('puf-featured-dl-btn');
+        const pufLabel = document.getElementById('puf-vault-label');
 
         const featArt = getCoverArt(featPuf.cast);
         featuredPufItem = {
           slug: featPuf.cast.slug,
+          key: normalizeFeedKey(featPuf.cast.slug, featPuf.cast.key),
           title: featPuf.meta.mainTitle,
           subtitle: featPuf.meta.subTitle,
           artwork: featArt
@@ -1804,23 +1935,9 @@
         if (descEl) descEl.innerText = featPuf.meta.rawName;
         if (btnEl) btnEl.setAttribute('data-slug', featPuf.cast.slug);
         if (dlBtn) dlBtn.onclick = () => triggerDownloadGate(featPuf.meta.mainTitle);
+        if (pufLabel) pufLabel.innerText = `Pull Up Fridays Archive • ${pufShows.length} Episodes`;
 
-        const pufDeskInitial = pufShows.slice(1, 7);
-        const pufDeskDrawer = pufShows.slice(7, 16);
-        const pufMobInitial = pufShows.slice(1, 4);
-        const pufMobDrawer = pufShows.slice(4, 16);
-
-        const pufDeskGrid = document.getElementById('puf-desktop-grid');
-        const pufMobGrid = document.getElementById('puf-mobile-grid');
-        const pufDeskDrawerGrid = document.getElementById('puf-desktop-drawer-grid');
-        const pufMobDrawerGrid = document.getElementById('puf-mobile-drawer-grid');
-        const pufToggleContainer = document.getElementById('puf-toggle-container');
-
-        if (pufDeskGrid) pufDeskGrid.innerHTML = pufDeskInitial.map(item => renderCoverCard(item, '', 'EPISODE')).join('');
-        if (pufMobGrid) pufMobGrid.innerHTML = pufMobInitial.map(item => renderCoverCard(item, '', 'EPISODE')).join('');
-        if (pufDeskDrawerGrid) pufDeskDrawerGrid.innerHTML = pufDeskDrawer.map(item => renderCoverCard(item, '', 'EPISODE')).join('');
-        if (pufMobDrawerGrid) pufMobDrawerGrid.innerHTML = pufMobDrawer.map(item => renderCoverCard(item, '', 'EPISODE')).join('');
-        updateToggleVisibility(pufToggleContainer, pufShows.length);
+        renderSectionGrids('puf');
       }
 
       if (radioShows.length > 0) {
@@ -1831,10 +1948,13 @@
         const rTitleEl = document.getElementById('radio-featured-title');
         const rDescEl = document.getElementById('radio-featured-desc');
         const rBtnEl = document.getElementById('radio-featured-btn');
+        const radioLabel = document.getElementById('radio-vault-label');
+        const radioTotalLabel = document.getElementById('radio-total-label');
 
         const radioArt = getCoverArt(featRadio.cast);
         featuredRadioItem = {
           slug: featRadio.cast.slug,
+          key: normalizeFeedKey(featRadio.cast.slug, featRadio.cast.key),
           title: featRadio.meta.mainTitle,
           subtitle: featRadio.meta.subTitle,
           artwork: radioArt
@@ -1861,95 +1981,102 @@
         if (rTitleEl) rTitleEl.innerText = featRadio.meta.subTitle;
         if (rDescEl) rDescEl.innerText = featRadio.meta.rawName;
         if (rBtnEl) rBtnEl.setAttribute('data-slug', featRadio.cast.slug);
+        if (radioLabel) radioLabel.innerText = `Dymetime Radio Vault • ${radioShows.length} Sessions`;
+        if (radioTotalLabel) radioTotalLabel.innerText = `${radioShows.length} OFFICIAL SESSIONS`;
 
-        const radioDeskInitial = radioShows.slice(1, 7);
-        const radioDeskDrawer = radioShows.slice(7, 16);
-        const radioMobInitial = radioShows.slice(1, 4);
-        const radioMobDrawer = radioShows.slice(4, 16);
-
-        const radioDeskGrid = document.getElementById('radio-desktop-grid');
-        const radioMobGrid = document.getElementById('radio-mobile-grid');
-        const radioDeskDrawerGrid = document.getElementById('radio-desktop-drawer-grid');
-        const radioMobDrawerGrid = document.getElementById('radio-mobile-drawer-grid');
-        const radioToggleContainer = document.getElementById('radio-toggle-container');
-
-        if (radioDeskGrid) radioDeskGrid.innerHTML = radioDeskInitial.map(item => renderCoverCard(item, '', 'SESSION')).join('');
-        if (radioMobGrid) radioMobGrid.innerHTML = radioMobInitial.map(item => renderCoverCard(item, '', 'SESSION')).join('');
-        if (radioDeskDrawerGrid) radioDeskDrawerGrid.innerHTML = radioDeskDrawer.map(item => renderCoverCard(item, '', 'SESSION')).join('');
-        if (radioMobDrawerGrid) radioMobDrawerGrid.innerHTML = radioMobDrawer.map(item => renderCoverCard(item, '', 'SESSION')).join('');
-        updateToggleVisibility(radioToggleContainer, radioShows.length);
+        renderSectionGrids('radio');
       }
 
       const vaultContainer = document.getElementById('vault-list');
       if (vaultContainer) {
         vaultContainer.innerHTML = cloudcasts.map(item => {
-          const meta = parseShowMetadata(item.name);
+          const meta = parseShowMetadata(item.name, item.slug);
           const cat = meta.isPuf ? 'puf' : 'radio';
           const displayCategory = meta.isPuf ? 'PULL UP FRIDAYS' : 'DYMETIME RADIO';
           const searchMetadata = `${meta.mainTitle} ${meta.subTitle} ${meta.rawName} ${displayCategory}`.toLowerCase();
           const isCurrentlyPlaying = item.slug === currentActiveSlug;
           const art = getCoverArt(item);
+          const feedKey = normalizeFeedKey(item.slug, item.key);
+          const imgAttr = art ? `src="${escapeHtml(art)}"` : '';
+          const epBadge = meta.epNumber || '•';
 
           return `
-            <div class="vault-item flex items-center justify-between p-2.5 rounded-lg depth-card hover:border-[#FFD54F]/60 transition cursor-pointer min-w-0 ${isCurrentlyPlaying ? 'active-playing' : ''}" 
-                 data-category="${cat}" 
-                 data-slug="${escapeHtml(item.slug)}" 
+            <div class="vault-item flex items-center justify-between gap-2.5 p-2 rounded-lg depth-card hover:border-[#FFD54F]/60 transition cursor-pointer min-w-0 ${isCurrentlyPlaying ? 'active-playing' : ''}"
+                 data-category="${cat}"
+                 data-slug="${escapeHtml(item.slug)}"
+                 data-key="${escapeHtml(feedKey)}"
                  data-title="${escapeHtml(meta.mainTitle)}"
                  data-subtitle="${escapeHtml(meta.subTitle)}"
                  data-artwork="${escapeHtml(art)}"
-                 data-search="${escapeHtml(searchMetadata)}" 
+                 data-search="${escapeHtml(searchMetadata)}"
                  onclick="playFromElement(this)">
-              <div class="truncate mr-2 flex-1 min-w-0">
+              <div class="w-9 h-9 rounded-md overflow-hidden bg-black/80 border border-white/10 shrink-0 flex items-center justify-center">
+                <img ${imgAttr} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover ${art ? '' : 'hidden'}">
+                <span class="font-display font-black text-[10px] text-[#FFB300] ${art ? 'hidden' : ''}">${escapeHtml(epBadge)}</span>
+              </div>
+              <div class="truncate flex-1 min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="text-[8px] font-mono uppercase px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#FFD54F] font-bold shrink-0">${displayCategory}</span>
                   <h5 class="text-xs font-bold text-white truncate">${escapeHtml(meta.mainTitle)} - ${escapeHtml(meta.subTitle)}</h5>
                 </div>
                 <p class="text-[9px] font-mono text-slate-400 truncate mt-0.5">${escapeHtml(meta.rawName)}</p>
               </div>
-              <span class="vault-stream-tag text-[9px] font-mono text-[#FFB300] bg-[#FFB300]/10 border border-[#FFB300]/20 px-2.5 py-1 rounded shrink-0">${isCurrentlyPlaying ? (isPlaying ? 'PLAYING' : 'PAUSED') : 'STREAM'}</span>
+              <span class="vault-stream-tag text-[9px] font-mono text-[#FFB300] bg-[#FFB300]/10 border border-[#FFB300]/20 px-2.5 py-1 rounded shrink-0">${isCurrentlyPlaying ? (isBuffering ? 'LOADING' : (isPlaying ? 'PLAYING' : 'PAUSED')) : 'STREAM'}</span>
             </div>
           `;
         }).join('');
         handleVaultSearch();
       }
 
-      if (hydrateMissingArt) {
-        const visibleSlugs = [
-          ...pufShows.slice(0, 16).map(s => s.cast.slug),
-          ...radioShows.slice(0, 16).map(s => s.cast.slug)
-        ];
-        visibleSlugs.forEach(slug => {
-          if (!coverArtCache[slug]) hydrateSingleShowJSONP(slug);
-        });
-      }
-
       syncSectionPlayButtons();
     }
 
-    let liveFeedResolved = false;
+    async function fetchAllMixcloudShows() {
+      const allShows = [];
+      const seen = new Set();
+      let nextUrl = 'https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&offset=0';
+      let page = 0;
 
-    window.handleMixcloudLiveFeed = function(payload) {
-      if (payload && payload.data && payload.data.length > 0) {
-        liveFeedResolved = true;
-        populateMixcloudCatalog(payload.data, true);
-      }
-    };
+      while (nextUrl && page < 10) {
+        page++;
+        const res = await fetch(nextUrl, { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) throw new Error(`Mixcloud API HTTP ${res.status}`);
+        const json = await res.json();
 
-    function syncMixcloudLiveData() {
-      // Render fallback instantly without firing 20+ premature JSONP requests
-      populateMixcloudCatalog(fallbackCatalog, false);
-
-      const apiUrl = `https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&_=${Date.now()}`;
-      const script = document.createElement('script');
-      script.src = `${apiUrl}&callback=handleMixcloudLiveFeed`;
-      script.onerror = () => {
-        script.remove();
-        if (!liveFeedResolved) {
-          populateMixcloudCatalog(fallbackCatalog, true);
+        if (json && Array.isArray(json.data) && json.data.length > 0) {
+          json.data.forEach(item => {
+            const id = item.key || item.slug;
+            if (id && !seen.has(id)) {
+              seen.add(id);
+              allShows.push(item);
+            }
+          });
+        } else {
+          break;
         }
-      };
-      script.onload = () => script.remove();
-      document.body.appendChild(script);
+
+        nextUrl = (json.paging && json.paging.next) ? json.paging.next : null;
+      }
+
+      return allShows;
+    }
+
+    async function syncMixcloudLiveData() {
+      // Show fallback immediately for zero blank screen
+      populateMixcloudCatalog(fallbackCatalog);
+
+      try {
+        const liveShows = await fetchAllMixcloudShows();
+        if (liveShows.length > 0) {
+          populateMixcloudCatalog(liveShows);
+          const statEp = document.getElementById('stat-episodes');
+          if (statEp && liveShows.length >= 100) {
+            statEp.innerText = `${liveShows.length}+`;
+          }
+        }
+      } catch (err) {
+        console.warn('Mixcloud live feed fallback active:', err);
+      }
     }
 
     const statsState = {
@@ -1986,9 +2113,8 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      if (mcFrame) {
-        mcFrame.addEventListener('load', attachMixcloudEvents);
-      }
+      // Warm up the Mixcloud widget immediately on page load
+      initMixcloudWidget();
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
