@@ -9,15 +9,15 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DJ DYME | The Turn Up King">
-  <meta property="og:url" content="https://djdyme.vercel.app/">
+  <meta property="og:url" content="https://www.djdyme.com/">
   <meta property="og:title" content="DJ DYME | The Turn Up King">
   <meta property="og:description" content="DJ DYME | The Turn Up King. You know what time it is — it's Dymetime.">
-  <meta property="og:image" content="https://djdyme.vercel.app/images/dymebanner26.jpg">
+  <meta property="og:image" content="https://www.djdyme.com/images/dymebanner26.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DJ DYME | The Turn Up King">
   <meta name="twitter:description" content="DJ DYME | The Turn Up King. You know what time it is — it's Dymetime.">
-  <meta name="twitter:image" content="https://djdyme.vercel.app/images/dymebanner26.jpg">
+  <meta name="twitter:image" content="https://www.djdyme.com/images/dymebanner26.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,7 +158,7 @@
 
   <div class="ambient-backdrop"></div>
 
-  <!-- Background audio bridge for mobile lock screen metadata and continuous playback -->
+  <!-- Background audio bridge for mobile lock screen metadata -->
   <audio id="lockscreen-audio-bridge" loop preload="auto" class="hidden">
     <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=" type="audio/wav">
   </audio>
@@ -540,8 +540,8 @@
         </button>
 
         <div class="flex items-center gap-2.5 sm:gap-3 text-[11px]">
-          <a href="https://cash.app/$djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#00D632] transition flex items-center gap-1 font-bold">
-            <span class="text-[#00D632]">$</span> Cash App <span class="text-slate-400 font-normal hidden sm:inline">($djdyme)</span>
+          <a href="https://cash.app/$dymetime" target="_blank" rel="noopener noreferrer" class="hover:text-[#00D632] transition flex items-center gap-1 font-bold">
+            <span class="text-[#00D632]">$</span> Cash App <span class="text-slate-400 font-normal hidden sm:inline">($dymetime)</span>
           </a>
           <span class="text-slate-700">|</span>
           <a href="https://buymeacoffee.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFDD00] transition flex items-center gap-1 font-bold">
@@ -615,13 +615,13 @@
 
       <div class="hidden sm:flex items-center justify-end w-1/4">
         <span class="text-[9px] font-mono text-slate-400 border border-white/10 px-2 py-0.5 rounded uppercase flex items-center gap-1">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#FFB300] animate-pulse"></span> CONTINUOUS PLAY
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FFB300]"></span> ON DEMAND
         </span>
       </div>
     </div>
   </div>
 
-  <!-- Mixcloud Engine (No initial autoplay; offscreen to keep mobile audio bridge alive) -->
+  <!-- Mixcloud Engine (Pre-warmed without autoplay for instant first-tap response) -->
   <iframe id="mixcloud-frame" 
           src="https://player-widget.mixcloud.com/widget/iframe/?mini=1&light=0&feed=%2Fdjdyme%2Fspinz-fm-pull-up-fridays-60-jersey-club-trap-rnb%2F" 
           style="position: absolute; width: 1px; height: 1px; opacity: 0.01; left: -9999px; pointer-events: none;" 
@@ -729,13 +729,12 @@
   <script>
     lucide.createIcons();
 
-    const defaultBannerArt = 'https://djdyme.vercel.app/images/dymebanner26.jpg';
+    const defaultBannerArt = 'https://www.djdyme.com/images/dymebanner26.jpg';
 
-    // Clean initial catalog with real metadata (no broken thumbnail hashes; live Mixcloud API injects genuine cover art)
     const fallbackCatalog = [
       { slug: 'spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb', name: 'Spinz Fm | Pull Up Fridays 60 | Jersey Club . Trap . RnB' },
-      { slug: 'spinz-fm-pull-up-fridays-59-afrobeat-dancehall-hip-hop', name: 'Spinz Fm | Pull Up Fridays 59 | Afrobeat . Dancehall . Hip Hop' },
-      { slug: 'spinz-fm-pull-up-fridays-58-kompa-afrobeat-dancehall', name: 'Spinz Fm | Pull Up Fridays 58 | Kompa . Afrobeat . Dancehall' },
+      { slug: 'spinz-fm-pull-up-fridays-59-2010-afrobeat-hits', name: 'Spinz Fm | Pull Up Fridays 59 | 2010 Afrobeat Hits' },
+      { slug: 'spinz-fm-pull-up-fridays-58-dancehall-fresh-hits', name: 'Spinz Fm | Pull Up Fridays 58 | Dancehall Fresh Hits' },
       { slug: 'spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', name: 'Spinz Fm | Pull Up Fridays 57 | Kompa . Afrobeat . Dancehall' },
       { slug: 'spinz-fm-pull-up-fridays-56-afrobeat-urban-piano', name: 'Spinz Fm | Pull Up Fridays 56 | Afrobeats 360' },
       { slug: 'spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx', name: 'Spinz Fm | Pull Up Fridays 55 | Old School Reggae & Dancehall' },
@@ -765,6 +764,7 @@
     let isTransitioning = false;
     let hasPreloadedLatest = false;
     let liveFeedLoaded = false;
+    const coverArtCache = {};
 
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
@@ -1068,9 +1068,7 @@
             }
           }
         })
-        .catch(() => {
-          // Retain curated YouTube video mixes on network block
-        });
+        .catch(() => {});
     }
 
     function renderDesktopVideos() {
@@ -1100,7 +1098,7 @@
       lucide.createIcons();
     }
 
-    // Mixcloud Widget Engine & Lock Screen Bridge
+    // Mixcloud Widget Engine & Lock Screen Bridge (Regular Play — stops cleanly when mix finishes)
     const mcFrame = document.getElementById('mixcloud-frame');
     const lockAudio = document.getElementById('lockscreen-audio-bridge');
     let mcWidget = null;
@@ -1139,6 +1137,7 @@
         if (!window.Mixcloud || !mcFrame) return;
         mcWidget = Mixcloud.PlayerWidget(mcFrame);
         mcWidget.ready.then(() => {
+          // Pre-warm latest mix silently on load so first tap starts immediately
           if (!hasPreloadedLatest && latestDropItem && !isPlaying) {
             hasPreloadedLatest = true;
             mcWidget.load(`/djdyme/${latestDropItem.slug}/`, false).catch(() => {});
@@ -1167,10 +1166,18 @@
             }
           });
 
+          // Regular Play: stop cleanly when a mix ends (no continuous auto-advance)
           mcWidget.events.ended.on(() => {
-            if (!isTransitioning) {
-              playNextTrack();
+            isPlaying = false;
+            isTransitioning = false;
+            if (lockAudio && !lockAudio.paused) {
+              lockAudio.pause();
             }
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
+            document.getElementById('current-time').innerText = '00:00';
+            document.getElementById('progress-bar').style.width = '0%';
+            updateDeckUI();
+            highlightActiveVaultTrack(currentActiveSlug);
           });
 
           mcWidget.events.progress.on((position, duration) => {
@@ -1291,6 +1298,7 @@
       }
     }
 
+    // Fast, single-command Mixcloud playback
     function playMixcloud(slug, title, subtitle, artworkUrl = '') {
       if (!slug) return;
 
@@ -1313,7 +1321,7 @@
       const idx = playlistQueue.findIndex(t => t.slug === slug);
       if (idx !== -1) {
         currentTrackIndex = idx;
-        if (!artworkUrl) artworkUrl = playlistQueue[idx].artwork || '';
+        if (!artworkUrl) artworkUrl = coverArtCache[slug] || playlistQueue[idx].artwork || '';
       }
 
       updateLockScreenMetadata(title, subtitle, artworkUrl);
@@ -1477,8 +1485,60 @@
     }
 
     function getCoverArt(cast) {
-      if (!cast || !cast.pictures) return '';
-      return cast.pictures.large || cast.pictures['320wx320h'] || cast.pictures.medium || cast.pictures.extra_large || cast.pictures.thumbnail || '';
+      if (!cast) return '';
+      if (coverArtCache[cast.slug]) return coverArtCache[cast.slug];
+      if (!cast.pictures) return '';
+      const pic = cast.pictures.large || cast.pictures['320wx320h'] || cast.pictures.medium || cast.pictures.extra_large || cast.pictures.thumbnail || '';
+      if (pic) coverArtCache[cast.slug] = pic;
+      return pic;
+    }
+
+    // Hydrates genuine Mixcloud cover art via official Mixcloud oEmbed API if main feed is blocked
+    function hydrateCoverArtViaOEmbed(slugs) {
+      slugs.forEach(slug => {
+        if (!slug || coverArtCache[slug]) return;
+        const mixUrl = `https://www.mixcloud.com/djdyme/${slug}/`;
+        fetch(`https://app.mixcloud.com/oembed/?url=${encodeURIComponent(mixUrl)}&format=json`)
+          .then(res => res.json())
+          .then(data => {
+            const art = data && (data.image || data.thumbnail_url);
+            if (!art) return;
+            coverArtCache[slug] = art;
+
+            if (featuredPufItem && featuredPufItem.slug === slug) {
+              featuredPufItem.artwork = art;
+              const artEl = document.getElementById('puf-featured-art');
+              const numEl = document.getElementById('puf-featured-num');
+              if (artEl) {
+                artEl.src = art;
+                artEl.classList.remove('hidden');
+                if (numEl) numEl.classList.add('hidden');
+              }
+            }
+
+            if (featuredRadioItem && featuredRadioItem.slug === slug) {
+              featuredRadioItem.artwork = art;
+              const rArtEl = document.getElementById('radio-featured-art');
+              const rNumEl = document.getElementById('radio-featured-num');
+              if (rArtEl) {
+                rArtEl.src = art;
+                rArtEl.classList.remove('hidden');
+                if (rNumEl) rNumEl.classList.add('hidden');
+              }
+            }
+
+            document.querySelectorAll(`.mix-card-action[data-slug="${slug}"]`).forEach(card => {
+              const img = card.querySelector('.mix-cover-img');
+              const badge = card.querySelector('.mix-cover-badge');
+              if (img) {
+                img.src = art;
+                img.classList.remove('hidden');
+                if (badge) badge.classList.add('hidden');
+              }
+            });
+          })
+          .catch(() => {});
+      });
     }
 
     function populateMixcloudCatalog(cloudcasts) {
@@ -1538,14 +1598,10 @@
           <div data-slug="${item.cast.slug}" onclick="playMixcloud('${item.cast.slug}', '${item.meta.mainTitle.replace(/'/g, "\\'")}', '${item.meta.subTitle.replace(/'/g, "\\'")}', '${artworkUrl}')" class="mix-card-action p-2.5 rounded-xl depth-card flex items-center justify-between gap-3 group hover:border-[#FFB300]/60 transition cursor-pointer min-w-0 w-full ${extraClasses}">
             <div class="flex items-center gap-3 min-w-0 flex-1">
               <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-black/80 shrink-0 border border-white/15 group-hover:scale-105 transition duration-300 flex items-center justify-center">
-                ${artworkUrl ? `
-                  <img src="${artworkUrl}" alt="${item.meta.subTitle.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">
-                  <div style="display:none" class="w-full h-full items-center justify-center font-display font-black text-xs text-[#FFB300]">${epBadge}</div>
-                ` : `
-                  <div class="w-full h-full flex items-center justify-center font-display font-black text-xs text-[#FFB300]">
-                    ${epBadge}
-                  </div>
-                `}
+                <img src="${artworkUrl}" alt="${item.meta.subTitle.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="mix-cover-img w-full h-full object-cover ${artworkUrl ? '' : 'hidden'}">
+                <div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-xs text-[#FFB300] ${artworkUrl ? 'hidden' : ''}">
+                  ${epBadge}
+                </div>
                 <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                   <i data-lucide="play" class="grid-hover-icon w-4 h-4 fill-[#FFB300] text-[#FFB300]"></i>
                 </div>
@@ -1709,6 +1765,13 @@
         handleVaultSearch();
       }
 
+      // Hydrate genuine Mixcloud cover art via oEmbed for visible cards if not cached yet
+      const visibleSlugs = [
+        ...pufShows.slice(0, 16).map(s => s.cast.slug),
+        ...radioShows.slice(0, 16).map(s => s.cast.slug)
+      ];
+      hydrateCoverArtViaOEmbed(visibleSlugs);
+
       lucide.createIcons();
       syncSectionPlayButtons();
     }
@@ -1721,7 +1784,6 @@
     };
 
     function syncMixcloudLiveData() {
-      // Render instant fallback first so page never waits on network
       populateMixcloudCatalog(fallbackCatalog);
 
       const apiUrl = `https://api.mixcloud.com/djdyme/cloudcasts/?limit=100&_=${Date.now()}`;
@@ -1731,7 +1793,7 @@
       script.src = `${apiUrl}&callback=handleMixcloudLiveFeed`;
       document.body.appendChild(script);
 
-      // 2. Fallback proxy loader if Safari/Brave tracking shield blocks third-party JSONP scripts
+      // 2. Secondary CORS proxy loader if browser tracking shield blocks JSONP
       setTimeout(() => {
         if (!liveFeedLoaded) {
           fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(apiUrl)}`)
@@ -1747,7 +1809,7 @@
             })
             .catch(() => {});
         }
-      }, 2200);
+      }, 1500);
     }
 
     let statsState = {
