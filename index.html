@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DJ DYME | The Turn Up King</title>
-  <link rel="icon" type="image/png" href="/images/dymetime-logo.png">
+  <link rel="canonical" href="https://www.djdyme.com/">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <meta name="description" content="DJ DYME | The Turn Up King. You know what time it is — it's Dymetime.">
 
   <meta property="og:type" content="website">
@@ -19,12 +21,33 @@
   <meta name="twitter:description" content="DJ DYME | The Turn Up King. You know what time it is — it's Dymetime.">
   <meta name="twitter:image" content="https://www.djdyme.com/images/dymebanner26.jpg">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "DJ DYME",
+    "alternateName": "The Turn Up King",
+    "url": "https://www.djdyme.com/",
+    "image": "https://www.djdyme.com/images/dymebanner26.jpg",
+    "jobTitle": "Touring DJ & Radio Host",
+    "description": "Seasoned touring DJ, SPiNZ FM host, and creator of Pull Up Fridays and Dymetime Radio.",
+    "sameAs": [
+      "https://www.mixcloud.com/djdyme",
+      "https://www.instagram.com/djdyme",
+      "https://www.facebook.com/djdyme",
+      "https://www.tiktok.com/@djdyme",
+      "https://www.youtube.com/@dymetime",
+      "https://open.spotify.com/playlist/60SPCZFgu3PbSTHfJPknD1"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.mixcloud.com">
   <link rel="preconnect" href="https://player-widget.mixcloud.com">
   <link rel="preconnect" href="https://thumbnailer.mixcloud.com">
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -48,7 +71,7 @@
             display: ['Montserrat', 'sans-serif'],
             sans: ['Space Grotesk', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-            hanson: ['Hanson', 'Syne', '"Cabinet Grotesk"', 'Montserrat', 'sans-serif'],
+            hanson: ['Syne', 'Montserrat', 'sans-serif'],
           }
         }
       }
@@ -56,14 +79,6 @@
   </script>
 
   <style>
-    @font-face {
-      font-family: 'Hanson';
-      src: local('Hanson Bold'), local('Hanson'), local('Hanson-Bold'),
-           url('https://fonts.cdnfonts.com/s/72224/Hanson-Bold.woff') format('woff');
-      font-weight: 700 900;
-      font-style: normal;
-      font-display: swap;
-    }
 
     * {
       scrollbar-width: thin;
@@ -161,6 +176,10 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#FFB300] selection:text-black pb-32 max-w-full">
 
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#FFB300] focus:text-black focus:font-display focus:font-bold focus:text-xs">
+    Skip to main content
+  </a>
+
   <div class="ambient-backdrop"></div>
 
   <!-- Background audio bridge for mobile lock screen metadata -->
@@ -170,76 +189,80 @@
 
   <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-[#050811]/95 backdrop-blur-xl border-b border-white/[0.08]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-1.5 group">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-1.5 group py-1">
         <span class="font-display font-black text-lg tracking-wider text-white group-hover:text-[#FFD54F] transition">DJDYME</span>
         <span class="w-1.5 h-1.5 rounded-full bg-[#FFB300] shadow-[0_0_8px_#FFB300]"></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-3.5 text-[11px] font-mono tracking-widest text-slate-300">
-        <a href="#pull-up-fridays" class="hover:text-[#FFD54F] transition">PULL UP FRIDAYS</a>
-        <span class="text-slate-600">|</span>
-        <a href="#dymetime-radio" class="hover:text-[#FFD54F] transition">DYMETIME RADIO</a>
-        <span class="text-slate-600">|</span>
-        <a href="#video-mixes" class="hover:text-[#FFD54F] transition">VIDEO MIXES</a>
-        <span class="text-slate-600">|</span>
-        <a href="#mix-vault" class="hover:text-[#FFD54F] transition">THE VAULT</a>
-        <span class="text-slate-600">|</span>
-        <a href="#about-me" class="hover:text-[#FFD54F] transition">ABOUT</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-3.5 text-[11px] font-mono tracking-widest text-slate-300">
+        <a href="#pull-up-fridays" class="hover:text-[#FFD54F] transition py-1">PULL UP FRIDAYS</a>
+        <span class="text-slate-600" aria-hidden="true">|</span>
+        <a href="#dymetime-radio" class="hover:text-[#FFD54F] transition py-1">DYMETIME RADIO</a>
+        <span class="text-slate-600" aria-hidden="true">|</span>
+        <a href="#video-mixes" class="hover:text-[#FFD54F] transition py-1">VIDEO MIXES</a>
+        <span class="text-slate-600" aria-hidden="true">|</span>
+        <a href="#mix-vault" class="hover:text-[#FFD54F] transition py-1">THE VAULT</a>
+        <span class="text-slate-600" aria-hidden="true">|</span>
+        <a href="#about-me" class="hover:text-[#FFD54F] transition py-1">ABOUT</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <button type="button" onclick="openBookingModal('Booking Inquiry')" class="px-3 py-1.5 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition">
+        <button type="button" onclick="openBookingModal('Booking Inquiry')" class="min-h-[40px] sm:min-h-[36px] px-3.5 py-2 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition">
           Bookings
         </button>
-        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-1.5 text-slate-300 hover:text-white" aria-label="Toggle menu">
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-slate-200 hover:text-white hover:bg-white/5 transition" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
           <i data-lucide="menu" id="menu-icon" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.08] bg-[#050811]/98 px-5 py-3 space-y-2 text-xs font-mono tracking-wider text-slate-200">
-      <a href="#pull-up-fridays" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">PULL UP FRIDAYS</a>
-      <a href="#dymetime-radio" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">DYMETIME RADIO</a>
-      <a href="#video-mixes" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">VIDEO MIXES</a>
-      <a href="#mix-vault" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">THE VAULT</a>
-      <a href="#about-me" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#FFD54F]">ABOUT</a>
-      <a href="#stage-dispatch" onclick="toggleMobileMenu()" class="block py-1 text-[#FFD54F]">TOUR & VIP ACCESS</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.08] bg-[#050811]/98 px-5 py-3 space-y-1 text-xs font-mono tracking-wider text-slate-200">
+      <a href="#pull-up-fridays" onclick="toggleMobileMenu()" class="block py-2.5 hover:text-[#FFD54F]">PULL UP FRIDAYS</a>
+      <a href="#dymetime-radio" onclick="toggleMobileMenu()" class="block py-2.5 hover:text-[#FFD54F]">DYMETIME RADIO</a>
+      <a href="#video-mixes" onclick="toggleMobileMenu()" class="block py-2.5 hover:text-[#FFD54F]">VIDEO MIXES</a>
+      <a href="#mix-vault" onclick="toggleMobileMenu()" class="block py-2.5 hover:text-[#FFD54F]">THE VAULT</a>
+      <a href="#about-me" onclick="toggleMobileMenu()" class="block py-2.5 hover:text-[#FFD54F]">ABOUT</a>
+      <a href="#stage-dispatch" onclick="toggleMobileMenu()" class="block py-2.5 text-[#FFD54F]">TOUR & VIP ACCESS</a>
     </div>
   </header>
 
   <!-- BANNER & COMPACT ACTION RACK -->
   <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-1 w-full">
+    <h1 class="sr-only">DJ DYME — The Turn Up King | Official Website</h1>
     <div class="w-full aspect-[4/1] rounded-xl overflow-hidden border border-white/10 shadow-xl bg-[#0b101d] relative group">
       <img src="images/dymebanner26.jpg"
-           alt="DJ DYME"
+           alt="DJ DYME — Official Website"
            class="w-full h-full object-cover group-hover:scale-[1.01] transition duration-500"
            onerror="if(!this.t1){this.t1=true;this.src='dymebanner26.jpg';}else if(!this.t2){this.t2=true;this.src='images/djdymebanner26.png';}else if(!this.t3){this.t3=true;this.src='djdymebanner26.png';}else{this.onerror=null;this.classList.add('hidden');}">
     </div>
 
     <!-- COMMAND BAR -->
-    <div class="mt-3 flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08] w-full">
-      <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
-        <button type="button" id="hero-latest-btn" onclick="playLatestDrop()" class="h-9 px-2.5 sm:px-3.5 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[10px] sm:text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.25)] min-w-0">
+    <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08] w-full">
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <button type="button" id="hero-latest-btn" onclick="playLatestDrop()" class="min-h-[42px] sm:min-h-[36px] flex-1 sm:flex-initial px-3.5 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.25)] whitespace-nowrap">
           <i data-lucide="play" class="w-3.5 h-3.5 fill-current shrink-0"></i>
-          <span class="truncate">Stream Latest Drop</span>
+          <span>Stream Latest Drop</span>
         </button>
 
-        <a href="#mix-vault" class="h-9 px-2.5 sm:px-3.5 rounded-md bg-white/[0.04] hover:bg-white/10 border border-white/10 text-slate-200 hover:text-white font-mono text-[10px] sm:text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 min-w-0">
-          <i data-lucide="folder-lock" class="w-3.5 h-3.5 text-red-500 shrink-0"></i>
-          <span class="truncate">The Vault</span>
+        <a href="#mix-vault" class="min-h-[42px] sm:min-h-[36px] shrink-0 px-3.5 rounded-md bg-white/[0.05] hover:bg-white/10 border border-white/15 text-slate-100 hover:text-white font-mono text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="folder-lock" class="w-3.5 h-3.5 text-[#FFB300] shrink-0"></i>
+          <span>The Vault</span>
         </a>
       </div>
 
-      <div class="hidden sm:flex items-center gap-3 text-[10px] font-mono text-slate-400 shrink-0">
-        <button type="button" onclick="openVipModal()" class="hover:text-[#FFB300] transition">VIP Access</button>
+      <div class="flex items-center justify-end shrink-0">
+        <button type="button" onclick="openVipModal()" class="w-full sm:w-auto min-h-[38px] sm:min-h-[36px] px-3.5 rounded-md bg-white/[0.04] hover:bg-[#FFB300]/15 border border-[#FFB300]/30 text-[#FFD54F] hover:text-white font-mono text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>VIP Access</span>
+        </button>
       </div>
     </div>
   </section>
 
   <!-- MAIN CONTENT -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-2 space-y-12 w-full">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 py-2 space-y-12 w-full">
 
     <!-- 01 // PULL UP FRIDAYS -->
     <section id="pull-up-fridays" class="space-y-3 w-full">
@@ -254,8 +277,8 @@
           <h2 class="text-lg sm:text-xl font-display font-black text-white tracking-wide">PULL UP FRIDAYS</h2>
         </div>
 
-        <div class="flex items-center gap-2 text-[10px] font-mono text-slate-400 self-start sm:self-auto">
-          <span class="uppercase tracking-widest text-slate-500">Next Drop:</span>
+        <div class="flex items-center gap-2 text-[10px] font-mono text-slate-300 self-start sm:self-auto">
+          <span class="uppercase tracking-widest text-slate-400">Next Drop:</span>
           <div id="drop-timer" class="font-bold text-[#FFB300] flex items-center gap-1">
             <span id="timer-days">00</span>d : <span id="timer-hours">00</span>h : <span id="timer-mins">00</span>m : <span id="timer-secs">00</span>s
           </div>
@@ -264,28 +287,28 @@
 
       <!-- Featured Mix Anchor -->
       <div id="puf-featured-card" class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#0e1628] to-[#090f1d] border-2 border-[#FFB300]/50 shadow-[0_4px_24px_rgba(255,179,0,0.15)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
-        <div class="flex items-center gap-3.5 min-w-0">
-          <div id="puf-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFB300]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFB300] transition relative group" onclick="playFeaturedPuf()">
+        <div class="flex items-center gap-4 min-w-0">
+          <div id="puf-featured-num-box" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg bg-black border border-[#FFB300]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFB300] transition relative group" onclick="playFeaturedPuf()">
             <img id="puf-featured-art" alt="Latest Pull Up Fridays Cover" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden" />
             <span id="puf-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFB300]">60</span>
           </div>
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded bg-[#FFB300] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider">FEATURED AIRING</span>
-              <span id="puf-featured-tag" class="text-[9px] font-mono text-slate-400">PULL UP FRIDAYS EP. 60</span>
+              <span id="puf-featured-tag" class="text-[9px] font-mono text-slate-300">PULL UP FRIDAYS EP. 60</span>
             </div>
             <h3 id="puf-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Jersey Club . Trap . RnB</h3>
-            <p id="puf-featured-desc" class="text-xs text-slate-300 truncate">Pull Up Fridays 60 | Jersey Club . Trap . RnB</p>
+            <p id="puf-featured-desc" class="text-xs text-slate-300 truncate">Spinz FM Broadcast • Master Cut</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-          <button type="button" id="puf-featured-btn" data-slug="spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb" onclick="playFeaturedPuf()" class="h-9 flex-1 sm:flex-initial px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
+          <button type="button" id="puf-featured-btn" data-slug="spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb" onclick="playFeaturedPuf()" class="min-h-[42px] sm:h-9 flex-1 sm:flex-initial px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
             <span class="btn-play-icon inline-flex items-center justify-center"></span>
             <span class="btn-play-text">Play Mix</span>
           </button>
-          <button type="button" id="puf-featured-dl-btn" onclick="triggerDownloadGate(document.getElementById('puf-featured-title').innerText)" class="h-9 px-3 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-[#FFB300] transition flex items-center justify-center shrink-0" title="Download Master File" aria-label="Download Master File">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <button type="button" id="puf-featured-dl-btn" onclick="triggerDownloadGate(document.getElementById('puf-featured-title').innerText)" class="min-w-[42px] min-h-[42px] sm:min-w-[36px] sm:min-h-[36px] px-3 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-[#FFB300] transition flex items-center justify-center shrink-0" title="VIP Free Master Download" aria-label="VIP Free Master Download">
+            <i data-lucide="download" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
@@ -302,8 +325,8 @@
       </div>
 
       <div id="puf-toggle-container" class="pt-1 w-full">
-        <button type="button" onclick="toggleArchiveDrawer('puf-archive-drawer', 'puf-toggle-text', 'puf-icon')" class="w-full flex items-center justify-between py-2 border-y border-white/10 hover:border-[#FFB300]/40 text-slate-400 hover:text-white transition group">
-          <span id="puf-vault-label" class="text-[9px] font-mono tracking-widest uppercase text-slate-500">Pull Up Fridays Archive</span>
+        <button type="button" onclick="toggleArchiveDrawer('puf-archive-drawer', 'puf-toggle-text', 'puf-icon')" class="w-full min-h-[44px] flex items-center justify-between py-2.5 border-y border-white/10 hover:border-[#FFB300]/40 text-slate-300 hover:text-white transition group">
+          <span id="puf-vault-label" class="text-[9px] font-mono tracking-widest uppercase text-slate-400">Pull Up Fridays Archive</span>
           <span id="puf-toggle-text" class="text-[11px] font-mono font-bold text-[#FFB300] tracking-wider uppercase group-hover:underline">Show More Episodes</span>
           <i data-lucide="arrow-down" id="puf-icon" class="w-3.5 h-3.5 text-[#FFB300] transition-transform duration-300"></i>
         </button>
@@ -317,27 +340,27 @@
           <h2 class="text-lg sm:text-xl font-display font-black text-white tracking-wide">DYMETIME RADIO</h2>
           <span class="text-[9px] font-mono text-[#FFB300] uppercase tracking-widest font-bold">SYNDICATED</span>
         </div>
-        <span id="radio-total-label" class="hidden sm:inline-block text-[9px] font-mono text-slate-500 uppercase tracking-widest">OFFICIAL SESSIONS</span>
+        <span id="radio-total-label" class="hidden sm:inline-block text-[9px] font-mono text-slate-400 uppercase tracking-widest">OFFICIAL SESSIONS</span>
       </div>
 
       <!-- Featured Radio Anchor -->
       <div id="radio-featured-card" class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#0e1628] to-[#090f1d] border-2 border-[#FFD54F]/50 shadow-[0_4px_24px_rgba(255,213,79,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
-        <div class="flex items-center gap-3.5 min-w-0">
-          <div id="radio-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFD54F]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFD54F] transition relative group" onclick="playFeaturedRadio()">
+        <div class="flex items-center gap-4 min-w-0">
+          <div id="radio-featured-num-box" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg bg-black border border-[#FFD54F]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFD54F] transition relative group" onclick="playFeaturedRadio()">
             <img id="radio-featured-art" alt="Latest Dymetime Radio Cover" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden" />
             <span id="radio-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFD54F]">029</span>
           </div>
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded bg-[#FFD54F] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider">LATEST SESSION</span>
-              <span id="radio-featured-tag" class="text-[9px] font-mono text-slate-400">DYMETIME RADIO 029</span>
+              <span id="radio-featured-tag" class="text-[9px] font-mono text-slate-300">DYMETIME RADIO 029</span>
             </div>
             <h3 id="radio-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Throwback Atlanta Hits</h3>
-            <p id="radio-featured-desc" class="text-xs text-slate-300 truncate">Dymetime Radio 29 | Throwback Atlanta Hits</p>
+            <p id="radio-featured-desc" class="text-xs text-slate-300 truncate">Syndicated Official Session</p>
           </div>
         </div>
         <div class="w-full sm:w-auto self-end sm:self-center">
-          <button type="button" id="radio-featured-btn" data-slug="dymetime-radio-29-throwback-atlanta-hits" onclick="playFeaturedRadio()" class="h-9 w-full sm:w-auto px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
+          <button type="button" id="radio-featured-btn" data-slug="dymetime-radio-29-throwback-atlanta-hits" onclick="playFeaturedRadio()" class="min-h-[42px] sm:h-9 w-full sm:w-auto px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(255,179,0,0.3)]">
             <span class="btn-play-icon inline-flex items-center justify-center"></span>
             <span class="btn-play-text">Play Session</span>
           </button>
@@ -356,8 +379,8 @@
       </div>
 
       <div id="radio-toggle-container" class="pt-1 w-full">
-        <button type="button" onclick="toggleArchiveDrawer('dymetime-archive-drawer', 'archive-toggle-text', 'archive-icon')" class="w-full flex items-center justify-between py-2 border-y border-white/10 hover:border-[#FFB300]/40 text-slate-400 hover:text-white transition group">
-          <span id="radio-vault-label" class="text-[9px] font-mono tracking-widest uppercase text-slate-500">Dymetime Radio Vault</span>
+        <button type="button" onclick="toggleArchiveDrawer('dymetime-archive-drawer', 'archive-toggle-text', 'archive-icon')" class="w-full min-h-[44px] flex items-center justify-between py-2.5 border-y border-white/10 hover:border-[#FFB300]/40 text-slate-300 hover:text-white transition group">
+          <span id="radio-vault-label" class="text-[9px] font-mono tracking-widest uppercase text-slate-400">Dymetime Radio Vault</span>
           <span id="archive-toggle-text" class="text-[11px] font-mono font-bold text-[#FFB300] tracking-wider uppercase group-hover:underline">Show More Sessions</span>
           <i data-lucide="arrow-down" id="archive-icon" class="w-3.5 h-3.5 text-[#FFB300] transition-transform duration-300"></i>
         </button>
@@ -368,26 +391,26 @@
     <section id="stats-container" class="border-y border-white/[0.08] py-6 w-full">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-4 text-center sm:divide-x divide-white/[0.08]">
         <div>
-          <div id="stat-listens" class="text-2xl sm:text-3xl font-hanson text-slate-100 tracking-wide">300,000</div>
-          <div class="text-[9px] font-mono text-slate-400 uppercase tracking-widest mt-0.5 flex items-center justify-center gap-1">
+          <div id="stat-listens" class="text-2xl sm:text-3xl font-hanson font-extrabold text-slate-100 tracking-wide">300,000</div>
+          <div class="text-[10px] font-mono text-slate-300 uppercase tracking-widest mt-0.5 flex items-center justify-center gap-1">
             <i data-lucide="headphones" class="w-3 h-3 text-[#FFB300]"></i> Global Plays
           </div>
         </div>
         <div>
-          <div id="stat-favorites" class="text-2xl sm:text-3xl font-hanson text-slate-100 tracking-wide">100,000</div>
-          <div class="text-[9px] font-mono text-slate-400 uppercase tracking-widest mt-0.5 flex items-center justify-center gap-1">
-            <i data-lucide="heart" class="w-3 h-3 text-red-500"></i> Favorites
+          <div id="stat-favorites" class="text-2xl sm:text-3xl font-hanson font-extrabold text-slate-100 tracking-wide">100,000</div>
+          <div class="text-[10px] font-mono text-slate-300 uppercase tracking-widest mt-0.5 flex items-center justify-center gap-1">
+            <i data-lucide="heart" class="w-3 h-3 text-red-400"></i> Favorites
           </div>
         </div>
         <div>
-          <div id="stat-reposts" class="text-2xl sm:text-3xl font-hanson text-slate-100 tracking-wide">10,000</div>
-          <div class="text-[9px] font-mono text-slate-400 uppercase tracking-widest mt-0.5 flex items-center justify-center gap-1">
+          <div id="stat-reposts" class="text-2xl sm:text-3xl font-hanson font-extrabold text-slate-100 tracking-wide">10,000</div>
+          <div class="text-[10px] font-mono text-slate-300 uppercase tracking-widest mt-0.5 flex items-center justify-center gap-1">
             <i data-lucide="repeat" class="w-3 h-3 text-green-400"></i> Reposts
           </div>
         </div>
         <div>
-          <div id="stat-episodes" class="text-2xl sm:text-3xl font-hanson text-slate-100 tracking-wide">100+</div>
-          <div class="text-[9px] font-mono text-slate-400 uppercase tracking-widest mt-0.5 flex items-center justify-center gap-1">
+          <div id="stat-episodes" class="text-2xl sm:text-3xl font-hanson font-extrabold text-slate-100 tracking-wide">100+</div>
+          <div class="text-[10px] font-mono text-slate-300 uppercase tracking-widest mt-0.5 flex items-center justify-center gap-1">
             <i data-lucide="radio" class="w-3 h-3 text-[#FFD54F]"></i> Master Shows
           </div>
         </div>
@@ -401,30 +424,30 @@
           <h2 class="text-lg sm:text-xl font-display font-black text-white tracking-wide">VIDEO MIXES</h2>
           <span class="text-[9px] font-mono text-red-400 tracking-widest uppercase font-bold">YOUTUBE</span>
         </div>
-        <a href="https://www.youtube.com/@dymetime" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white font-mono text-[11px] flex items-center gap-1 transition">
+        <a href="https://www.youtube.com/@dymetime" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white font-mono text-[11px] flex items-center gap-1 py-1 transition">
           CHANNEL <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         </a>
       </div>
 
       <div class="block sm:hidden w-full">
         <div class="border border-white/10 rounded-xl overflow-hidden depth-card w-full">
-          <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden" onclick="playActiveMobileVideo()">
+          <button type="button" class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden block text-left" onclick="playActiveMobileVideo()" aria-label="Play featured video mix">
             <img id="mobile-video-thumb" src="https://img.youtube.com/vi/lFpetLPcdqI/hqdefault.jpg" alt="Uganda Video Mix 2024" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
               <div class="w-11 h-11 rounded-full bg-[#FFB300] text-black flex items-center justify-center shadow-lg"><i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i></div>
             </div>
             <span id="mobile-video-duration" class="absolute bottom-2 right-2 bg-black text-white font-mono text-[9px] px-1.5 py-0.5 rounded">26:24</span>
-          </div>
-          <div class="p-3 flex items-center justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <h4 id="mobile-video-title" class="font-display font-bold text-xs text-white truncate">Uganda Video Mix 2024</h4>
-              <p id="mobile-video-desc" class="text-[10px] font-mono text-slate-400 truncate mt-0.5">Sheebah, Vinka, Jose Chameleone</p>
-            </div>
+          </button>
+          <div class="p-3 flex items-center justify-between gap-2">
+            <button type="button" onclick="playActiveMobileVideo()" class="min-w-0 flex-1 text-left">
+              <h3 id="mobile-video-title" class="font-display font-bold text-xs text-white truncate">Uganda Video Mix 2024</h3>
+              <p id="mobile-video-desc" class="text-[10px] font-mono text-slate-300 truncate mt-0.5">Sheebah, Vinka, Jose Chameleone</p>
+            </button>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="prevMobileVideo()" class="p-1.5 rounded bg-white/5 border border-white/10 text-white" aria-label="Previous video mix">
+              <button type="button" onclick="prevMobileVideo()" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded bg-white/5 hover:bg-white/10 border border-white/10 text-white transition" aria-label="Previous video mix">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
               </button>
-              <button type="button" onclick="nextMobileVideo()" class="p-1.5 rounded bg-white/5 border border-white/10 text-white" aria-label="Next video mix">
+              <button type="button" onclick="nextMobileVideo()" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded bg-white/5 hover:bg-white/10 border border-white/10 text-white transition" aria-label="Next video mix">
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
             </div>
@@ -443,31 +466,32 @@
           <span id="vault-count-badge" class="text-[10px] font-mono text-[#FFB300] bg-[#FFB300]/15 border border-[#FFB300]/30 px-2 py-0.5 rounded-full">LOADING SHOWS...</span>
         </div>
 
-        <div class="inline-flex p-1 rounded-xl bg-[#090f1d] border border-white/10 shadow-inner">
-          <button type="button" id="btn-filter-all" onclick="filterVault('all')" class="deck-switch-btn active px-3 py-1 rounded-lg text-[10px] font-mono font-bold tracking-wider flex items-center gap-1.5">
+        <div class="inline-flex flex-wrap p-1 rounded-xl bg-[#090f1d] border border-white/10 shadow-inner gap-1" role="group" aria-label="Filter mix vault by show">
+          <button type="button" id="btn-filter-all" aria-pressed="true" onclick="filterVault('all')" class="deck-switch-btn active min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold tracking-wider flex items-center gap-1.5">
             <span class="deck-led w-1.5 h-1.5 rounded-full bg-[#1B5E20]"></span> ALL
           </button>
-          <button type="button" id="btn-filter-puf" onclick="filterVault('puf')" class="deck-switch-btn px-3 py-1 rounded-lg text-[10px] font-mono font-bold tracking-wider text-slate-300 hover:text-white flex items-center gap-1.5">
+          <button type="button" id="btn-filter-puf" aria-pressed="false" onclick="filterVault('puf')" class="deck-switch-btn min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold tracking-wider text-slate-300 hover:text-white flex items-center gap-1.5">
             <span class="deck-led w-1.5 h-1.5 rounded-full bg-slate-600"></span> PULL UP FRIDAYS
           </button>
-          <button type="button" id="btn-filter-radio" onclick="filterVault('radio')" class="deck-switch-btn px-3 py-1 rounded-lg text-[10px] font-mono font-bold tracking-wider text-slate-300 hover:text-white flex items-center gap-1.5">
+          <button type="button" id="btn-filter-radio" aria-pressed="false" onclick="filterVault('radio')" class="deck-switch-btn min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold tracking-wider text-slate-300 hover:text-white flex items-center gap-1.5">
             <span class="deck-led w-1.5 h-1.5 rounded-full bg-slate-600"></span> DYMETIME RADIO
           </button>
         </div>
       </div>
 
       <div class="relative w-full">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+        <label for="vault-search-input" class="sr-only">Search The Vault</label>
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-300">
           <i data-lucide="search" class="w-4 h-4"></i>
         </div>
         <input
           type="text"
           id="vault-search-input"
           oninput="handleVaultSearch()"
-          placeholder="Instant search by vibe, genre, episode, or guest DJ (e.g. Afrobeats, Travis, Throwback)..."
-          class="w-full bg-[#090f1d] border border-white/10 rounded-xl pl-9 pr-24 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#FFB300] transition"
+          placeholder="Search vibe, genre, episode, or guest DJ..."
+          class="w-full bg-[#090f1d] border border-white/15 rounded-xl pl-9 pr-20 sm:pr-24 py-3 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300] transition"
         />
-        <div id="vault-search-count" class="absolute inset-y-0 right-0 pr-3 flex items-center text-[10px] font-mono text-slate-400 pointer-events-none">
+        <div id="vault-search-count" class="hidden sm:flex absolute inset-y-0 right-0 pr-3 items-center text-[10px] font-mono text-slate-300 pointer-events-none">
           Live Search
         </div>
       </div>
@@ -479,28 +503,30 @@
     <section id="about-me" class="border-y border-white/[0.08] py-10 my-4 w-full">
       <div class="flex flex-col md:flex-row items-center gap-6">
         <div class="w-36 h-36 sm:w-44 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-white/10 bg-black">
-          <img src="images/dj%20dyme%201.JPG"
+          <img src="images/dj-dyme-bio.webp"
                alt="DJ DYME"
+               width="360"
+               height="360"
                loading="lazy"
                decoding="async"
                class="w-full h-full object-cover grayscale contrast-125"
-               onerror="if(!this.t1){this.t1=true;this.src='dj%20dyme%201.JPG';}else if(!this.t2){this.t2=true;this.src='images/dj-dyme-1.jpg';}else if(!this.t3){this.t3=true;this.src='dj-dyme-1.jpg';}else{this.onerror=null;this.classList.add('hidden');}">
+               onerror="if(!this.t1){this.t1=true;this.src='images/dj%20dyme%201.JPG';}else if(!this.t2){this.t2=true;this.src='dj%20dyme%201.JPG';}else{this.onerror=null;this.classList.add('hidden');}">
         </div>
 
         <div class="space-y-2 flex-1 text-center md:text-left">
           <span class="text-[9px] font-mono text-[#FFB300] uppercase tracking-widest font-bold">
             OFFICIAL BIOGRAPHY
           </span>
-          <h3 class="font-display font-black text-xl text-white tracking-wide">
+          <h2 class="font-display font-black text-xl text-white tracking-wide">
             MEET DJ DYME
-          </h3>
+          </h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
             DJ Dyme is a seasoned touring DJ, radio host, and former member of the Take Over DJs coalition. From dominating Atlanta's nightlife with five weekly residencies to rocking festival stages and national tours alongside headlining artists, Dyme brings undeniable energy to every stage he touches. Former manager of the Piga Picha Crew and a staple on the airwaves, he currently rocks SPiNZ FM and hosts his decade-long syndicated franchise, Pull Up Fridays.
           </p>
-          <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-[9px] font-mono text-slate-400">
-            <span class="px-2.5 py-1 rounded bg-white/5 border border-white/10">5+ Weekly Residencies</span>
-            <span class="px-2.5 py-1 rounded bg-white/5 border border-white/10">SPiNZ FM Host</span>
-            <span class="px-2.5 py-1 rounded bg-white/5 border border-white/10">10+ Year Franchise</span>
+          <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-[10px] font-mono text-slate-200">
+            <span class="px-2.5 py-1 rounded bg-white/[0.08] border border-white/15">5+ Weekly Residencies</span>
+            <span class="px-2.5 py-1 rounded bg-white/[0.08] border border-white/15">SPiNZ FM Host</span>
+            <span class="px-2.5 py-1 rounded bg-white/[0.08] border border-white/15">10+ Year Franchise</span>
           </div>
         </div>
       </div>
@@ -515,10 +541,10 @@
           <span class="text-[9px] font-mono text-[#FFB300] uppercase font-bold tracking-widest flex items-center gap-1.5">
             <i data-lucide="calendar" class="w-3 h-3"></i> TOUR & PERFORMANCE MANAGEMENT
           </span>
-          <h3 class="text-lg sm:text-xl font-display font-black text-white tracking-tight">SECURE DATES FOR BOOKINGS</h3>
+          <h2 class="text-lg sm:text-xl font-display font-black text-white tracking-tight">SECURE DATES FOR BOOKINGS</h2>
           <p class="text-xs text-slate-300 font-light">Available across the United States for club dates, festivals, tours, private events and syndication slots.</p>
         </div>
-        <button type="button" onclick="openBookingModal('Booking Inquiry')" class="h-8 sm:h-9 px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] sm:text-xs uppercase tracking-wider transition shrink-0 flex items-center justify-center gap-1.5 shadow-[0_0_14px_rgba(255,179,0,0.25)]">
+        <button type="button" onclick="openBookingModal('Booking Inquiry')" class="min-h-[42px] sm:h-9 px-4 rounded-md bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] sm:text-xs uppercase tracking-wider transition shrink-0 flex items-center justify-center gap-1.5 shadow-[0_0_14px_rgba(255,179,0,0.25)]">
           <span>Inquire For Dates</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </button>
@@ -526,34 +552,33 @@
 
       <!-- Join the VIP Email List -->
       <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white/[0.01]">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#FFB300]/10 border border-[#FFB300]/20 flex items-center justify-center shrink-0 text-[#FFB300]">
+        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-[#FFB300]/10 border border-[#FFB300]/20 flex items-center justify-center shrink-0 text-[#FFB300] mt-0.5 sm:mt-0">
             <i data-lucide="mail" class="w-3.5 h-3.5"></i>
           </div>
           <div class="min-w-0">
-            <h4 class="font-display font-bold text-xs sm:text-sm text-white truncate">Join the VIP Email List</h4>
-            <p class="text-[10px] sm:text-[11px] text-slate-400 truncate sm:whitespace-normal">Pull Up Fridays master downloads every Friday at 12:00 PM EST before syndication.</p>
+            <h3 class="font-display font-bold text-xs sm:text-sm text-white">Join the VIP Email List</h3>
+            <p class="text-[11px] text-slate-300 leading-relaxed">Pull Up Fridays master downloads every Friday at 12:00 PM EST before syndication.</p>
           </div>
         </div>
-        <button type="button" onclick="openVipModal()" class="h-7 sm:h-8 px-3.5 rounded bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[10px] sm:text-[11px] uppercase tracking-wider shrink-0 transition flex items-center justify-center gap-1 self-start sm:self-auto shadow-[0_0_10px_rgba(255,179,0,0.2)]">
+        <button type="button" onclick="openVipModal()" class="min-h-[40px] sm:h-9 px-4 rounded bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-[11px] uppercase tracking-wider shrink-0 transition flex items-center justify-center gap-1 self-start sm:self-auto shadow-[0_0_10px_rgba(255,179,0,0.2)]">
           <span>Subscribe</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </button>
       </div>
 
       <!-- Shoutout, Song Request, Cash App & Buy Me A Coffee -->
-      <div class="p-3 sm:px-5 flex flex-wrap items-center justify-between gap-2.5 text-[11px] font-mono text-slate-300 bg-white/[0.02]">
-        <button type="button" onclick="openBookingModal('Shoutout & Song Request')" class="hover:text-[#FFB300] transition flex items-center gap-1.5 text-left text-[11px]">
+      <div class="p-3 sm:px-5 flex flex-wrap items-center justify-between gap-2.5 text-[11px] font-mono text-slate-200 bg-white/[0.02]">
+        <button type="button" onclick="openBookingModal('Shoutout & Song Request')" class="min-h-[38px] py-1 hover:text-[#FFB300] transition flex items-center gap-1.5 text-left text-[11px]">
           <i data-lucide="music-2" class="w-3.5 h-3.5 text-[#FFB300]"></i>
           <span>Shoutout & Song Request</span>
         </button>
 
-        <div class="flex items-center gap-2.5 sm:gap-3 text-[11px]">
-          <a href="https://cash.app/$dymetime" target="_blank" rel="noopener noreferrer" class="hover:text-[#00D632] transition flex items-center gap-1 font-bold">
-            <span class="text-[#00D632]">$</span> Cash App <span class="text-slate-400 font-normal hidden sm:inline">($dymetime)</span>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
+          <a href="https://cash.app/$dymetime" target="_blank" rel="noopener noreferrer" class="py-1 hover:text-[#00D632] transition flex items-center gap-1 font-bold">
+            <span class="text-[#00D632]">$</span> Cash App <span class="text-slate-300 font-normal hidden sm:inline">($dymetime)</span>
           </a>
-          <span class="text-slate-700">|</span>
-          <a href="https://buymeacoffee.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFDD00] transition flex items-center gap-1 font-bold">
+          <a href="https://buymeacoffee.com/djdyme" target="_blank" rel="noopener noreferrer" class="py-1 hover:text-[#FFDD00] transition flex items-center gap-1 font-bold">
             <i data-lucide="coffee" class="w-3.5 h-3.5 text-[#FFDD00]"></i> Buy Me a Coffee
           </a>
         </div>
@@ -565,22 +590,17 @@
 
   <!-- FOOTER -->
   <footer class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-10 border-t border-white/[0.08] text-center w-full">
-    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-4 text-xs font-mono text-slate-400">
-      <a href="https://www.mixcloud.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Mixcloud</a>
-      <span class="text-slate-700">|</span>
-      <a href="https://www.instagram.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram</a>
-      <span class="text-slate-700">|</span>
-      <a href="https://www.facebook.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Facebook</a>
-      <span class="text-slate-700">|</span>
-      <a href="https://www.tiktok.com/@djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">TikTok</a>
-      <span class="text-slate-700">|</span>
-      <a href="https://www.youtube.com/@dymetime" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">YouTube</a>
-      <span class="text-slate-700">|</span>
-      <a href="https://open.spotify.com/playlist/60SPCZFgu3PbSTHfJPknD1?si=S6Kx-IiyRkawj60wCElJKA" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Spotify</a>
-    </div>
+    <nav aria-label="Social links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 mb-4 text-xs font-mono text-slate-300">
+      <a href="https://www.mixcloud.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFD54F] py-1 transition">Mixcloud</a>
+      <a href="https://www.instagram.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFD54F] py-1 transition">Instagram</a>
+      <a href="https://www.facebook.com/djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFD54F] py-1 transition">Facebook</a>
+      <a href="https://www.tiktok.com/@djdyme" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFD54F] py-1 transition">TikTok</a>
+      <a href="https://www.youtube.com/@dymetime" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFD54F] py-1 transition">YouTube</a>
+      <a href="https://open.spotify.com/playlist/60SPCZFgu3PbSTHfJPknD1?si=S6Kx-IiyRkawj60wCElJKA" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFD54F] py-1 transition">Spotify</a>
+    </nav>
 
-    <div class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">
-      2026 Dj Dyme All Rights Reserved. Content On This Page is for Promotional Use Only
+    <div class="text-[10px] font-mono text-slate-300 tracking-widest uppercase">
+      &copy; 2026 DJ DYME. All Rights Reserved. Content on this page is for promotional use only.
     </div>
   </footer>
 
@@ -593,10 +613,10 @@
   </iframe>
 
   <!-- PERSISTENT FOOTER PLAYER (Opaque z-50 deck sits cleanly over the pre-warmed Mixcloud engine) -->
-  <div class="fixed bottom-0 left-0 right-0 z-50 min-h-[64px] bg-[#050811] border-t border-white/[0.08] py-2 px-4 shadow-[0_-16px_36px_rgba(0,0,0,0.95)] flex items-center">
-    <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0 w-1/3">
-        <div class="w-9 h-9 rounded bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center shrink-0 relative">
+  <div class="fixed bottom-0 left-0 right-0 z-50 min-h-[68px] bg-[#050811] border-t border-white/[0.08] py-2 px-3 sm:px-4 shadow-[0_-16px_36px_rgba(0,0,0,0.95)] flex items-center">
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 sm:flex-initial sm:w-1/3">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-md bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center shrink-0 relative">
           <img id="player-cover" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden opacity-85" />
           <div id="playing-eq" class="eq-paused absolute inset-0 flex items-center justify-center bg-black/45">
             <div class="flex items-end gap-[2px] h-3.5">
@@ -607,34 +627,36 @@
           </div>
         </div>
         <div class="truncate min-w-0">
-          <h4 id="player-title" class="font-display font-bold text-xs text-white truncate">Pull Up Fridays - Ep. 60</h4>
+          <p id="player-title" class="font-display font-bold text-xs text-white truncate">Pull Up Fridays - Ep. 60</p>
           <p id="player-subtitle" class="font-mono text-[10px] text-[#FFB300] truncate">Jersey Club . Trap . RnB</p>
         </div>
       </div>
 
-      <div class="flex flex-col items-center gap-1 flex-1 sm:flex-initial sm:w-1/2 max-w-xs min-w-0">
-        <div class="flex items-center gap-3.5">
-          <button type="button" onclick="playPrevTrack()" title="Previous Show" aria-label="Previous Show" class="text-slate-400 hover:text-white transition">
-            <i data-lucide="skip-back" class="w-3.5 h-3.5"></i>
+      <div class="flex flex-col items-center gap-1 shrink-0 w-[160px] sm:w-1/2 max-w-xs min-w-0">
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button type="button" onclick="playPrevTrack()" title="Previous Show" aria-label="Previous Show" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/5 transition">
+            <i data-lucide="skip-back" class="w-4 h-4"></i>
           </button>
-          <button type="button" onclick="toggleDeckPlay()" title="Play / Pause" aria-label="Play or Pause" class="w-7 h-7 rounded-full bg-[#FFB300] hover:bg-[#FFD54F] flex items-center justify-center text-black transition shadow-[0_0_12px_rgba(255,179,0,0.4)]">
+          <button type="button" onclick="toggleDeckPlay()" title="Play / Pause" aria-label="Play or Pause" class="w-10 h-10 rounded-full bg-[#FFB300] hover:bg-[#FFD54F] flex items-center justify-center text-black transition shadow-[0_0_12px_rgba(255,179,0,0.4)]">
             <span id="play-icon-slot" class="inline-flex items-center justify-center"></span>
           </button>
-          <button type="button" onclick="playNextTrack()" title="Next Show" aria-label="Next Show" class="text-slate-400 hover:text-white transition">
-            <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+          <button type="button" onclick="playNextTrack()" title="Next Show" aria-label="Next Show" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/5 transition">
+            <i data-lucide="skip-forward" class="w-4 h-4"></i>
           </button>
         </div>
-        <div class="w-full flex items-center gap-2 text-[9px] font-mono text-slate-400">
-          <span id="current-time">00:00</span>
-          <div onclick="seekDeck(event)" class="relative w-full h-1 bg-white/10 rounded-full overflow-hidden cursor-pointer">
-            <div id="progress-bar" class="h-full bg-[#FFB300] w-0 pointer-events-none"></div>
+        <div class="w-full flex items-center gap-2 text-[9px] font-mono text-slate-300">
+          <span id="current-time" class="shrink-0 whitespace-nowrap">00:00</span>
+          <div onclick="seekDeck(event)" class="relative flex-1 min-w-[48px] py-2 -my-2 cursor-pointer flex items-center">
+            <div class="w-full h-1 bg-white/15 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-[#FFB300] w-0 pointer-events-none"></div>
+            </div>
           </div>
-          <span id="total-time">55:00</span>
+          <span id="total-time" class="shrink-0 whitespace-nowrap">--:--</span>
         </div>
       </div>
 
       <div class="hidden sm:flex items-center justify-end w-1/4">
-        <span id="player-status-pill" class="text-[9px] font-mono text-slate-400 border border-white/10 px-2 py-0.5 rounded uppercase flex items-center gap-1">
+        <span id="player-status-pill" class="text-[9px] font-mono text-slate-300 border border-white/15 px-2 py-0.5 rounded uppercase flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-[#FFB300]"></span> ON DEMAND
         </span>
       </div>
@@ -642,84 +664,86 @@
   </div>
 
   <!-- POPUP MODALS -->
-  <div id="booking-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeBookingModal()">
+  <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeBookingModal()">
     <div class="relative max-w-md w-full bg-[#0b101d] border border-white/10 rounded-xl p-6 shadow-2xl">
-      <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 p-1.5 bg-white/10 hover:bg-[#FFB300] hover:text-black text-white rounded-full transition" aria-label="Close modal">
+      <button type="button" onclick="closeBookingModal()" class="absolute top-3 right-3 min-w-[40px] min-h-[40px] flex items-center justify-center bg-white/10 hover:bg-[#FFB300] hover:text-black text-white rounded-full transition" aria-label="Close modal">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
-      <div class="space-y-1 mb-4">
+      <div class="space-y-1 mb-4 pr-10">
         <span id="booking-modal-badge" class="text-[9px] font-mono text-[#FFB300] uppercase font-bold tracking-widest">RESERVATIONS & GIGS</span>
         <h3 id="booking-modal-title" class="text-lg font-display font-black text-white">BOOK DJ DYME</h3>
-        <p id="booking-modal-desc" class="text-xs text-slate-400">Submit your event details. Management responds within 24 hours.</p>
+        <p id="booking-modal-desc" class="text-xs text-slate-300">Submit your event details. Management responds within 24 hours.</p>
       </div>
 
-      <div id="booking-modal-alert" class="hidden mb-3 p-2.5 rounded bg-[#FFB300]/20 border border-[#FFB300]/40 text-xs text-[#FFD54F] font-mono text-center"></div>
+      <div id="booking-modal-alert" role="status" aria-live="polite" class="hidden mb-3 p-2.5 rounded bg-[#FFB300]/20 border border-[#FFB300]/40 text-xs text-[#FFD54F] font-mono text-center"></div>
 
       <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-3">
+        <input type="text" id="booking-honey" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
         <div>
-          <label for="booking-name" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Your Full Name *</label>
-          <input required type="text" id="booking-name" placeholder="John Doe" class="w-full bg-[#050811] border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#FFB300]">
+          <label for="booking-name" class="block text-[10px] font-mono uppercase tracking-wider text-slate-300 mb-1">Your Full Name *</label>
+          <input required type="text" id="booking-name" name="name" autocomplete="name" placeholder="John Doe" class="w-full bg-[#050811] border border-white/15 rounded px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300]">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="booking-phone" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Phone Number *</label>
-            <input required type="tel" id="booking-phone" placeholder="(555) 000-0000" class="w-full bg-[#050811] border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#FFB300]">
+            <label for="booking-phone" class="block text-[10px] font-mono uppercase tracking-wider text-slate-300 mb-1">Phone Number *</label>
+            <input required type="tel" id="booking-phone" name="phone" autocomplete="tel" placeholder="(555) 000-0000" class="w-full bg-[#050811] border border-white/15 rounded px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300]">
           </div>
           <div>
-            <label for="booking-email" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Email Address *</label>
-            <input required type="email" id="booking-email" placeholder="you@domain.com" class="w-full bg-[#050811] border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#FFB300]">
+            <label for="booking-email" class="block text-[10px] font-mono uppercase tracking-wider text-slate-300 mb-1">Email Address *</label>
+            <input required type="email" id="booking-email" name="email" autocomplete="email" placeholder="you@domain.com" class="w-full bg-[#050811] border border-white/15 rounded px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300]">
           </div>
         </div>
         <div>
-          <label for="booking-event" id="booking-event-label" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Event Date & City *</label>
-          <input required type="text" id="booking-event" placeholder="e.g. Nov 20, 2026 - Philadelphia, PA" class="w-full bg-[#050811] border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#FFB300]">
+          <label for="booking-event" id="booking-event-label" class="block text-[10px] font-mono uppercase tracking-wider text-slate-300 mb-1">Event Date & City *</label>
+          <input required type="text" id="booking-event" name="event" placeholder="e.g. Nov 20, 2026 - Philadelphia, PA" class="w-full bg-[#050811] border border-white/15 rounded px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300]">
         </div>
         <div>
-          <label for="booking-details" id="booking-details-label" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Event Details / Message</label>
-          <textarea id="booking-details" rows="2" placeholder="Club residency, concert, private booking, hours, venue..." class="w-full bg-[#050811] border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#FFB300]"></textarea>
+          <label for="booking-details" id="booking-details-label" class="block text-[10px] font-mono uppercase tracking-wider text-slate-300 mb-1">Event Details / Message</label>
+          <textarea id="booking-details" name="details" rows="2" placeholder="Club residency, concert, private booking, hours, venue..." class="w-full bg-[#050811] border border-white/15 rounded px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300]"></textarea>
         </div>
-        <button type="submit" id="booking-submit-btn" class="w-full py-2.5 rounded bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-xs uppercase tracking-wider transition">
+        <button type="submit" id="booking-submit-btn" class="w-full min-h-[42px] py-2.5 rounded bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-xs uppercase tracking-wider transition">
           Send Booking Inquiry
         </button>
       </form>
     </div>
   </div>
 
-  <div id="vip-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeVipModal()">
+  <div id="vip-modal" role="dialog" aria-modal="true" aria-labelledby="vip-modal-heading" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeVipModal()">
     <div class="relative max-w-md w-full bg-[#0b101d] border border-white/10 rounded-xl p-6 shadow-2xl">
-      <button type="button" onclick="closeVipModal()" class="absolute top-4 right-4 p-1.5 bg-white/10 hover:bg-[#FFB300] hover:text-black text-white rounded-full transition" aria-label="Close modal">
+      <button type="button" onclick="closeVipModal()" class="absolute top-3 right-3 min-w-[40px] min-h-[40px] flex items-center justify-center bg-white/10 hover:bg-[#FFB300] hover:text-black text-white rounded-full transition" aria-label="Close modal">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
-      <div class="space-y-1 mb-4">
+      <div class="space-y-1 mb-4 pr-10">
         <span class="text-[9px] font-mono text-[#FFB300] uppercase font-bold tracking-widest">VIP MEMBERSHIP</span>
         <h3 id="vip-modal-heading" class="text-lg font-display font-black text-white">VIP MASTER LIST</h3>
-        <p id="vip-modal-subheading" class="text-xs text-slate-400">Receive Pull Up Fridays master downloads on Friday at 12:00 PM EST before syndication.</p>
+        <p id="vip-modal-subheading" class="text-xs text-slate-300">Receive Pull Up Fridays master downloads on Friday at 12:00 PM EST before syndication.</p>
       </div>
 
-      <div id="vip-modal-alert" class="hidden mb-3 p-2.5 rounded bg-[#FFB300]/20 border border-[#FFB300]/40 text-xs text-[#FFD54F] font-mono text-center"></div>
+      <div id="vip-modal-alert" role="status" aria-live="polite" class="hidden mb-3 p-2.5 rounded bg-[#FFB300]/20 border border-[#FFB300]/40 text-xs text-[#FFD54F] font-mono text-center"></div>
 
       <form id="vip-popup-form" onsubmit="handleVipModalSubmit(event)" class="space-y-3">
+        <input type="text" id="vip-honey" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
         <div>
-          <label for="vip-modal-email" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Email Address *</label>
-          <input required type="email" id="vip-modal-email" placeholder="you@domain.com" class="w-full bg-[#050811] border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#FFB300]">
+          <label for="vip-modal-email" class="block text-[10px] font-mono uppercase tracking-wider text-slate-300 mb-1">Email Address *</label>
+          <input required type="email" id="vip-modal-email" name="email" autocomplete="email" placeholder="you@domain.com" class="w-full bg-[#050811] border border-white/15 rounded px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300]">
         </div>
         <div>
-          <label for="vip-modal-social" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Social Media Handle *</label>
-          <input required type="text" id="vip-modal-social" placeholder="@yourhandle" class="w-full bg-[#050811] border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#FFB300]">
+          <label for="vip-modal-social" class="block text-[10px] font-mono uppercase tracking-wider text-slate-300 mb-1">Social Media Handle *</label>
+          <input required type="text" id="vip-modal-social" name="social" autocomplete="username" placeholder="@yourhandle" class="w-full bg-[#050811] border border-white/15 rounded px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300]">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="vip-modal-name" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Full Names</label>
-            <input type="text" id="vip-modal-name" placeholder="John Doe" class="w-full bg-[#050811] border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#FFB300]">
+            <label for="vip-modal-name" class="block text-[10px] font-mono uppercase tracking-wider text-slate-300 mb-1">Full Name</label>
+            <input type="text" id="vip-modal-name" name="name" autocomplete="name" placeholder="John Doe" class="w-full bg-[#050811] border border-white/15 rounded px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300]">
           </div>
           <div>
-            <label for="vip-modal-phone" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Phone Number</label>
-            <input type="tel" id="vip-modal-phone" placeholder="(555) 000-0000" class="w-full bg-[#050811] border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#FFB300]">
+            <label for="vip-modal-phone" class="block text-[10px] font-mono uppercase tracking-wider text-slate-300 mb-1">Phone Number</label>
+            <input type="tel" id="vip-modal-phone" name="phone" autocomplete="tel" placeholder="(555) 000-0000" class="w-full bg-[#050811] border border-white/15 rounded px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#FFB300]">
           </div>
         </div>
-        <button type="submit" id="vip-modal-submit-btn" class="w-full py-2.5 rounded bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-xs uppercase tracking-wider transition">
+        <button type="submit" id="vip-modal-submit-btn" class="w-full min-h-[42px] py-2.5 rounded bg-[#FFB300] hover:bg-[#FFD54F] text-black font-display font-black text-xs uppercase tracking-wider transition">
           Subscribe Now
         </button>
       </form>
@@ -727,13 +751,15 @@
   </div>
 
   <!-- VIDEO MODAL (YouTube Video Mixes) -->
-  <div id="video-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeVideoModal()">
-    <div class="relative max-w-2xl w-full bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-      <button type="button" onclick="closeVideoModal()" class="absolute top-3 right-3 z-10 p-1.5 bg-black/80 text-white rounded-full hover:text-[#FFD54F] border border-white/10" aria-label="Close video">
-        <i data-lucide="x" class="w-4 h-4"></i>
+  <div id="video-modal" role="dialog" aria-modal="true" aria-label="DJ DYME Video Mix Player" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4 pt-14" onclick="if(event.target === this) closeVideoModal()">
+    <div class="relative max-w-2xl w-full">
+      <button type="button" onclick="closeVideoModal()" class="absolute -top-12 right-0 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/10 hover:bg-[#FFB300] hover:text-black text-white rounded-full border border-white/20 transition" aria-label="Close video">
+        <i data-lucide="x" class="w-5 h-5"></i>
       </button>
-      <div class="aspect-video w-full">
-        <iframe id="video-frame" title="DJ DYME Video Mix" class="w-full h-full" src="about:blank" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <div class="w-full bg-black rounded-xl overflow-hidden border border-white/15 shadow-2xl">
+        <div class="aspect-video w-full">
+          <iframe id="video-frame" title="DJ DYME Video Mix" class="w-full h-full" src="about:blank" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
   </div>
@@ -810,7 +836,11 @@
 
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
-      if (menu) menu.classList.toggle('hidden');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (menu) {
+        const isHidden = menu.classList.toggle('hidden');
+        if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+      }
     }
 
     function openBookingModal(mode = 'Booking Inquiry') {
@@ -923,6 +953,9 @@
       e.preventDefault();
       clearTimeout(vipCloseTimer);
 
+      const honey = document.getElementById('vip-honey');
+      if (honey && honey.value) return;
+
       const btn = document.getElementById('vip-modal-submit-btn');
       const form = document.getElementById('vip-popup-form');
       const alertBox = document.getElementById('vip-modal-alert');
@@ -936,9 +969,10 @@
 
       const payload = {
         _subject: `New VIP Subscriber: ${social}`,
+        _honey: '',
         Email: email,
         SocialHandle: social,
-        Names: name || 'Not Provided',
+        Name: name || 'Not Provided',
         Phone: phone || 'Not Provided'
       };
 
@@ -953,7 +987,10 @@
           signal: controller.signal
         });
         clearTimeout(timeoutId);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json().catch(() => null);
+        if (!res.ok || (data && (data.success === false || data.success === 'false'))) {
+          throw new Error((data && data.message) || `HTTP ${res.status}`);
+        }
 
         showModalAlert(alertBox, 'Subscribed! Check your inbox for the next drop.', false);
         form.reset();
@@ -978,6 +1015,9 @@
       e.preventDefault();
       clearTimeout(bookingCloseTimer);
 
+      const honey = document.getElementById('booking-honey');
+      if (honey && honey.value) return;
+
       const btn = document.getElementById('booking-submit-btn');
       const form = document.getElementById('booking-form');
       const alertBox = document.getElementById('booking-modal-alert');
@@ -994,6 +1034,7 @@
 
       const payload = {
         _subject: isShoutout ? `DJ DYME Shoutout / Request from ${name}` : `New DJ DYME Booking Inquiry from ${name}`,
+        _honey: '',
         Name: name,
         Phone: phone,
         Email: email,
@@ -1012,7 +1053,10 @@
           signal: controller.signal
         });
         clearTimeout(timeoutId);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json().catch(() => null);
+        if (!res.ok || (data && (data.success === false || data.success === 'false'))) {
+          throw new Error((data && data.message) || `HTTP ${res.status}`);
+        }
 
         showModalAlert(
           alertBox,
@@ -1064,10 +1108,12 @@
 
       Object.keys(buttons).forEach(key => {
         buttons[key].classList.remove('active');
+        buttons[key].setAttribute('aria-pressed', 'false');
         buttons[key].querySelector('.deck-led').className = 'deck-led w-1.5 h-1.5 rounded-full bg-slate-600';
       });
 
       buttons[category].classList.add('active');
+      buttons[category].setAttribute('aria-pressed', 'true');
       buttons[category].querySelector('.deck-led').className = 'deck-led w-1.5 h-1.5 rounded-full bg-[#1B5E20]';
 
       handleVaultSearch();
@@ -1099,29 +1145,28 @@
 
       const searchCount = document.getElementById('vault-search-count');
       if (searchCount) {
-        searchCount.innerText = query ? `${visibleCount} Found` : 'Live Search';
+        if (query) {
+          searchCount.innerText = `${visibleCount} Found`;
+          searchCount.classList.remove('hidden');
+          searchCount.classList.add('flex');
+        } else {
+          searchCount.innerText = 'Live Search';
+          searchCount.classList.add('hidden');
+          searchCount.classList.remove('flex');
+        }
       }
     }
 
     // YOUTUBE VIDEO MIXES DATASET & AUTOMATIC SYNC
     let videoMixes = [
       { id: 'lFpetLPcdqI', title: 'Uganda Video Mix 2024', desc: 'Sheebah, Vinka, Jose Chameleone', duration: '26:24' },
-      { id: 'gsoHGAKgpbs', title: 'Arbantone Video Mix 2024', desc: 'Breeder, Maandy, Tipsy Gee', duration: '32:15' },
-      { id: 'hZIx5C5m49c', title: 'Afrobeat Video Mix 2024', desc: 'Asake, Burna Boy, Rema', duration: '46:33' },
+      { id: 'gsoHGAKgpbs', title: 'Arbantone Video Mix 2024', desc: 'Breeder, Maandy, Tipsy Gee', duration: '36:55' },
+      { id: 'hZIx5C5m49c', title: 'Afrobeat Video Mix 2024', desc: 'Asake, Darkoo, Rema, Burna Boy', duration: '39:04' },
       { id: 'tTRZg9DS9-U', title: 'East African Vibes Mix', desc: 'Arrow Bwoy, Bahati, Otile Brown', duration: '41:39' },
-      { id: 'zD9njkvhyd8', title: 'Club & Dancehall Set', desc: 'Festival Transition Blends', duration: '38:50' },
+      { id: 'zD9njkvhyd8', title: 'Afrobeat Video Mix 2022', desc: 'Ayra Starr, Fireboy, Patoranking, Wizkid', duration: '38:50' },
       { id: 'F6UonIliRRM', title: 'Rhumba Video Mix', desc: 'Okello Max, Sauti Sol, Wanavokali', duration: '34:43' }
     ];
     let currentMobileIndex = 0;
-
-    function extractYouTubeId(guid, link) {
-      if (guid && guid.includes('yt:video:')) {
-        return guid.replace('yt:video:', '').trim();
-      }
-      if (!link) return '';
-      const match = link.match(/(?:v=|\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      return match ? match[1] : '';
-    }
 
     function renderMobileVideo() {
       if (!videoMixes.length) return;
@@ -1152,17 +1197,24 @@
     }
 
     function syncYouTubeVideos() {
-      const channelId = 'UCr0Jq-dD1b4qS6qD_WjWw1A';
-      fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`)}`)
-        .then(res => res.json())
+      fetch('/api/youtube', { headers: { 'Accept': 'application/json' } })
+        .then(res => {
+          if (!res.ok) return null;
+          const ct = res.headers.get('content-type') || '';
+          return ct.includes('application/json') ? res.json() : null;
+        })
         .then(data => {
-          if (data && data.items && data.items.length > 0) {
-            const fetched = data.items.slice(0, 6).map(it => ({
-              id: extractYouTubeId(it.guid, it.link),
-              title: it.title || 'DJ DYME Video Mix',
-              desc: 'DJ DYME Official Video Mix',
-              duration: 'HD MIX'
-            })).filter(item => item.id);
+          if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+            const existingById = new Map(videoMixes.map(v => [v.id, v]));
+            const fetched = data.items.slice(0, 6).map(it => {
+              const known = existingById.get(it.id);
+              return {
+                id: it.id,
+                title: (known && known.title) || it.title || 'DJ DYME Video Mix',
+                desc: (known && known.desc) || it.desc || 'DJ DYME Official Video Mix',
+                duration: (known && known.duration) || it.duration || 'HD MIX'
+              };
+            }).filter(item => item.id);
             if (fetched.length > 0) {
               videoMixes = fetched;
               currentMobileIndex = 0;
@@ -1178,8 +1230,11 @@
       const container = document.getElementById('video-desktop-grid');
       if (!container) return;
       container.innerHTML = videoMixes.map(v => `
-        <div class="rounded-xl border border-white/10 overflow-hidden depth-card group hover:border-[#FFB300]/50 transition">
-          <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden" data-video-id="${escapeHtml(v.id)}" onclick="openVideoModal(this.dataset.videoId)">
+        <button type="button"
+                data-video-id="${escapeHtml(v.id)}"
+                onclick="openVideoModal(this.dataset.videoId)"
+                class="w-full text-left rounded-xl border border-white/10 overflow-hidden depth-card group hover:border-[#FFB300]/50 focus:outline-none focus:border-[#FFB300] transition cursor-pointer">
+          <div class="relative w-full aspect-video bg-black overflow-hidden">
             <img src="https://img.youtube.com/vi/${escapeHtml(v.id)}/hqdefault.jpg"
                  alt="${escapeHtml(v.title)}"
                  loading="lazy"
@@ -1193,10 +1248,10 @@
             <span class="absolute bottom-1.5 right-1.5 bg-black text-white font-mono text-[9px] px-1.5 py-0.5 rounded">${escapeHtml(v.duration)}</span>
           </div>
           <div class="p-2.5">
-            <h4 class="font-display font-bold text-xs text-white truncate">${escapeHtml(v.title)}</h4>
-            <p class="text-[10px] font-mono text-slate-400 truncate mt-0.5">${escapeHtml(v.desc)}</p>
+            <h3 class="font-display font-bold text-xs text-white truncate group-hover:text-[#FFD54F] transition">${escapeHtml(v.title)}</h3>
+            <p class="text-[10px] font-mono text-slate-300 truncate mt-0.5">${escapeHtml(v.desc)}</p>
           </div>
-        </div>
+        </button>
       `).join('');
     }
 
@@ -1484,7 +1539,7 @@
       const key = el.dataset.key || '';
       const title = el.dataset.title || '';
       const subtitle = el.dataset.subtitle || '';
-      const artwork = el.dataset.artwork || coverArtCache[slug] || '';
+      const artwork = el.dataset.artwork || coverArtCache[`large:${slug}`] || coverArtCache[`small:${slug}`] || '';
       playMixcloud(slug, title, subtitle, artwork, key);
     }
 
@@ -1506,12 +1561,13 @@
       const idx = playlistQueue.findIndex(t => t.slug === slug);
       if (idx !== -1) {
         currentTrackIndex = idx;
-        if (!artworkUrl) artworkUrl = coverArtCache[slug] || playlistQueue[idx].artwork || '';
+        if (!artworkUrl) artworkUrl = coverArtCache[`large:${slug}`] || coverArtCache[`small:${slug}`] || playlistQueue[idx].artwork || '';
       }
 
       document.getElementById('player-title').innerText = title;
       document.getElementById('player-subtitle').innerText = subtitle;
       document.getElementById('current-time').innerText = '00:00';
+      document.getElementById('total-time').innerText = '--:--';
       document.getElementById('progress-bar').style.width = '0%';
       updatePlayerCover(artworkUrl);
       updateLockScreenMetadata(title, subtitle, artworkUrl);
@@ -1715,54 +1771,81 @@
       return { isPuf, isRadio, epNumber, epInt, mainTitle, subTitle, rawName: clean };
     }
 
-    function getCoverArt(cast) {
+    function getCoverArt(cast, size = 'large') {
       if (!cast) return '';
-      if (coverArtCache[cast.slug]) return coverArtCache[cast.slug];
+      const cacheKey = `${size}:${cast.slug}`;
+      if (coverArtCache[cacheKey]) return coverArtCache[cacheKey];
       const p = cast.pictures;
       if (!p) return '';
-      const pic =
-        p['640wx640h'] ||
-        p.extra_large ||
-        p.large ||
-        p['320wx320h'] ||
-        p.medium ||
-        p.medium_mobile ||
-        p.thumbnail ||
-        '';
-      if (pic) coverArtCache[cast.slug] = pic;
+      const pic = size === 'small'
+        ? (p['320wx320h'] || p.large || p.medium || p.medium_mobile || p['640wx640h'] || p.thumbnail || '')
+        : (p['640wx640h'] || p.extra_large || p.large || p['320wx320h'] || p.medium || p.medium_mobile || p.thumbnail || '');
+      if (pic) coverArtCache[cacheKey] = pic;
       return pic;
     }
 
+    function formatShowDetail(cast, meta) {
+      const parts = [];
+      if (cast && cast.audio_length && Number.isFinite(cast.audio_length)) {
+        const mins = Math.round(cast.audio_length / 60);
+        if (mins > 0) parts.push(`${mins} min`);
+      }
+      if (cast && cast.created_time) {
+        const parsed = Date.parse(cast.created_time);
+        if (!Number.isNaN(parsed)) {
+          const d = new Date(parsed);
+          parts.push(d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }));
+        }
+      }
+      if (parts.length > 0) return parts.join(' • ');
+      return meta.isPuf ? 'Spinz FM Broadcast' : 'Syndicated Session';
+    }
+
+    function buildVaultHeading(meta) {
+      if (meta.isPuf) {
+        return meta.epNumber ? `Ep. ${meta.epNumber} — ${meta.subTitle}` : meta.subTitle;
+      }
+      if (meta.epNumber && /dyme\s*time|radio/i.test(meta.mainTitle)) {
+        return `${meta.epNumber.padStart(3, '0')} — ${meta.subTitle}`;
+      }
+      if (meta.mainTitle && meta.subTitle && meta.mainTitle.toLowerCase() !== meta.subTitle.toLowerCase()) {
+        return `${meta.mainTitle} — ${meta.subTitle}`;
+      }
+      return meta.subTitle || meta.mainTitle;
+    }
+
     function renderCoverCard(item, badgeLabel = 'EPISODE') {
-      const artworkUrl = getCoverArt(item.cast);
+      const thumbArt = getCoverArt(item.cast, 'small');
+      const fullArt = getCoverArt(item.cast, 'large') || thumbArt;
       const epBadge = item.meta.epNumber || '•';
-      const imgAttr = artworkUrl ? `src="${escapeHtml(artworkUrl)}"` : '';
       const feedKey = normalizeFeedKey(item.cast.slug, item.cast.key);
+      const detailLine = formatShowDetail(item.cast, item.meta);
+      const thumbMarkup = thumbArt
+        ? `<img src="${escapeHtml(thumbArt)}" alt="${escapeHtml(item.meta.subTitle)}" width="72" height="72" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="mix-cover-img w-full h-full object-cover">
+           <div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-sm text-[#FFB300] hidden">${escapeHtml(epBadge)}</div>`
+        : `<div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-sm text-[#FFB300]">${escapeHtml(epBadge)}</div>`;
       return `
         <div data-slug="${escapeHtml(item.cast.slug)}"
              data-key="${escapeHtml(feedKey)}"
              data-title="${escapeHtml(item.meta.mainTitle)}"
              data-subtitle="${escapeHtml(item.meta.subTitle)}"
-             data-artwork="${escapeHtml(artworkUrl)}"
+             data-artwork="${escapeHtml(fullArt)}"
              onclick="playFromElement(this)"
              class="mix-card-action p-2.5 rounded-xl depth-card flex items-center justify-between gap-3 group hover:border-[#FFB300]/60 transition cursor-pointer min-w-0 w-full">
-          <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-black/80 shrink-0 border border-white/15 group-hover:scale-105 transition duration-300 flex items-center justify-center">
-              <img ${imgAttr} alt="${escapeHtml(item.meta.subTitle)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="mix-cover-img w-full h-full object-cover ${artworkUrl ? '' : 'hidden'}">
-              <div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-xs text-[#FFB300] ${artworkUrl ? 'hidden' : ''}">
-                ${escapeHtml(epBadge)}
-              </div>
+          <div class="flex items-center gap-3.5 min-w-0 flex-1">
+            <div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-lg overflow-hidden bg-black/80 shrink-0 border border-white/15 group-hover:scale-105 transition duration-300 flex items-center justify-center">
+              ${thumbMarkup}
               <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                 <span class="grid-hover-icon inline-flex items-center justify-center">${playSvg('w-4 h-4 text-[#FFB300]')}</span>
               </div>
             </div>
             <div class="min-w-0 flex-1">
               <span class="text-[9px] font-mono text-[#FFB300] font-bold block">${badgeLabel} ${escapeHtml(item.meta.epNumber || 'MIX')}</span>
-              <h4 class="font-display font-bold text-xs text-white truncate group-hover:text-[#FFD54F] transition">${escapeHtml(item.meta.subTitle)}</h4>
-              <p class="text-[10px] text-slate-400 font-mono truncate">${escapeHtml(item.meta.rawName)}</p>
+              <h3 class="font-display font-bold text-xs text-white truncate group-hover:text-[#FFD54F] transition">${escapeHtml(item.meta.subTitle)}</h3>
+              <p class="text-[10px] text-slate-300 font-mono truncate">${escapeHtml(detailLine)}</p>
             </div>
           </div>
-          <div class="grid-action-circle w-7 h-7 rounded-full bg-white/5 group-hover:bg-[#FFB300] text-slate-400 group-hover:text-black flex items-center justify-center shrink-0 transition">
+          <div class="grid-action-circle w-8 h-8 rounded-full bg-white/5 group-hover:bg-[#FFB300] text-slate-300 group-hover:text-black flex items-center justify-center shrink-0 transition">
             <span class="grid-play-icon inline-flex items-center justify-center">${playSvg('w-3 h-3 ml-0.5')}</span>
           </div>
         </div>
@@ -1813,10 +1896,10 @@
         if (!expandedAll && (remainingDesktop > 0 || remainingMobile > 0)) {
           moreActions.classList.remove('hidden');
           const deskBtn = remainingDesktop > 0
-            ? `<button type="button" onclick="expandAllSection('${section}')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white/5 hover:bg-[#FFB300] hover:text-black border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 transition">Load All Remaining (${remainingDesktop} More)</button>`
+            ? `<button type="button" onclick="expandAllSection('${section}')" class="hidden sm:inline-flex items-center gap-1.5 min-h-[36px] px-4 py-1.5 rounded-md bg-white/5 hover:bg-[#FFB300] hover:text-black border border-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-200 transition">Load All Remaining (${remainingDesktop} More)</button>`
             : '';
           const mobBtn = remainingMobile > 0
-            ? `<button type="button" onclick="expandAllSection('${section}')" class="inline-flex sm:hidden items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white/5 hover:bg-[#FFB300] hover:text-black border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 transition">Load All Remaining (${remainingMobile} More)</button>`
+            ? `<button type="button" onclick="expandAllSection('${section}')" class="inline-flex sm:hidden items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-md bg-white/5 hover:bg-[#FFB300] hover:text-black border border-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-200 transition">Load All Remaining (${remainingMobile} More)</button>`
             : '';
           moreActions.innerHTML = `${deskBtn}${mobBtn}`;
         } else {
@@ -1839,7 +1922,7 @@
 
       playlistQueue = cloudcasts.map(item => {
         const m = parseShowMetadata(item.name, item.slug);
-        const art = getCoverArt(item);
+        const art = getCoverArt(item, 'large');
         return {
           slug: item.slug,
           key: normalizeFeedKey(item.slug, item.key),
@@ -1878,13 +1961,13 @@
 
       const latest = cloudcasts[0];
       const latestMeta = parseShowMetadata(latest.name, latest.slug);
-      const latestArt = getCoverArt(latest);
+      const latestArt = getCoverArt(latest, 'small') || getCoverArt(latest, 'large');
       latestDropItem = {
         slug: latest.slug,
         key: normalizeFeedKey(latest.slug, latest.key),
         title: latestMeta.mainTitle,
         subtitle: latestMeta.subTitle,
-        artwork: latestArt
+        artwork: getCoverArt(latest, 'large')
       };
 
       if (!currentActiveSlug) {
@@ -1904,7 +1987,7 @@
         const dlBtn = document.getElementById('puf-featured-dl-btn');
         const pufLabel = document.getElementById('puf-vault-label');
 
-        const featArt = getCoverArt(featPuf.cast);
+        const featArt = getCoverArt(featPuf.cast, 'large');
         featuredPufItem = {
           slug: featPuf.cast.slug,
           key: normalizeFeedKey(featPuf.cast.slug, featPuf.cast.key),
@@ -1932,7 +2015,10 @@
 
         if (tagEl) tagEl.innerText = `PULL UP FRIDAYS EP. ${featPuf.meta.epNumber || 'LATEST'}`;
         if (titleEl) titleEl.innerText = featPuf.meta.subTitle;
-        if (descEl) descEl.innerText = featPuf.meta.rawName;
+        if (descEl) {
+          const pufDetail = formatShowDetail(featPuf.cast, featPuf.meta);
+          descEl.innerText = pufDetail === 'Spinz FM Broadcast' ? 'Spinz FM Broadcast • Master Cut' : `Spinz FM Broadcast • ${pufDetail}`;
+        }
         if (btnEl) btnEl.setAttribute('data-slug', featPuf.cast.slug);
         if (dlBtn) dlBtn.onclick = () => triggerDownloadGate(featPuf.meta.mainTitle);
         if (pufLabel) pufLabel.innerText = `Pull Up Fridays Archive • ${pufShows.length} Episodes`;
@@ -1951,7 +2037,7 @@
         const radioLabel = document.getElementById('radio-vault-label');
         const radioTotalLabel = document.getElementById('radio-total-label');
 
-        const radioArt = getCoverArt(featRadio.cast);
+        const radioArt = getCoverArt(featRadio.cast, 'large');
         featuredRadioItem = {
           slug: featRadio.cast.slug,
           key: normalizeFeedKey(featRadio.cast.slug, featRadio.cast.key),
@@ -1979,7 +2065,10 @@
 
         if (rTagEl) rTagEl.innerText = `DYMETIME RADIO ${featRadio.meta.epNumber ? featRadio.meta.epNumber.padStart(3, '0') : 'SESSION'}`;
         if (rTitleEl) rTitleEl.innerText = featRadio.meta.subTitle;
-        if (rDescEl) rDescEl.innerText = featRadio.meta.rawName;
+        if (rDescEl) {
+          const radioDetail = formatShowDetail(featRadio.cast, featRadio.meta);
+          rDescEl.innerText = radioDetail === 'Syndicated Session' ? 'Syndicated Official Session' : `Syndicated Session • ${radioDetail}`;
+        }
         if (rBtnEl) rBtnEl.setAttribute('data-slug', featRadio.cast.slug);
         if (radioLabel) radioLabel.innerText = `Dymetime Radio Vault • ${radioShows.length} Sessions`;
         if (radioTotalLabel) radioTotalLabel.innerText = `${radioShows.length} OFFICIAL SESSIONS`;
@@ -1995,33 +2084,38 @@
           const displayCategory = meta.isPuf ? 'PULL UP FRIDAYS' : 'DYMETIME RADIO';
           const searchMetadata = `${meta.mainTitle} ${meta.subTitle} ${meta.rawName} ${displayCategory}`.toLowerCase();
           const isCurrentlyPlaying = item.slug === currentActiveSlug;
-          const art = getCoverArt(item);
+          const thumbArt = getCoverArt(item, 'small');
+          const fullArt = getCoverArt(item, 'large') || thumbArt;
           const feedKey = normalizeFeedKey(item.slug, item.key);
-          const imgAttr = art ? `src="${escapeHtml(art)}"` : '';
           const epBadge = meta.epNumber || '•';
+          const vaultTitle = buildVaultHeading(meta);
+          const vaultDetail = formatShowDetail(item, meta);
+          const thumbMarkup = thumbArt
+            ? `<img src="${escapeHtml(thumbArt)}" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">
+               <span class="font-display font-black text-xs text-[#FFB300] hidden">${escapeHtml(epBadge)}</span>`
+            : `<span class="font-display font-black text-xs text-[#FFB300]">${escapeHtml(epBadge)}</span>`;
 
           return `
-            <div class="vault-item flex items-center justify-between gap-2.5 p-2 rounded-lg depth-card hover:border-[#FFD54F]/60 transition cursor-pointer min-w-0 ${isCurrentlyPlaying ? 'active-playing' : ''}"
+            <div class="vault-item flex items-center justify-between gap-3 p-2.5 rounded-lg depth-card hover:border-[#FFD54F]/60 transition cursor-pointer min-w-0 ${isCurrentlyPlaying ? 'active-playing' : ''}"
                  data-category="${cat}"
                  data-slug="${escapeHtml(item.slug)}"
                  data-key="${escapeHtml(feedKey)}"
                  data-title="${escapeHtml(meta.mainTitle)}"
                  data-subtitle="${escapeHtml(meta.subTitle)}"
-                 data-artwork="${escapeHtml(art)}"
+                 data-artwork="${escapeHtml(fullArt)}"
                  data-search="${escapeHtml(searchMetadata)}"
                  onclick="playFromElement(this)">
-              <div class="w-9 h-9 rounded-md overflow-hidden bg-black/80 border border-white/10 shrink-0 flex items-center justify-center">
-                <img ${imgAttr} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover ${art ? '' : 'hidden'}">
-                <span class="font-display font-black text-[10px] text-[#FFB300] ${art ? 'hidden' : ''}">${escapeHtml(epBadge)}</span>
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden bg-black/80 border border-white/10 shrink-0 flex items-center justify-center">
+                ${thumbMarkup}
               </div>
               <div class="truncate flex-1 min-w-0">
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 min-w-0">
                   <span class="text-[8px] font-mono uppercase px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#FFD54F] font-bold shrink-0">${displayCategory}</span>
-                  <h5 class="text-xs font-bold text-white truncate">${escapeHtml(meta.mainTitle)} - ${escapeHtml(meta.subTitle)}</h5>
+                  <h3 class="text-xs font-bold text-white truncate">${escapeHtml(vaultTitle)}</h3>
                 </div>
-                <p class="text-[9px] font-mono text-slate-400 truncate mt-0.5">${escapeHtml(meta.rawName)}</p>
+                <p class="text-[10px] font-mono text-slate-300 truncate mt-0.5">${escapeHtml(vaultDetail)}</p>
               </div>
-              <span class="vault-stream-tag text-[9px] font-mono text-[#FFB300] bg-[#FFB300]/10 border border-[#FFB300]/20 px-2.5 py-1 rounded shrink-0">${isCurrentlyPlaying ? (isBuffering ? 'LOADING' : (isPlaying ? 'PLAYING' : 'PAUSED')) : 'STREAM'}</span>
+              <span class="vault-stream-tag text-[9px] font-mono text-[#FFB300] bg-[#FFB300]/10 border border-[#FFB300]/20 px-2.5 py-1.5 rounded shrink-0">${isCurrentlyPlaying ? (isBuffering ? 'LOADING' : (isPlaying ? 'PLAYING' : 'PAUSED')) : 'STREAM'}</span>
             </div>
           `;
         }).join('');
