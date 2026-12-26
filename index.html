@@ -287,8 +287,8 @@
 
       <!-- Featured Mix Anchor -->
       <div id="puf-featured-card" class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#0e1628] to-[#090f1d] border-2 border-[#FFB300]/50 shadow-[0_4px_24px_rgba(255,179,0,0.15)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
-        <div class="flex items-center gap-3.5 min-w-0">
-          <div id="puf-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFB300]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFB300] transition relative group" onclick="playFeaturedPuf()">
+        <div class="flex items-center gap-4 min-w-0">
+          <div id="puf-featured-num-box" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg bg-black border border-[#FFB300]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFB300] transition relative group" onclick="playFeaturedPuf()">
             <img id="puf-featured-art" alt="Latest Pull Up Fridays Cover" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden" />
             <span id="puf-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFB300]">60</span>
           </div>
@@ -345,8 +345,8 @@
 
       <!-- Featured Radio Anchor -->
       <div id="radio-featured-card" class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#0e1628] to-[#090f1d] border-2 border-[#FFD54F]/50 shadow-[0_4px_24px_rgba(255,213,79,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
-        <div class="flex items-center gap-3.5 min-w-0">
-          <div id="radio-featured-num-box" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-black border border-[#FFD54F]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFD54F] transition relative group" onclick="playFeaturedRadio()">
+        <div class="flex items-center gap-4 min-w-0">
+          <div id="radio-featured-num-box" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg bg-black border border-[#FFD54F]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFD54F] transition relative group" onclick="playFeaturedRadio()">
             <img id="radio-featured-art" alt="Latest Dymetime Radio Cover" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden" />
             <span id="radio-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFD54F]">029</span>
           </div>
@@ -616,7 +616,7 @@
   <div class="fixed bottom-0 left-0 right-0 z-50 min-h-[68px] bg-[#050811] border-t border-white/[0.08] py-2 px-3 sm:px-4 shadow-[0_-16px_36px_rgba(0,0,0,0.95)] flex items-center">
     <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-2 sm:gap-4">
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 sm:flex-initial sm:w-1/3">
-        <div class="w-9 h-9 rounded bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center shrink-0 relative">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-md bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center shrink-0 relative">
           <img id="player-cover" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden opacity-85" />
           <div id="playing-eq" class="eq-paused absolute inset-0 flex items-center justify-center bg-black/45">
             <div class="flex items-end gap-[2px] h-3.5">
@@ -1778,7 +1778,7 @@
       const p = cast.pictures;
       if (!p) return '';
       const pic = size === 'small'
-        ? (p.medium || p.medium_mobile || p.large || p['320wx320h'] || p['640wx640h'] || p.thumbnail || '')
+        ? (p['320wx320h'] || p.large || p.medium || p.medium_mobile || p['640wx640h'] || p.thumbnail || '')
         : (p['640wx640h'] || p.extra_large || p.large || p['320wx320h'] || p.medium || p.medium_mobile || p.thumbnail || '');
       if (pic) coverArtCache[cacheKey] = pic;
       return pic;
@@ -1821,9 +1821,9 @@
       const feedKey = normalizeFeedKey(item.cast.slug, item.cast.key);
       const detailLine = formatShowDetail(item.cast, item.meta);
       const thumbMarkup = thumbArt
-        ? `<img src="${escapeHtml(thumbArt)}" alt="${escapeHtml(item.meta.subTitle)}" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="mix-cover-img w-full h-full object-cover">
-           <div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-xs text-[#FFB300] hidden">${escapeHtml(epBadge)}</div>`
-        : `<div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-xs text-[#FFB300]">${escapeHtml(epBadge)}</div>`;
+        ? `<img src="${escapeHtml(thumbArt)}" alt="${escapeHtml(item.meta.subTitle)}" width="72" height="72" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="mix-cover-img w-full h-full object-cover">
+           <div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-sm text-[#FFB300] hidden">${escapeHtml(epBadge)}</div>`
+        : `<div class="mix-cover-badge w-full h-full flex items-center justify-center font-display font-black text-sm text-[#FFB300]">${escapeHtml(epBadge)}</div>`;
       return `
         <div data-slug="${escapeHtml(item.cast.slug)}"
              data-key="${escapeHtml(feedKey)}"
@@ -1832,8 +1832,8 @@
              data-artwork="${escapeHtml(fullArt)}"
              onclick="playFromElement(this)"
              class="mix-card-action p-2.5 rounded-xl depth-card flex items-center justify-between gap-3 group hover:border-[#FFB300]/60 transition cursor-pointer min-w-0 w-full">
-          <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-black/80 shrink-0 border border-white/15 group-hover:scale-105 transition duration-300 flex items-center justify-center">
+          <div class="flex items-center gap-3.5 min-w-0 flex-1">
+            <div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-lg overflow-hidden bg-black/80 shrink-0 border border-white/15 group-hover:scale-105 transition duration-300 flex items-center justify-center">
               ${thumbMarkup}
               <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                 <span class="grid-hover-icon inline-flex items-center justify-center">${playSvg('w-4 h-4 text-[#FFB300]')}</span>
@@ -2091,12 +2091,12 @@
           const vaultTitle = buildVaultHeading(meta);
           const vaultDetail = formatShowDetail(item, meta);
           const thumbMarkup = thumbArt
-            ? `<img src="${escapeHtml(thumbArt)}" alt="" width="36" height="36" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">
-               <span class="font-display font-black text-[10px] text-[#FFB300] hidden">${escapeHtml(epBadge)}</span>`
-            : `<span class="font-display font-black text-[10px] text-[#FFB300]">${escapeHtml(epBadge)}</span>`;
+            ? `<img src="${escapeHtml(thumbArt)}" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">
+               <span class="font-display font-black text-xs text-[#FFB300] hidden">${escapeHtml(epBadge)}</span>`
+            : `<span class="font-display font-black text-xs text-[#FFB300]">${escapeHtml(epBadge)}</span>`;
 
           return `
-            <div class="vault-item flex items-center justify-between gap-2.5 p-2 rounded-lg depth-card hover:border-[#FFD54F]/60 transition cursor-pointer min-w-0 ${isCurrentlyPlaying ? 'active-playing' : ''}"
+            <div class="vault-item flex items-center justify-between gap-3 p-2.5 rounded-lg depth-card hover:border-[#FFD54F]/60 transition cursor-pointer min-w-0 ${isCurrentlyPlaying ? 'active-playing' : ''}"
                  data-category="${cat}"
                  data-slug="${escapeHtml(item.slug)}"
                  data-key="${escapeHtml(feedKey)}"
@@ -2105,7 +2105,7 @@
                  data-artwork="${escapeHtml(fullArt)}"
                  data-search="${escapeHtml(searchMetadata)}"
                  onclick="playFromElement(this)">
-              <div class="w-9 h-9 rounded-md overflow-hidden bg-black/80 border border-white/10 shrink-0 flex items-center justify-center">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden bg-black/80 border border-white/10 shrink-0 flex items-center justify-center">
                 ${thumbMarkup}
               </div>
               <div class="truncate flex-1 min-w-0">
