@@ -293,9 +293,9 @@
             <span id="puf-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFB300]">60</span>
           </div>
           <div class="min-w-0 space-y-0.5">
-            <div class="flex items-center gap-2">
-              <span class="px-1.5 py-0.5 rounded bg-[#FFB300] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider">FEATURED AIRING</span>
-              <span id="puf-featured-tag" class="text-[9px] font-mono text-slate-300">PULL UP FRIDAYS EP. 60</span>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="px-1.5 py-0.5 rounded bg-[#FFB300] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider whitespace-nowrap shrink-0">FEATURED AIRING</span>
+              <span id="puf-featured-tag" class="text-[9px] font-mono text-slate-300 whitespace-nowrap">PULL UP FRIDAYS EP. 60</span>
             </div>
             <h3 id="puf-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Jersey Club . Trap . RnB</h3>
             <p id="puf-featured-desc" class="text-xs text-slate-300 truncate">Spinz FM Broadcast • Master Cut</p>
@@ -348,12 +348,12 @@
         <div class="flex items-center gap-4 min-w-0">
           <div id="radio-featured-num-box" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg bg-black border border-[#FFD54F]/50 overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#FFD54F] transition relative group" onclick="playFeaturedRadio()">
             <img id="radio-featured-art" alt="Latest Dymetime Radio Cover" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden" />
-            <span id="radio-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFD54F]">029</span>
+            <span id="radio-featured-num" class="font-display font-black text-2xl sm:text-3xl text-[#FFD54F]">030</span>
           </div>
           <div class="min-w-0 space-y-0.5">
-            <div class="flex items-center gap-2">
-              <span class="px-1.5 py-0.5 rounded bg-[#FFD54F] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider">LATEST SESSION</span>
-              <span id="radio-featured-tag" class="text-[9px] font-mono text-slate-300">DYMETIME RADIO 029</span>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="px-1.5 py-0.5 rounded bg-[#FFD54F] text-black font-mono font-extrabold text-[8px] uppercase tracking-wider whitespace-nowrap shrink-0">LATEST SESSION</span>
+              <span id="radio-featured-tag" class="text-[9px] font-mono text-slate-300 whitespace-nowrap">DYMETIME RADIO 030</span>
             </div>
             <h3 id="radio-featured-title" class="text-base sm:text-lg font-display font-black text-white truncate">Throwback Atlanta Hits</h3>
             <p id="radio-featured-desc" class="text-xs text-slate-300 truncate">Syndicated Official Session</p>
@@ -607,9 +607,9 @@
   <!-- Mixcloud Engine: Mounted in-viewport directly behind the solid footer bar so Mixcloud Widget API stays warm & instant -->
   <iframe id="mixcloud-frame"
           title="DJ DYME Audio Engine"
-          src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&feed=%2Fdjdyme%2Fspinz-fm-pull-up-fridays-60-jersey-club-trap-rnb%2F"
+          src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&feed=%2Fdjdyme%2Fdymetime-radio-30-dancehall-vs-hip-hop-holiday-mix-w-dj-4eign%2F"
           class="fixed bottom-0 left-0 right-0 z-40 w-full h-[60px] pointer-events-none border-0"
-          allow="autoplay; encrypted-media">
+          allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share;">
   </iframe>
 
   <!-- PERSISTENT FOOTER PLAYER (Opaque z-50 deck sits cleanly over the pre-warmed Mixcloud engine) -->
@@ -767,7 +767,7 @@
   <!-- JAVASCRIPT LOGIC -->
   <script>
     const defaultBannerArt = 'https://www.djdyme.com/images/dymebanner26.jpg';
-    const PRELOADED_FEED_KEY = '/djdyme/spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb/';
+    const PRELOADED_FEED_KEY = '/djdyme/dymetime-radio-30-dancehall-vs-hip-hop-holiday-mix-w-dj-4eign/';
 
     // Inline SVGs for Play / Pause / Loading (zero Lucide DOM replacement issues)
     function playSvg(classes = 'w-3.5 h-3.5') {
@@ -783,9 +783,10 @@
     }
 
     const fallbackCatalog = [
+      { slug: 'dymetime-radio-30-dancehall-vs-hip-hop-holiday-mix-w-dj-4eign', key: '/djdyme/dymetime-radio-30-dancehall-vs-hip-hop-holiday-mix-w-dj-4eign/', name: 'Dymetime Radio 30 | Dancehall vs Hip Hop | Holiday Mix w. DJ 4EIGN' },
       { slug: 'spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb', key: '/djdyme/spinz-fm-pull-up-fridays-60-jersey-club-trap-rnb/', name: 'Spinz Fm | Pull Up Fridays 60 | Jersey Club . Trap . RnB' },
       { slug: 'spinz-fm-pull-up-fridays-59-2010-afrobeat-hits', key: '/djdyme/spinz-fm-pull-up-fridays-59-2010-afrobeat-hits/', name: 'Spinz Fm | Pull Up Fridays 59 | 2010 Afrobeat Hits' },
-      { slug: 'spinz-fm-pull-up-fridays-58-dancehall-fresh-hits', key: '/djdyme/spinz-fm-pull-up-fridays-58-dancehall-fresh-hits/', name: 'Spinz Fm | Pull Up Fridays 58 | Dancehall Fresh Hits' },
+      { slug: 'spinz-fm-pull-up-firdays-58-dancehall-fresh-hits', key: '/djdyme/spinz-fm-pull-up-firdays-58-dancehall-fresh-hits/', name: 'Spinz Fm | Pull Up Fridays 58 | Dancehall Fresh Hits' },
       { slug: 'spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254', key: '/djdyme/spinz-fm-pull-up-fridays-57-kompa-afrobeat-dancehall-w-guest-dj-travis-254/', name: 'Spinz Fm | Pull Up Fridays 57 | Kompa . Afrobeat . Dancehall' },
       { slug: 'spinz-fm-pull-up-fridays-56-afrobeat-urban-piano', key: '/djdyme/spinz-fm-pull-up-fridays-56-afrobeat-urban-piano/', name: 'Spinz Fm | Pull Up Fridays 56 | Afrobeats 360' },
       { slug: 'spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx', key: '/djdyme/spinz-fm-pull-up-fridays-55-old-school-reggae-dancehall-w-guest-dj-mista-trixx/', name: 'Spinz Fm | Pull Up Fridays 55 | Old School Reggae & Dancehall' },
@@ -1141,7 +1142,7 @@
       });
 
       const badge = document.getElementById('vault-count-badge');
-      if (badge) badge.innerText = `${visibleCount} SHOWS`;
+      if (badge) badge.innerText = `${visibleCount} ${visibleCount === 1 ? 'SHOW' : 'SHOWS'}`;
 
       const searchCount = document.getElementById('vault-search-count');
       if (searchCount) {
@@ -1256,7 +1257,7 @@
     }
 
     // =========================================================================
-    // MIXCLOUD PERSISTENT WIDGET ENGINE (Zero-Reload Prompt Playback)
+    // MIXCLOUD PERSISTENT WIDGET ENGINE (Reliable 1-Click Playback & Watchdog)
     // =========================================================================
     const mcFrame = document.getElementById('mixcloud-frame');
     const lockAudio = document.getElementById('lockscreen-audio-bridge');
@@ -1265,9 +1266,106 @@
     let widgetInitStarted = false;
     let loadedFeedKey = PRELOADED_FEED_KEY;
     let pendingPlayRequest = null;
+    let pendingPrewarmKey = '';
     let isPlaying = false;
     let isBuffering = false;
+    let needsTapRetry = false;
     let playRequestSeq = 0;
+    let playWatchdogTimers = [];
+
+    function clearPlayWatchdog() {
+      playWatchdogTimers.forEach(clearTimeout);
+      playWatchdogTimers = [];
+    }
+
+    function formatClockTime(seconds) {
+      const safe = Math.max(0, Math.floor(seconds || 0));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function markTrackPlaying() {
+      clearPlayWatchdog();
+      isPlaying = true;
+      isBuffering = false;
+      needsTapRetry = false;
+      if (lockAudio && lockAudio.paused) {
+        lockAudio.play().catch(() => {});
+      }
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+      updateDeckUI();
+      highlightActiveVaultTrack(currentActiveSlug);
+    }
+
+    function startPlayWatchdog(seq) {
+      clearPlayWatchdog();
+      const retryDelays = [350, 900, 1800, 3200];
+
+      retryDelays.forEach(delay => {
+        const timerId = setTimeout(() => {
+          if (seq !== playRequestSeq || !isBuffering || !mcWidget || !widgetIsReady) return;
+          Promise.all([
+            mcWidget.getIsPaused().catch(() => true),
+            mcWidget.getPosition().catch(() => 0),
+            mcWidget.getDuration().catch(() => 0)
+          ]).then(([paused, position, duration]) => {
+            if (seq !== playRequestSeq || !isBuffering) return;
+            if (duration > 0) {
+              document.getElementById('total-time').innerText = formatClockTime(duration);
+            }
+            if (!paused || position > 0) {
+              markTrackPlaying();
+              return;
+            }
+            mcWidget.play().catch(() => {});
+          });
+        }, delay);
+        playWatchdogTimers.push(timerId);
+      });
+
+      // Final recovery: never leave the button spinning indefinitely if autoplay was blocked
+      const recoveryTimer = setTimeout(() => {
+        if (seq !== playRequestSeq || !isBuffering) return;
+        if (mcWidget && widgetIsReady) {
+          Promise.all([
+            mcWidget.getIsPaused().catch(() => true),
+            mcWidget.getPosition().catch(() => 0)
+          ]).then(([paused, position]) => {
+            if (seq !== playRequestSeq || !isBuffering) return;
+            if (!paused || position > 0) {
+              markTrackPlaying();
+            } else {
+              clearPlayWatchdog();
+              isBuffering = false;
+              isPlaying = false;
+              needsTapRetry = true;
+              updateDeckUI();
+              highlightActiveVaultTrack(currentActiveSlug);
+            }
+          });
+        } else {
+          clearPlayWatchdog();
+          isBuffering = false;
+          isPlaying = false;
+          needsTapRetry = true;
+          updateDeckUI();
+          highlightActiveVaultTrack(currentActiveSlug);
+        }
+      }, 5500);
+      playWatchdogTimers.push(recoveryTimer);
+    }
+
+    function prewarmLatestTrack(feedKey) {
+      if (!feedKey || currentActiveSlug || loadedFeedKey === feedKey) return;
+      if (widgetIsReady && mcWidget) {
+        loadedFeedKey = feedKey;
+        pendingPrewarmKey = '';
+        mcWidget.load(feedKey, false).catch(() => {});
+      } else {
+        pendingPrewarmKey = feedKey;
+      }
+    }
 
     function normalizeFeedKey(slug, key) {
       if (key && key.startsWith('/')) {
@@ -1318,25 +1416,25 @@
           widgetIsReady = true;
 
           mcWidget.events.buffering.on(() => {
+            if (!currentActiveSlug || !isPlaying) return;
             isBuffering = true;
             updateDeckUI();
             highlightActiveVaultTrack(currentActiveSlug);
           });
 
           mcWidget.events.play.on(() => {
-            isPlaying = true;
-            isBuffering = false;
-            if (lockAudio && lockAudio.paused) {
-              lockAudio.play().catch(() => {});
-            }
-            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
-            updateDeckUI();
-            highlightActiveVaultTrack(currentActiveSlug);
+            if (!currentActiveSlug) return;
+            markTrackPlaying();
           });
 
           mcWidget.events.pause.on(() => {
+            if (!currentActiveSlug) return;
+            // Ignore transient pause emitted while a newly loaded show is still starting up
+            if (isBuffering) return;
+            clearPlayWatchdog();
             isPlaying = false;
             isBuffering = false;
+            needsTapRetry = false;
             if (lockAudio && !lockAudio.paused) {
               lockAudio.pause();
             }
@@ -1346,8 +1444,11 @@
           });
 
           mcWidget.events.ended.on(() => {
+            if (!currentActiveSlug) return;
+            clearPlayWatchdog();
             isPlaying = false;
             isBuffering = false;
+            needsTapRetry = false;
             if (lockAudio && !lockAudio.paused) {
               lockAudio.pause();
             }
@@ -1358,24 +1459,25 @@
             highlightActiveVaultTrack(currentActiveSlug);
           });
 
-          mcWidget.events.progress.on((position, duration) => {
-            if (isBuffering && position > 0) {
+          if (mcWidget.events.error && typeof mcWidget.events.error.on === 'function') {
+            mcWidget.events.error.on(() => {
+              if (!currentActiveSlug) return;
+              clearPlayWatchdog();
+              isPlaying = false;
               isBuffering = false;
-              isPlaying = true;
+              needsTapRetry = true;
               updateDeckUI();
               highlightActiveVaultTrack(currentActiveSlug);
+            });
+          }
+
+          mcWidget.events.progress.on((position, duration) => {
+            if (isBuffering && position > 0) {
+              markTrackPlaying();
             }
-            const posMins = Math.floor(position / 60);
-            const posSecs = Math.floor(position % 60);
-            const durMins = Math.floor(duration / 60);
-            const durSecs = Math.floor(duration % 60);
-
-            document.getElementById('current-time').innerText =
-              `${posMins.toString().padStart(2, '0')}:${posSecs.toString().padStart(2, '0')}`;
-            document.getElementById('total-time').innerText =
-              `${durMins.toString().padStart(2, '0')}:${durSecs.toString().padStart(2, '0')}`;
-
+            document.getElementById('current-time').innerText = formatClockTime(position);
             if (duration > 0) {
+              document.getElementById('total-time').innerText = formatClockTime(duration);
               document.getElementById('progress-bar').style.width = `${Math.min(100, (position / duration) * 100)}%`;
             }
           });
@@ -1384,6 +1486,11 @@
             const req = pendingPlayRequest;
             pendingPlayRequest = null;
             executeWidgetPlay(req.key, req.seq);
+          } else if (pendingPrewarmKey && !currentActiveSlug && pendingPrewarmKey !== loadedFeedKey) {
+            const preKey = pendingPrewarmKey;
+            pendingPrewarmKey = '';
+            loadedFeedKey = preKey;
+            mcWidget.load(preKey, false).catch(() => {});
           }
         }).catch(() => {
           widgetInitStarted = false;
@@ -1395,24 +1502,43 @@
 
     function executeWidgetPlay(targetKey, seq) {
       if (!mcWidget || !widgetIsReady) return;
+      clearPlayWatchdog();
 
       if (loadedFeedKey === targetKey) {
-        mcWidget.play();
+        mcWidget.play().catch(() => {});
+        startPlayWatchdog(seq);
         return;
       }
 
       loadedFeedKey = targetKey;
+      let loadSettled = false;
+
+      // Backup timer in case Mixcloud's load() promise stalls before resolving
+      const loadGuard = setTimeout(() => {
+        if (!loadSettled && seq === playRequestSeq && isBuffering) {
+          mcWidget.play().catch(() => {});
+          startPlayWatchdog(seq);
+        }
+      }, 2200);
+      playWatchdogTimers.push(loadGuard);
+
       mcWidget.load(targetKey, true).then(() => {
+        loadSettled = true;
+        clearTimeout(loadGuard);
         if (seq !== playRequestSeq) return;
-        return mcWidget.getIsPaused().then(paused => {
-          if (paused && seq === playRequestSeq && isPlaying) {
-            mcWidget.play();
-          }
-        });
+        // Explicitly kick playback right after load() resolves (safe no-op if already playing)
+        mcWidget.play().catch(() => {});
+        startPlayWatchdog(seq);
       }).catch(() => {
+        loadSettled = true;
+        clearTimeout(loadGuard);
         if (seq !== playRequestSeq) return;
+        clearPlayWatchdog();
         isBuffering = false;
+        isPlaying = false;
+        needsTapRetry = true;
         updateDeckUI();
+        highlightActiveVaultTrack(currentActiveSlug);
       });
     }
 
@@ -1547,16 +1673,34 @@
       if (!slug) return;
       const targetKey = normalizeFeedKey(slug, key);
 
-      // Instant toggle if clicking the currently active mix
+      // Unlock page audio gesture synchronously inside the click handler
+      if (lockAudio && lockAudio.paused) {
+        lockAudio.play().catch(() => {});
+      }
+
+      // Clicking the currently loaded mix: explicitly play if buffering/retry, else toggle
       if (currentActiveSlug === slug && loadedFeedKey === targetKey && widgetIsReady && mcWidget) {
-        mcWidget.togglePlay();
+        if (isBuffering || needsTapRetry) {
+          const seq = ++playRequestSeq;
+          isPlaying = true;
+          isBuffering = true;
+          needsTapRetry = false;
+          updateDeckUI();
+          highlightActiveVaultTrack(slug);
+          mcWidget.play().catch(() => {});
+          startPlayWatchdog(seq);
+        } else {
+          mcWidget.togglePlay().catch(() => {});
+        }
         return;
       }
 
       const seq = ++playRequestSeq;
+      clearPlayWatchdog();
       currentActiveSlug = slug;
       isPlaying = true;
       isBuffering = true;
+      needsTapRetry = false;
 
       const idx = playlistQueue.findIndex(t => t.slug === slug);
       if (idx !== -1) {
@@ -1579,6 +1723,7 @@
       } else {
         pendingPlayRequest = { key: targetKey, seq };
         initMixcloudWidget();
+        startPlayWatchdog(seq);
       }
     }
 
@@ -1601,8 +1746,22 @@
         playLatestDrop();
         return;
       }
+      if (lockAudio && lockAudio.paused) {
+        lockAudio.play().catch(() => {});
+      }
       if (widgetIsReady && mcWidget) {
-        mcWidget.togglePlay();
+        if (isBuffering || needsTapRetry) {
+          const seq = ++playRequestSeq;
+          isPlaying = true;
+          isBuffering = true;
+          needsTapRetry = false;
+          updateDeckUI();
+          highlightActiveVaultTrack(currentActiveSlug);
+          mcWidget.play().catch(() => {});
+          startPlayWatchdog(seq);
+        } else {
+          mcWidget.togglePlay().catch(() => {});
+        }
       }
     }
 
@@ -1633,7 +1792,7 @@
         eq.classList.toggle('eq-paused', !isPlaying || isBuffering);
       }
       if (statusPill) {
-        const label = isBuffering ? 'LOADING' : (isPlaying ? 'LIVE AUDIO' : 'ON DEMAND');
+        const label = isBuffering ? 'LOADING' : (isPlaying ? 'LIVE AUDIO' : (needsTapRetry ? 'TAP PLAY' : 'ON DEMAND'));
         statusPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-[#FFB300] animate-pulse' : 'bg-[#FFB300]'}"></span> ${label}`;
       }
     }
@@ -1974,6 +2133,7 @@
         document.getElementById('player-title').innerText = latestMeta.mainTitle;
         document.getElementById('player-subtitle').innerText = latestMeta.subTitle;
         updatePlayerCover(latestArt);
+        prewarmLatestTrack(latestDropItem.key);
       }
 
       if (pufShows.length > 0) {
