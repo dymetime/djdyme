@@ -22,7 +22,8 @@ function parseYouTubeEntries(xml) {
     const rawTitle = decodeXmlEntities(titleMatch ? titleMatch[1].trim() : 'DJ DYME Video Mix');
     const parts = rawTitle.split('|').map(p => p.trim()).filter(Boolean);
     const title = parts[0] || rawTitle;
-    const desc = (parts[1] && !/^dj\s*dyme$/i.test(parts[1])) ? parts[1] : 'DJ DYME Official Video Mix';
+    const rawDesc = (parts[1] && !/^dj\s*dyme$/i.test(parts[1])) ? parts[1] : 'DJ DYME Official Video Mix';
+    const desc = rawDesc.replace(/[,;\s]+$/, '').trim() || 'DJ DYME Official Video Mix';
     entries.push({ id, title, desc, duration: 'HD MIX' });
   }
   return entries;
